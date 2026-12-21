@@ -11,8 +11,8 @@
   --danger: #F87171;
   --line: rgba(241, 245, 255, 0.14);
   --line-strong: rgba(241, 245, 255, 0.28);
-  --display: var(--font-display), "Big Shoulders Display", "Arial Narrow", "Trebuchet MS", sans-serif;
-  --body: var(--font-body), "Manrope", system-ui, -apple-system, sans-serif;
+  --display: "Big Shoulders Display", "Arial Narrow", "Trebuchet MS", sans-serif;
+  --body: "Manrope", system-ui, -apple-system, sans-serif;
   --radius: 2px;
   --header-h: 56px;
   --dock-h: 82px;
