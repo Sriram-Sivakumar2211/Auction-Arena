@@ -1,7 +1,14 @@
 "use client";
 
 import { getSupabaseBrowserClient } from "./supabase";
-import type { AuctionMode, PlayerView, RoomState, RpcResult } from "./types";
+import type {
+  AuctionMode,
+  MegaRulesInput,
+  PlayerView,
+  PublicRoomSummary,
+  RoomState,
+  RpcResult,
+} from "./types";
 
 export async function ensureSignedIn() {
   const supabase = getSupabaseBrowserClient();
@@ -10,17 +17,53 @@ export async function ensureSignedIn() {
     return sessionData.session.user;
   }
 
-  // Anonymous sign-in for frictionless $0 multiplayer (enable in Supabase Auth settings)
   const { data, error } = await supabase.auth.signInAnonymously();
   if (error) throw new Error(error.message);
   if (!data.user) throw new Error("Unable to sign in.");
   return data.user;
 }
 
-export async function createRoom(mode: AuctionMode = "mega", isPrivate = true): Promise<RpcResult> {
+export async function createRoom(options: {
+  mode?: AuctionMode;
+  isPrivate?: boolean;
+  hostName?: string;
+  rules?: MegaRulesInput | null;
+}): Promise<RpcResult> {
   const supabase = getSupabaseBrowserClient();
   const { data, error } = await supabase.rpc("create_room", {
+    p_mode: options.mode ?? "mega",
+    p_is_private: options.isPrivate ?? true,
+    p_host_name: options.hostName?.trim() || "Host",
+    p_rules: options.mode === "mega" ? options.rules ?? null : null,
+  });
+  if (error) return { error: error.message };
+  return data as RpcResult;
+}
+
+export async function quickPlay(
+  mode: AuctionMode = "mega",
+  hostName = "Host"
+): Promise<RpcResult> {
+  const supabase = getSupabaseBrowserClient();
+  const { data, error } = await supabase.rpc("quick_play", {
     p_mode: mode,
+    p_host_name: hostName.trim() || "Host",
+  });
+  if (error) return { error: error.message };
+  return data as RpcResult;
+}
+
+export async function listPublicRooms(): Promise<PublicRoomSummary[]> {
+  const supabase = getSupabaseBrowserClient();
+  const { data, error } = await supabase.rpc("list_public_rooms");
+  if (error) throw new Error(error.message);
+  return Array.isArray(data) ? (data as PublicRoomSummary[]) : [];
+}
+
+export async function setRoomVisibility(code: string, isPrivate: boolean): Promise<RpcResult> {
+  const supabase = getSupabaseBrowserClient();
+  const { data, error } = await supabase.rpc("set_room_visibility", {
+    p_code: code.trim(),
     p_is_private: isPrivate,
   });
   if (error) return { error: error.message };
@@ -84,9 +127,6 @@ export async function getRoomState(code: string): Promise<RoomState> {
   return state;
 }
 
-/**
- * Paginated player search to avoid fetching the complete player database.
- */
 export async function searchPlayers(options: {
   query?: string;
   role?: string;
@@ -102,8 +142,10 @@ export async function searchPlayers(options: {
 
   let q = supabase
     .from("players")
-    .select("id,name,role,overseas,base_price,rating,verified,photo_url", { count: "exact" })
-    .order("rating", { ascending: false })
+    .select("id,name,role,overseas,nationality,capped,base_price,rating,verified,photo_url", {
+      count: "exact",
+    })
+    .order("rating", { ascending: false, nullsFirst: false })
     .range(from, to);
 
   if (options.poolType) q = q.eq("pool_type", options.poolType);
@@ -118,6 +160,8 @@ export async function searchPlayers(options: {
     name: p.name,
     role: p.role,
     overseas: p.overseas,
+    nationality: p.nationality,
+    capped: p.capped,
     base: p.base_price,
     rating: p.rating,
     verified: p.verified,
