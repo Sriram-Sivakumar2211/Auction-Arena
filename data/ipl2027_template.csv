@@ -1,0 +1,14 @@
+section,team_id,player_id,name,role,overseas,nationality,capped,base_price_lakhs,retention_price_lakhs,set_number
+# Instructions:
+# - section: "retained" (for each franchise's pre-auction retained squad) OR "pool_unsold" (for eligible players not yet in data/ipl2027.json)
+# - team_id: CSK | DC | GT | KKR | LSG | MI | PBKS | RR | RCB | SRH (required when section=retained; leave empty for pool_unsold)
+# - role: BAT | BOWL | AR | WK
+# - overseas: true | false
+# - capped: true | false (leave empty if unknown)
+# - base_price_lakhs: positive integer in lakhs (e.g. 200 = Rs 2 Cr, 30 = Rs 30L) - required for pool_unsold
+# - retention_price_lakhs: non-negative integer in lakhs - required for retained (DO NOT enter auction sold prices)
+# - set_number: optional integer
+# Example retained row (uncomment and replace with verified official data):
+# retained,CSK,,Player Name,BAT,false,India,true,,1800,
+# Example unsold eligible pool row (uncomment and replace with verified official data):
+# pool_unsold,,,Player Name,BOWL,true,Australia,true,100,,1

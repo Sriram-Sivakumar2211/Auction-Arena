@@ -395,21 +395,301 @@
       border-bottom: 1px solid var(--line);
       padding: 24px 0;
       display: grid;
-      grid-template-columns: auto 1fr;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
       gap: 24px 32px;
-      align-items: end;
+      align-items: start;
     }
 
     .entry-create {
       display: flex;
       flex-direction: column;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .entry-opts {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .seg-group {
+      display: inline-flex;
+      border: 1px solid var(--line-strong);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+
+    .seg-btn {
+      min-height: 44px;
+      padding: 0 14px;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      background: var(--panel-deep);
+      border: 0;
+      border-right: 1px solid var(--line);
+      border-radius: 0;
+      color: var(--muted);
+    }
+
+    .seg-btn:last-child {
+      border-right: 0;
+    }
+
+    .seg-btn[aria-pressed="true"] {
+      background: rgba(34, 211, 238, 0.14);
+      color: var(--cyan);
+    }
+
+    .entry-name-input {
+      flex: 1 1 160px;
+      max-width: 240px;
+      min-height: 44px;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .entry-cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 2px;
+    }
+
+    .entry-create .btn-primary,
+    .entry-cta-row button {
+      min-height: 52px;
+      padding: 0 24px;
+      font-size: 14px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .lobbies-wrap {
+      max-width: 1120px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 0 clamp(14px, 4vw, 36px) 36px;
+    }
+
+    .lobbies-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--line-strong);
+    }
+
+    .lobbies-head h2 {
+      margin: 0;
+      font-family: var(--display);
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .lobby-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .lobby-row {
+      display: grid;
+      grid-template-columns: 96px 104px minmax(0, 1fr) 120px 100px;
+      gap: 12px;
+      align-items: center;
+      padding: 12px 6px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .lobby-row:last-child {
+      border-bottom: 0;
+    }
+
+    .lobby-row-code {
+      font-family: var(--display);
+      font-size: 26px;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      color: var(--cyan);
+      line-height: 1;
+    }
+
+    .lobby-row-mode {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ink);
+      border: 1px solid var(--line-strong);
+      background: var(--panel);
+      padding: 4px 8px;
+      text-align: center;
+      white-space: nowrap;
+    }
+
+    .lobby-row-host {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ink);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .lobby-row-free {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--muted);
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    .lobby-empty {
+      padding: 18px 0;
+      margin: 0;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .vis-tag {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 8px;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      border: 1px solid var(--line-strong);
+      color: var(--muted);
+    }
+
+    .vis-tag.is-public {
+      border-color: var(--cyan);
+      color: var(--cyan);
+    }
+
+    .host-warn {
+      margin-top: 14px;
+      padding: 10px 14px;
+      border: 1px solid rgba(248, 113, 113, 0.55);
+      background: #2C152B;
+      color: #FECACA;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    /* Phase 2/3: Custom rules & data notice */
+    .rules-box {
+      margin-top: 10px;
+      padding: 14px;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-top: 2px solid var(--cyan);
+    }
+
+    .rules-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .rules-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 8px;
     }
 
-    .entry-create .btn-primary {
-      min-height: 52px;
-      padding: 0 28px;
-      font-size: 15px;
+    .rule-field {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      min-width: 0;
+    }
+
+    .rule-field label {
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .rule-field input {
+      width: 100%;
+      min-height: 44px;
+      padding: 0 10px;
+      font-size: 14px;
+      font-weight: 700;
+      background: var(--panel-deep);
+      border: 1px solid var(--line-strong);
+      color: var(--ink);
+    }
+
+    .data-note {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-left: 3px solid var(--cyan);
+      background: var(--panel);
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+
+    .data-note strong {
+      color: var(--ink);
+    }
+
+    /* Phase 4: Awards & score explanations */
+    .awards-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1px;
+      background: var(--line);
+      border: 1px solid var(--line);
+      margin-top: 12px;
+    }
+
+    .award-cell {
+      background: var(--panel);
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      min-width: 0;
+    }
+
+    .award-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .award-detail {
+      font-size: 13px;
+      color: var(--ink);
+      font-weight: 600;
+      overflow-wrap: anywhere;
+    }
+
+    .rank-explain {
+      grid-column: 1 / -1;
+      font-size: 12px;
+      color: var(--muted);
+      padding-top: 4px;
+      line-height: 1.4;
     }
 
     .entry-join {
@@ -1474,8 +1754,8 @@
 
     .rank-row {
       display: grid;
-      grid-template-columns: 42px auto minmax(110px, 1.3fr) repeat(4, 58px) 92px;
-      gap: 12px;
+      grid-template-columns: 38px auto minmax(105px, 1.3fr) repeat(6, 48px) 52px 86px;
+      gap: 10px;
       align-items: center;
       padding: 12px 10px;
       border-bottom: 1px solid var(--line);
@@ -1724,6 +2004,33 @@
       .room-chip {
         display: none;
       }
+
+      .lobby-row {
+        grid-template-columns: 84px minmax(0, 1fr) auto;
+        gap: 8px 10px;
+      }
+
+      .lobby-row-host {
+        grid-column: 1 / 3;
+      }
+
+      .lobby-row-free {
+        grid-column: 1 / 3;
+        text-align: left;
+      }
+
+      .lobby-row button {
+        grid-column: 3;
+        grid-row: 1 / 4;
+      }
+
+      .rules-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .awards-grid {
+        grid-template-columns: 1fr;
+      }
     }
 
     @media (max-width: 390px) {
@@ -1792,8 +2099,46 @@
 
         <div class="entry-band">
           <div class="entry-create">
-            <span class="kicker">Host a session</span>
-            <button type="button" class="btn-primary" id="btn-create">Create room</button>
+            <span class="kicker">Host or Quick Play</span>
+            <div class="entry-opts">
+              <div class="seg-group" role="group" aria-label="Auction mode">
+                <button type="button" class="seg-btn" data-mode="mega" aria-pressed="true">Mega</button>
+                <button type="button" class="seg-btn" data-mode="ipl2027" aria-pressed="false">IPL 2027</button>
+              </div>
+              <div class="seg-group" role="group" aria-label="Room visibility">
+                <button type="button" class="seg-btn" data-vis="private" aria-pressed="true">Private</button>
+                <button type="button" class="seg-btn" data-vis="public" aria-pressed="false">Public</button>
+              </div>
+              <input id="host-name" class="entry-name-input" type="text" maxlength="24" placeholder="Your label (optional)" aria-label="Your display label">
+            </div>
+            <div class="entry-cta-row">
+              <button type="button" class="btn-primary" id="btn-create">Create room</button>
+              <button type="button" id="btn-quick">Quick Play</button>
+            </div>
+            <div id="mode-details">
+              <div class="rules-box" id="mega-rules-box">
+                <div class="rules-head">
+                  <span class="kicker">Custom rules (not official IPL rules)</span>
+                  <button type="button" class="btn-ghost" id="toggle-rules" style="min-height:36px;padding:0 10px;font-size:11px;">Edit</button>
+                </div>
+                <div class="rules-grid" id="mega-rules-fields" hidden>
+                  <div class="rule-field"><label for="r-purse">Purse (L)</label><input id="r-purse" type="number" min="1000" max="50000" value="12000"></div>
+                  <div class="rule-field"><label for="r-min">Min squad</label><input id="r-min" type="number" min="1" max="30" value="18"></div>
+                  <div class="rule-field"><label for="r-max">Max squad</label><input id="r-max" type="number" min="2" max="35" value="25"></div>
+                  <div class="rule-field"><label for="r-os">Max OS</label><input id="r-os" type="number" min="0" max="35" value="8"></div>
+                  <div class="rule-field"><label for="r-ret">Retentions</label><input id="r-ret" type="number" min="0" max="10" value="0"></div>
+                  <div class="rule-field"><label for="r-timer">Timer (s)</label><input id="r-timer" type="number" min="5" max="60" value="15"></div>
+                  <div class="rule-field"><label for="r-ext">Extend (s)</label><input id="r-ext" type="number" min="0" max="15" value="5"></div>
+                  <div class="rule-field"><label for="r-i100">Inc &lt;100L</label><input id="r-i100" type="number" min="1" max="200" value="5"></div>
+                  <div class="rule-field"><label for="r-i200">Inc &lt;200L</label><input id="r-i200" type="number" min="1" max="200" value="10"></div>
+                  <div class="rule-field"><label for="r-i500">Inc &lt;500L</label><input id="r-i500" type="number" min="1" max="200" value="20"></div>
+                  <div class="rule-field"><label for="r-iover">Inc 500L+</label><input id="r-iover" type="number" min="1" max="200" value="25"></div>
+                </div>
+              </div>
+              <div class="data-note" id="ipl-data-note" hidden>
+                <strong>Official IPL 2027 pre-auction state</strong> — starting purses and pool read from <code>iplt20.com/auction/2027</code>. Retained player names and unsold pool are not in the SSR HTML and can be added via <code>data/ipl2027_template.csv</code>. No sold prices are preloaded.
+              </div>
+            </div>
           </div>
           <form class="entry-join" id="join-form" novalidate>
             <label class="kicker" for="code-input">Have a 6-digit code?</label>
@@ -1803,6 +2148,14 @@
             </div>
           </form>
         </div>
+      </div>
+
+      <div class="lobbies-wrap" aria-label="Public waiting rooms">
+        <div class="lobbies-head">
+          <h2>Public waiting rooms</h2>
+          <span class="kicker num" id="lobby-count-label">0 open</span>
+        </div>
+        <div id="public-lobbies"><p class="lobby-empty">No public waiting rooms right now. Use Quick Play to start one.</p></div>
       </div>
 
       <div class="spec-strip">
@@ -1892,6 +2245,10 @@
 
       let me = {};
       let S = null;
+      let publicRooms = [];
+      let serverMeta = null;
+      let selectedMode = "mega";
+      let selectedPublic = false;
       let endsAtMs = 0;
       let activeTab = "auction";
       let confirmEnd = false;
@@ -1946,6 +2303,7 @@
       }
 
       function resetToHome() {
+        socket.emit("leaveRoom", () => {});
         S = null;
         me = {};
         hasReceivedState = false;
@@ -1963,6 +2321,67 @@
         } catch {}
         showMsg("", "info");
         render(false);
+      }
+
+      function renderPublicLobbies() {
+        const container = $("public-lobbies");
+        const countLabel = $("lobby-count-label");
+        if (!container || !countLabel) return;
+        countLabel.textContent = publicRooms.length + (publicRooms.length === 1 ? " open" : " open");
+        if (publicRooms.length === 0) {
+          container.innerHTML = '<p class="lobby-empty">No public waiting rooms right now. Use Quick Play to start one.</p>';
+          return;
+        }
+        container.innerHTML = '<ul class="lobby-list">' + publicRooms.map((rm) => {
+          const modeLabel = rm.mode === "ipl2027" ? "IPL 2027" : "Mega";
+          return `
+            <li class="lobby-row">
+              <span class="lobby-row-code num">${esc(rm.code)}</span>
+              <span class="lobby-row-mode">${esc(modeLabel)}</span>
+              <span class="lobby-row-host">Host: ${esc(rm.hostName)}</span>
+              <span class="lobby-row-free num">${esc(rm.free)} / ${esc(rm.total)} free</span>
+              <button type="button" data-action="join-lobby" data-arg="${esc(rm.code)}">Join</button>
+            </li>
+          `;
+        }).join("") + "</ul>";
+      }
+
+      socket.on("lobbies", (list) => {
+        publicRooms = Array.isArray(list) ? list : [];
+        renderPublicLobbies();
+      });
+
+      socket.on("meta", (m) => {
+        serverMeta = m || null;
+        const note = $("ipl-data-note");
+        if (note && serverMeta) {
+          if (!serverMeta.ipl2027Ready) {
+            note.innerHTML = "<strong>IPL 2027 dataset unavailable:</strong> " + esc(serverMeta.ipl2027Error || "Missing data/ipl2027.json");
+          } else {
+            note.innerHTML = "<strong>Official IPL 2027 pre-auction state</strong> (" + esc(serverMeta.ipl2027PoolCount) + " eligible pool players, fetched " + esc(serverMeta.ipl2027FetchedAt || "") + "). " +
+              (serverMeta.ipl2027Partial ? "Partial: retained squads and unsold players are pending CSV import (<code>data/ipl2027_template.csv</code>). " : "") +
+              "No auction sold players or prices are preloaded.";
+          }
+        }
+      });
+
+      function readMegaRules() {
+        const num = (id) => Number($(id).value);
+        return {
+          purse: num("r-purse"),
+          minSquad: num("r-min"),
+          maxSquad: num("r-max"),
+          maxOverseas: num("r-os"),
+          retentions: num("r-ret"),
+          timerSec: num("r-timer"),
+          extendSec: num("r-ext"),
+          increments: {
+            under100: num("r-i100"),
+            under200: num("r-i200"),
+            under500: num("r-i500"),
+            over500: num("r-iover"),
+          },
+        };
       }
 
       socket.on("connect", () => {
@@ -2021,7 +2440,44 @@
         resetToHome();
       });
 
-      $("btn-create").addEventListener("click", () => send("create"));
+      $("btn-create").addEventListener("click", () => {
+        const hostName = ($("host-name") ? $("host-name").value : "").trim();
+        const payload = { mode: selectedMode, isPublic: selectedPublic, hostName };
+        if (selectedMode === "mega") payload.rules = readMegaRules();
+        send("create", payload);
+      });
+
+      $("toggle-rules").addEventListener("click", () => {
+        const grid = $("mega-rules-fields");
+        const isHidden = grid.hidden;
+        grid.hidden = !isHidden;
+        $("toggle-rules").textContent = isHidden ? "Hide" : "Edit";
+      });
+
+      $("btn-quick").addEventListener("click", () => {
+        const hostName = ($("host-name") ? $("host-name").value : "").trim();
+        send("quickPlay", { mode: selectedMode, hostName });
+      });
+
+      document.querySelectorAll("[data-mode]").forEach((b) => {
+        b.addEventListener("click", () => {
+          selectedMode = b.dataset.mode;
+          document.querySelectorAll("[data-mode]").forEach((x) => {
+            x.setAttribute("aria-pressed", x.dataset.mode === selectedMode ? "true" : "false");
+          });
+          $("mega-rules-box").hidden = selectedMode !== "mega";
+          $("ipl-data-note").hidden = selectedMode !== "ipl2027";
+        });
+      });
+
+      document.querySelectorAll("[data-vis]").forEach((b) => {
+        b.addEventListener("click", () => {
+          selectedPublic = b.dataset.vis === "public";
+          document.querySelectorAll("[data-vis]").forEach((x) => {
+            x.setAttribute("aria-pressed", (x.dataset.vis === "public") === selectedPublic ? "true" : "false");
+          });
+        });
+      });
 
       $("join-form").addEventListener("submit", (e) => {
         e.preventDefault();
@@ -2075,6 +2531,23 @@
           } else {
             fallbackCopy(text, done);
           }
+        } else if (action === "copy-link") {
+          const text = S ? `${window.location.origin}${window.location.pathname}?room=${encodeURIComponent(S.code)}` : "";
+          const done = () => {
+            btn.textContent = "Link copied";
+            setTimeout(() => {
+              if (btn.isConnected) btn.textContent = "Copy invite link";
+            }, 1800);
+          };
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(done).catch(() => fallbackCopy(text, done));
+          } else {
+            fallbackCopy(text, done);
+          }
+        } else if (action === "toggle-vis") {
+          if (S) send("visibility", !S.isPublic);
+        } else if (action === "join-lobby") {
+          send("join", btn.dataset.arg);
         } else if (action === "tab") {
           activeTab = btn.dataset.arg;
           const arena = document.getElementById("arena-grid");
@@ -2185,26 +2658,40 @@
           `;
         }).join("");
 
+        const modeLabel = S.mode === "ipl2027"
+          ? "IPL 2027 Pre-Auction"
+          : (S.rules && S.rules.label ? S.rules.label : "Mega Auction (Custom rules)");
+        const visLabel = S.isPublic ? "Public" : "Private";
         const actionHtml = me.host
           ? `<span class="kicker">${takenCount < 2 ? "Need at least 2 franchises to start" : "Ready to open Lot 1"}</span>
-             <button type="button" class="btn-primary" data-action="start" ${canStart ? "" : "disabled"}>Start auction</button>`
+             <div class="entry-cta-row">
+               <button type="button" class="btn-ghost" data-action="home">Exit room</button>
+               <button type="button" class="btn-primary" data-action="start" ${canStart ? "" : "disabled"}>Start auction</button>
+             </div>`
           : `<span class="kicker">${mine ? "Picked " + esc(mine.id) + " · Waiting for host to start" : "Pick a franchise to enter the auction"}</span>
              <button type="button" class="btn-ghost" data-action="home">Exit room</button>`;
 
         el.innerHTML = `
           <div class="lobby-head">
             <div class="lobby-code-block">
-              <span class="kicker">Waiting room · Share code</span>
+              <div class="entry-opts">
+                <span class="kicker">Waiting room · ${esc(modeLabel)}</span>
+                <span class="vis-tag ${S.isPublic ? "is-public" : ""}">${esc(visLabel)}</span>
+              </div>
               <div class="lobby-code-row">
                 <h1 class="room-code num">${esc(S.code)}</h1>
                 <button type="button" data-action="copy">Copy code</button>
+                <button type="button" data-action="copy-link">Copy invite link</button>
+                ${me.host ? `<button type="button" class="btn-ghost" data-action="toggle-vis">${S.isPublic ? "Make private" : "Make public"}</button>` : ""}
               </div>
             </div>
             <div class="lobby-meta">
-              <span class="kicker">${me.host ? "You are host" : "Joined as bidder"}</span>
+              <span class="kicker">${me.host ? "You are host" : "Host: " + esc(S.hostName || "Host")}</span>
               <div class="lobby-count num">${takenCount} / 10 Franchises</div>
             </div>
           </div>
+
+          ${S.hostDisconnected ? '<div class="host-warn" role="alert">Host disconnected. Waiting briefly before transferring host to another online player.</div>' : ""}
 
           <div class="lobby-section-head">
             <h2>Select your franchise</h2>
@@ -2355,8 +2842,8 @@
                       <span class="player-spec-val is-price num">${fmtL(p.base)}</span>
                     </div>
                     <div class="player-spec">
-                      <span class="kicker">Demo rating</span>
-                      <span class="player-spec-val num">${esc(p.rating)}</span>
+                      <span class="kicker">${p.rating === null || p.rating === undefined ? "Stats rating" : (S.mode === "ipl2027" ? "Role rating" : "Demo rating")}</span>
+                      <span class="player-spec-val num">${p.rating === null || p.rating === undefined ? "No stats" : esc(p.rating)}</span>
                     </div>
                   </div>
                 ` : ""}
@@ -2406,6 +2893,7 @@
 
       function renderResults(el, mine) {
         const list = S.results || [];
+        const awards = S.awards || [];
         const top3 = list.slice(0, 3);
         const maxScore = Math.max(100, ...list.map((r) => Number(r.score) || 0));
 
@@ -2424,15 +2912,31 @@
             <div class="pod-metrics num">
               <span>BAT <strong>${esc(r.batting)}</strong></span>
               <span>BOWL <strong>${esc(r.bowling)}</strong></span>
+              <span>FORM <strong>${esc(r.recentForm ?? "-")}</strong></span>
               <span>BAL <strong>${esc(r.balance)}</strong></span>
               <span>DEP <strong>${esc(r.depth)}</strong></span>
+              <span>VAL <strong>${esc(r.value ?? "-")}</strong></span>
             </div>
-            <div class="kicker num">Purse left: ${fmtL(r.purse)}</div>
+            <div class="kicker num">Conf: ${esc(r.confidence ?? 100)}% · Purse left: ${fmtL(r.purse)}</div>
           </article>
         `).join("");
 
+        const awardsHtml = awards.length > 0
+          ? `<h2 class="ranking-title">Awards</h2>
+             <div class="awards-grid">${awards.map((a) => `
+               <article class="award-cell">
+                 <div class="award-head">
+                   <span class="kicker">${esc(a.title)}</span>
+                   ${a.teamId ? badgeHtml(a.teamId, "badge-sm") : '<span class="kicker">N/A</span>'}
+                 </div>
+                 <div class="award-detail">${esc(a.detail)}</div>
+               </article>
+             `).join("")}</div>`
+          : "";
+
         const rowsHtml = list.map((r, i) => {
           const pct = Math.max(0, Math.min(100, (Number(r.score) / maxScore) * 100));
+          const explain = Array.isArray(r.explanation) ? r.explanation.join(" · ") : "";
           return `
             <div class="rank-row ${i === 0 ? "is-winner" : ""}">
               <div class="rank-pos num">${i + 1}</div>
@@ -2446,9 +2950,13 @@
               </div>
               <div class="rank-sub num col-hide-sm">${esc(r.batting)}</div>
               <div class="rank-sub num col-hide-sm">${esc(r.bowling)}</div>
+              <div class="rank-sub num col-hide-sm">${esc(r.recentForm ?? "-")}</div>
               <div class="rank-sub num col-hide-sm">${esc(r.balance)}</div>
               <div class="rank-sub num col-hide-sm">${esc(r.depth)}</div>
+              <div class="rank-sub num col-hide-sm">${esc(r.value ?? "-")}</div>
+              <div class="rank-sub num col-hide-sm">${esc(r.confidence ?? 100)}%</div>
               <div class="rank-purse num">${fmtL(r.purse)}</div>
+              ${explain ? `<div class="rank-explain">${esc(explain)}</div>` : ""}
             </div>
           `;
         }).join("");
@@ -2484,6 +2992,8 @@
 
           <div class="podium">${podHtml}</div>
 
+          ${awardsHtml}
+
           <h2 class="ranking-title">Full ranking</h2>
           <div class="rank-list" role="table" aria-label="Full franchise ranking">
             <div class="rank-row is-head" role="row">
@@ -2492,8 +3002,11 @@
               <div>Score</div>
               <div class="col-hide-sm" style="text-align:right">Bat</div>
               <div class="col-hide-sm" style="text-align:right">Bowl</div>
+              <div class="col-hide-sm" style="text-align:right">Form</div>
               <div class="col-hide-sm" style="text-align:right">Bal</div>
               <div class="col-hide-sm" style="text-align:right">Dep</div>
+              <div class="col-hide-sm" style="text-align:right">Val</div>
+              <div class="col-hide-sm" style="text-align:right">Conf</div>
               <div style="text-align:right">Purse</div>
             </div>
             ${rowsHtml}
@@ -2506,10 +3019,12 @@
       /* Smooth authoritative timer tick */
       function tick() {
         if (!S || S.status !== "live") return;
+        const timerMs = S.rules && S.rules.timer ? S.rules.timer : RULES.timerMs;
+        const extendMs = S.rules && S.rules.extend !== undefined ? S.rules.extend : RULES.extendMs;
         const leftMs = Math.max(0, endsAtMs - Date.now());
         const secs = Math.ceil(leftMs / 1000);
-        const ratio = Math.max(0, Math.min(1, leftMs / RULES.timerMs));
-        const urgent = leftMs > 0 && leftMs <= RULES.extendMs;
+        const ratio = Math.max(0, Math.min(1, leftMs / timerMs));
+        const urgent = leftMs > 0 && leftMs <= extendMs;
 
         const numEl = $("clock-num");
         const ringEl = $("clock-ring");
