@@ -665,7 +665,7 @@ export default function AuctionArenaPage() {
                         aria-pressed={mode === "mega"}
                         onClick={() => setMode("mega")}
                       >
-                        Mega
+                        Mega (Demo)
                       </button>
                       <button
                         type="button"
@@ -673,7 +673,7 @@ export default function AuctionArenaPage() {
                         aria-pressed={mode === "replay_2027"}
                         onClick={() => setMode("replay_2027")}
                       >
-                        IPL 2027
+                        IPL 2027 (Real)
                       </button>
                     </div>
                     <div className="seg-group" role="group" aria-label="Room visibility">
@@ -863,10 +863,11 @@ export default function AuctionArenaPage() {
                     </div>
                   ) : (
                     <div className="data-note">
-                      <strong>Official IPL 2027 pre-auction state</strong> — starting purses and 68
-                      eligible players from <code>iplt20.com/auction/2027</code>. Retained player
-                      lists &amp; unsold pool are not in the SSR HTML (pending CSV import). Zero
-                      sold prices are preloaded.
+                      <strong>Official IPL 2027 pre-auction state</strong> — all 10 retained/traded
+                      squads (181 players) &amp; all 295 eligible pool players from{" "}
+                      <code>iplt20.com/auction/2027</code>. Ratings &amp; recent form use open
+                      Cricsheet IPL data (ODC-By, 2025/2026 recent window). Zero auction sold prices
+                      are preloaded.
                     </div>
                   )}
                 </div>
@@ -1211,9 +1212,19 @@ export default function AuctionArenaPage() {
                                 : "Demo rating"}
                           </span>
                           <span className="player-spec-val num">
-                            {state.player.rating === null ? "No stats" : state.player.rating}
+                            {state.player.rating === null
+                              ? "No stats"
+                              : `${state.player.rating}${typeof state.player.confidence === "number" && state.player.verified ? ` (${Math.round(state.player.confidence * 100)}%)` : ""}`}
                           </span>
                         </div>
+                        {typeof state.player.stats?.recentFormIndex === "number" && (
+                          <div className="player-spec">
+                            <span className="kicker">Form (2025/26)</span>
+                            <span className="player-spec-val num">
+                              {Math.round(state.player.stats.recentFormIndex)}
+                            </span>
+                          </div>
+                        )}
                       </div>
                     </>
                   )}
@@ -1351,6 +1362,7 @@ export default function AuctionArenaPage() {
                               <div className="squad-item-name">{x.name}</div>
                               <div className="squad-item-meta">
                                 {x.role} · {x.overseas ? "Overseas" : "Indian"}
+                                {x.isRetained ? " · Retained" : ""}
                               </div>
                             </div>
                             <div className="squad-item-price num">{fmtL(x.price)}</div>

@@ -116,22 +116,31 @@ test("reconcileHost transfers host after grace window and shouldRemoveRoom clean
   assert.equal(shouldRemoveRoom(r, 0, LOBBY_TIMINGS.emptyWaitingRemoveMs + 1), true);
 });
 
-// PHASE 2 TESTS: IPL 2027 DATA VALIDATION
-test("validateIpl2027Dataset accepts data/ipl2027.json and rejects forbidden post-auction fields", () => {
+// PHASE 2 TESTS: IPL 2027 DATA VALIDATION (COMPLETE RETAINED SQUADS + FULL POOL)
+test("validateIpl2027Dataset accepts complete data/ipl2027.json and rejects forbidden post-auction fields", () => {
   const raw = JSON.parse(readFileSync("data/ipl2027.json", "utf8"));
   const res = validateIpl2027Dataset(raw);
   assert.equal(res.error, null);
   assert.ok(res.data);
+  assert.equal(res.data.partial, false);
   assert.equal(res.data.teams.length, 10);
-  assert.ok(res.data.pool.length > 0);
-  assert.ok(res.data.pool.every(p => p.rating === null)); // no invented ratings
+  assert.equal(res.data.pool.length, 295);
+  const totalRetained = res.data.teams.reduce((s, t) => s + t.retainedPlayers.length, 0);
+  assert.equal(totalRetained, 181);
+  // Some pool players have real Cricsheet ratings; unplayed players remain null (never invented)
+  assert.ok(res.data.pool.some(p => p.rating !== null && typeof p.stats?.recentFormIndex === "number"));
+  assert.ok(res.data.pool.some(p => p.rating === null && p.confidence === 0));
 
-  // Starting an IPL 2027 room uses real pre-auction starting purses
+  // Starting an IPL 2027 room pre-loads retained squads & exact pre-auction purses
   const r = newRoom("500001", "h1", { mode: "ipl2027", ipl2027Data: res.data });
-  const csk = r.teams.find(t => t.id === "CSK");
-  const gt = r.teams.find(t => t.id === "GT");
-  assert.equal(csk?.purse, 3405);
-  assert.equal(gt?.purse, 905);
+  const csk = r.teams.find(t => t.id === "CSK")!;
+  const gt = r.teams.find(t => t.id === "GT")!;
+  assert.equal(csk.purse, 3405);
+  assert.equal(csk.squad.length, 18); // CSK starts with 18 retained players
+  assert.equal(csk.squad.filter(p => p.overseas).length, 5);
+  assert.ok(csk.squad.every(p => p.retained === true));
+  assert.equal(gt.purse, 905);
+  assert.equal(gt.squad.length, 22);
   assert.equal(r.rules.isCustom, false);
 
   // Reject leaked post-auction fields
@@ -247,4 +256,25 @@ test("rankTeams uses configurable weights, explains every score, breaks ties det
   assert.equal(awards.find(a => a.key === "bestSquad")?.teamId, "CSK");
   assert.equal(awards.find(a => a.key === "costliestSigning")?.playerName, "Ace Bowl");
   assert.equal(awards.find(a => a.key === "biggestBargain")?.playerName, "Ace Bat");
+});
+
+test("recentForm uses real recentFormIndex independently from overall rating", () => {
+  const hotForm: Team[] = [
+    {
+      id: "CSK",
+      purse: 3000,
+      squad: [
+        { id: 1, name: "Hot Form", role: "BAT", overseas: false, base: 100, rating: 50, confidence: 0.9, price: 200, stats: { recentFormIndex: 92 } },
+      ],
+    },
+    {
+      id: "MI",
+      purse: 3000,
+      squad: [
+        { id: 2, name: "Cold Form", role: "BAT", overseas: false, base: 100, rating: 50, confidence: 0.9, price: 200, stats: { recentFormIndex: 25 } },
+      ],
+    },
+  ];
+  const ranked = rankTeams(hotForm);
+  assert.ok(ranked.find(t => t.id === "CSK")!.recentForm > ranked.find(t => t.id === "MI")!.recentForm);
 });

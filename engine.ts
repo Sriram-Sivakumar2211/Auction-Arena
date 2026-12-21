@@ -72,6 +72,7 @@ export type Ipl2027TeamData = {
   totalPurseL: number;
   retainedSpentL: number;
   startingPurseL: number;
+  purseAdjustmentL?: number;
   retainedCount: number;
   retainedPlayers: {
     id?: number;
@@ -81,6 +82,10 @@ export type Ipl2027TeamData = {
     nationality: string;
     capped?: boolean | null;
     retentionPriceL: number;
+    acquisitionType?: "retained" | "traded";
+    rating?: number | null;
+    confidence?: number;
+    stats?: PlayerStats;
   }[];
 };
 
@@ -303,10 +308,16 @@ export function validateIpl2027Dataset(raw: unknown): { data: Ipl2027Dataset | n
     if (!Array.isArray(t.retainedPlayers)) {
       return { data: null, error: `retainedPlayers must be an array for franchise ${t.id}.` };
     }
+    if (t.retainedPlayers.length > 0 && t.retainedPlayers.length !== t.retainedCount) {
+      return { data: null, error: `Retained player count mismatch for franchise ${t.id}.` };
+    }
     for (const rp of t.retainedPlayers) {
       if (!rp.name || !VALID_ROLES.has(rp.role) || typeof rp.overseas !== "boolean" ||
           typeof rp.nationality !== "string" || !Number.isInteger(rp.retentionPriceL) || rp.retentionPriceL < 0) {
         return { data: null, error: `Invalid retained player entry in ${t.id}.` };
+      }
+      if (rp.rating !== undefined && rp.rating !== null && (typeof rp.rating !== "number" || !Number.isFinite(rp.rating) || rp.rating < 0 || rp.rating > 100)) {
+        return { data: null, error: `Invalid retained player rating in ${t.id} (${rp.name}).` };
       }
     }
   }
@@ -437,8 +448,9 @@ export const newRoom = (code: string, host: string, opts: NewRoomOptions = {}): 
         nationality: rp.nationality,
         capped: rp.capped ?? null,
         base: rp.retentionPriceL,
-        rating: null,
-        confidence: 0,
+        rating: rp.rating ?? null,
+        confidence: typeof rp.confidence === "number" ? rp.confidence : (rp.rating != null ? 1 : 0),
+        stats: rp.stats,
         price: rp.retentionPriceL,
         retained: true,
       })),
@@ -753,11 +765,19 @@ export function rankTeams(
     const batting = topAvg(["BAT", "WK", "AR"], 5);
     const bowling = topAvg(["BOWL", "AR"], 5);
 
+    // Recent form uses verified recentFormIndex ONLY (never copies overall rating);
+    // missing recent form uses neutral prior 50 and lowers reported confidence.
     const recentVals = t.squad
-      .map(p => typeof p.stats?.recentFormIndex === "number" ? p.stats.recentFormIndex : playerAbility(p))
+      .map(p => typeof p.stats?.recentFormIndex === "number" ? p.stats.recentFormIndex : null)
+      .filter((v): v is number => v !== null)
       .sort((a, b) => b - a)
       .slice(0, 11);
-    const recentForm = recentVals.length > 0 ? recentVals.reduce((a, b) => a + b, 0) / 11 : 0;
+    const hasRecentData = recentVals.length > 0;
+    const recentForm = t.squad.length === 0
+      ? 0
+      : hasRecentData
+        ? (recentVals.reduce((a, b) => a + b, 0) + Math.max(0, Math.min(11, t.squad.length) - recentVals.length) * NEUTRAL_RATING) / Math.min(11, Math.max(11, t.squad.length))
+        : NEUTRAL_RATING;
 
     const need: [Role, number][] = [["WK", 2], ["BAT", 5], ["AR", 3], ["BOWL", 6]];
     const balance = need.reduce(

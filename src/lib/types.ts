@@ -35,6 +35,20 @@ export interface RoomRulesView {
   label: string;
 }
 
+export interface PlayerStatsView {
+  matches?: number;
+  recentMatches?: number;
+  recentFormIndex?: number;
+  battingIndex?: number;
+  bowlingIndex?: number;
+  runs?: number;
+  strikeRate?: number;
+  wickets?: number;
+  economy?: number;
+  source?: string;
+  updatedAt?: string;
+}
+
 export interface PlayerView {
   id: number;
   name: string;
@@ -44,12 +58,15 @@ export interface PlayerView {
   capped?: boolean | null;
   base: number;
   rating: number | null;
+  confidence?: number | null;
+  stats?: PlayerStatsView | null;
   verified?: boolean;
   photoUrl?: string | null;
 }
 
 export interface SquadPlayerView extends PlayerView {
   price: number;
+  isRetained?: boolean;
 }
 
 export interface TeamView {

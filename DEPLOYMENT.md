@@ -20,20 +20,21 @@ Architecture:
 
 ---
 
-## 2. Database Migration
+## 2. Database Migrations (Run ALL 3 in order)
 
-1. Open your Supabase project → **SQL Editor** → **New query**.
-2. Copy the entire contents of `supabase/migrations/0001_auction_arena.sql`.
-3. Click **Run**.
-4. Verify the tables exist in **Table Editor**:
-   - `players` (60 seeded demo rows)
-   - `rooms`
-   - `room_teams`
-   - `squad_players`
-   - `bids`
-   - `room_results`
+1. Open your Supabase project → **SQL Editor** → **+ New query**.
+2. Run each migration file in exact order (each is idempotent and safe to re-run):
+   1. `supabase/migrations/0001_auction_arena.sql` — core tables, RLS, private Realtime policies, RPCs, and 60 demo players for `Mega (Demo)` mode.
+   2. `supabase/migrations/0002_phases_1_to_4.sql` — public/private rooms, `list_public_rooms`, `quick_play`, `set_room_visibility`, custom Mega Auction rules, ranking weights (`20/20/20/25/10/5`), explanations, and 6 awards.
+   3. `supabase/migrations/0003_complete_ipl2027_and_form.sql` — all **181 retained/traded players** (`is_retained = true`), all **295 eligible IPL 2027 pool players**, real Cricsheet IPL `2025/2026` stats & `recentFormIndex`, and updated `create_room` / `compute_room_results` / `get_room_state`.
+3. Verify in **Table Editor**:
+   - `players` (`60` demo `mega` + `295` `replay_2027` pool + `181` `ipl2027_retained` = `536` rows)
+   - `ipl2027_retained` (`181` rows across all 10 teams)
+   - `rooms`, `room_teams`, `squad_players`, `bids`, `room_results`
 
-To load verified IPL 2027 data later, insert rows into `public.players` with `pool_type = 'replay_2027'` and `verified = true`.
+Data provenance:
+- Pre-auction squads, purses & pool: official `https://www.iplt20.com/auction/2027` pages/BFF (zero auction sold outcomes preloaded).
+- Player statistics & recent form: [Cricsheet IPL JSON](https://cricsheet.org/downloads/) under the Open Data Commons Attribution License (ODC-By).
 
 ---
 
