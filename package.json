@@ -1,0 +1,2 @@
+{"name":"auction-arena","private":true,"scripts":{"dev":"tsx server.ts","test":"tsx --test engine.test.ts"},
+"dependencies":{"express":"^4.21.0","socket.io":"^4.8.0","tsx":"^4.19.0"}}

@@ -1,0 +1,39 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Auction Arena</title>
+<style>
+body{margin:0;background:#0d1b34;color:#eef4ff;font:16px system-ui,sans-serif;padding:16px 16px 140px}
+main{max-width:900px;margin:auto}button,input{font:inherit;min-height:44px;padding:0 16px;border-radius:6px;border:1px solid #38558c;background:#172a4d;color:inherit}
+button:disabled{opacity:.45}.go{background:#22d3ee;color:#06142b;font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.price{font-size:48px;color:#ffd166;font-variant-numeric:tabular-nums}
+#dock{position:fixed;left:0;right:0;bottom:0;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:#08122a}#dock button{width:100%}
+</style>
+<main><h1>Auction Arena</h1>
+<div id="entry"><button class="go" id="create">Create room</button> <input id="code" placeholder="Room code" inputmode="numeric"> <button id="join">Join room</button></div>
+<p id="msg" role="status"></p><div id="view"></div></main><div id="dock" hidden><button class="go" id="bid"></button></div>
+<script src="/socket.io/socket.io.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+let token=sessionStorage.token||(sessionStorage.token=Math.random().toString(36).slice(2)+Date.now());
+const socket=io({auth:{token}});let me={},S,end=0;
+const send=(ev,arg)=>socket.emit(ev,arg,r=>{$("msg").textContent=r.error||"";if(!r.error){me=r;sessionStorage.room=r.code;render()}});
+socket.on("connect",()=>{const c=sessionStorage.room||new URLSearchParams(location.search).get("room");if(c)send("join",c)});
+socket.on("state",s=>{S=s;end=Date.now()+s.left;render()});
+$("create").onclick=()=>send("create");$("join").onclick=()=>send("join",$("code").value.trim());
+$("bid").onclick=()=>send("bid",S.next);
+$("view").onclick=e=>{const b=e.target.closest("button");if(b)send(b.dataset.ev,b.dataset.arg)};
+function render(){
+ if(!S)return;$("entry").hidden=true;$("dock").hidden=S.status!=="live"||!me.mine;
+ const mine=S.teams.find(t=>t.id===me.mine),p=S.player;let h="";
+ if(S.status==="waiting")h=`<h2>Room ${S.code}</h2><p>Pick your franchise. The host starts once two are taken.</p>`;
+ if(S.status==="live")h=`<p>Lot ${S.lot+1} of ${S.total}. ${S.last||""}</p><h2>${p.name}</h2><p>${p.role}, ${p.overseas?"Overseas":"Indian"}, base ₹${p.base}L, demo rating ${p.rating}</p><div class="price">₹${S.bid||p.base}L</div><p>${S.leader?S.leader+" leads":"No bids yet"}. <b id="clock"></b></p>`;
+ if(S.status==="done")h="<h2>Final rankings</h2><ol>"+S.results.map(r=>`<li><b>${r.id}: ${r.score}</b><br>Batting ${r.batting}, bowling ${r.bowling}, balance ${r.balance}, depth ${r.depth}, purse ₹${r.purse}L</li>`).join("")+"</ol>";
+ h+='<div class="grid">'+S.teams.map(t=>`<button data-ev="pick" data-arg="${t.id}" ${S.status!=="waiting"||(t.taken&&t.id!==me.mine)?"disabled":""}>${t.id}${t.id===me.mine?" (you)":""}<br><small>₹${t.purse}L, ${t.squad.length} players</small></button>`).join("")+"</div>";
+ if(me.host&&S.status!=="done")h+=`<p><button data-ev="${S.status==="waiting"?"start":"end"}">${S.status==="waiting"?"Start auction":"End auction"}</button></p>`;
+ if(mine)h+="<h3>Your squad</h3><ul>"+mine.squad.map(x=>`<li>${x.name}, ${x.role}, ₹${x.price}L</li>`).join("")+"</ul>";
+ $("view").innerHTML=h;
+ $("bid").textContent=`Bid ₹${S.next}L`;$("bid").disabled=S.leader===me.mine;tick();
+}
+function tick(){const c=$("clock");if(c)c.textContent=Math.max(0,Math.ceil((end-Date.now())/1000))+"s left"}
+setInterval(tick,250);
+</script>
