@@ -1,15 +1,26 @@
-# Auction Arena (core build)
-Run: `npm install`, then `npm run dev`, then open http://localhost:3000 in two tabs. Test: `npm test`.
+# Auction Arena
 
-## Checklist
-- [x] Rooms and codes, franchise selection, server-side bidding, timer extension, sold/unsold, purse and squad rules, rejoin, basic ranking
-- [ ] Next.js, Tailwind and shadcn UI, landing page
-- [ ] Supabase auth, database, persistence
-- [ ] Public lobbies, Quick Play, invite links, ready status, AI franchises
-- [ ] Verified IPL 2027 data and Mega Auction settings
-- [ ] Recent form and value ratings, awards, sharing, leaderboard, admin
-- [ ] Integration, end-to-end and responsive tests, deployment
+Multiplayer cricket auction app migrated to a **$0/month cloud architecture**:
+- **Frontend**: Next.js (App Router) on Vercel Hobby
+- **Database**: Supabase Free PostgreSQL (`supabase/migrations/0001_auction_arena.sql`)
+- **Auth**: Supabase Auth (Anonymous sign-in)
+- **Multiplayer**: Supabase Realtime private Broadcast + Presence (`room:<code>`)
+- **Bid validation**: Transactional PostgreSQL RPCs with `FOR UPDATE` row-level locking
 
-## Architecture
-Next.js (Vercel) -> Socket.IO Node server (persistent host) -> Supabase Postgres.
-engine.ts holds pure auction rules, so it can move into the full stack unchanged.
+## Quick Start
+
+1. Copy `.env.example` to `.env.local` and add your Supabase URL & anon key.
+2. Run `supabase/migrations/0001_auction_arena.sql` in your Supabase SQL Editor.
+3. Run:
+   ```bash
+   npm install
+   npm test
+   npm run dev
+   ```
+4. Open `http://localhost:3000`.
+
+See [DEPLOYMENT.md](./DEPLOYMENT.md) for full Supabase + Vercel deployment instructions, RLS setup, and free-tier notes.
+
+## Legacy Reference
+
+`server.ts` and `public/index.html` are kept only as the original Socket.IO prototype reference. The active app lives in `src/app/` and `src/lib/`. `engine.ts` and `engine.test.ts` remain pure unit-tested auction rules.
