@@ -222,43 +222,33 @@ create policy "room_results_select_member"
   using (public.is_room_member(room_id));
 
 -- Private Realtime Broadcast authorization (realtime.messages)
--- Channel naming convention: room:<code>
--- Only authenticated users who are members of that room can join/receive.
+-- Uses a SECURITY DEFINER helper so nested RLS never blocks authorized members.
+create or replace function public.can_access_room_topic(p_topic text)
+returns boolean language sql stable security definer set search_path = public as $$
+  select exists (
+    select 1 from public.rooms r
+    where p_topic like 'room:%'
+      and r.code = substring(p_topic from 6)
+      and (
+        r.host_id = auth.uid()
+        or r.status = 'waiting'
+        or exists (
+          select 1 from public.room_teams rt
+          where rt.room_id = r.id and rt.owner_id = auth.uid()
+        )
+      )
+  );
+$$;
+
 drop policy if exists "realtime_room_read" on realtime.messages;
 create policy "realtime_room_read"
   on realtime.messages for select to authenticated
-  using (
-    realtime.topic() like 'room:%'
-    and exists (
-      select 1 from public.rooms r
-      where r.code = substring(realtime.topic() from 6)
-        and (
-          r.host_id = auth.uid()
-          or exists (
-            select 1 from public.room_teams rt
-            where rt.room_id = r.id and rt.owner_id = auth.uid()
-          )
-        )
-    )
-  );
+  using (public.can_access_room_topic(realtime.topic()));
 
 drop policy if exists "realtime_room_write" on realtime.messages;
 create policy "realtime_room_write"
   on realtime.messages for insert to authenticated
-  with check (
-    realtime.topic() like 'room:%'
-    and exists (
-      select 1 from public.rooms r
-      where r.code = substring(realtime.topic() from 6)
-        and (
-          r.host_id = auth.uid()
-          or exists (
-            select 1 from public.room_teams rt
-            where rt.room_id = r.id and rt.owner_id = auth.uid()
-          )
-        )
-    )
-  );
+  with check (public.can_access_room_topic(realtime.topic()));
 
 -- ============================================================================
 -- 6. DATABASE-TRIGGERED REALTIME BROADCAST
@@ -800,7 +790,7 @@ begin
     return jsonb_build_object('error', 'No room with that code');
   end if;
 
-  if not public.is_room_member(v_room.id) and not (v_room.status = 'waiting' and v_room.is_private = false) then
+  if not public.is_room_member(v_room.id) and v_room.status <> 'waiting' then
     return jsonb_build_object('error', 'Not authorized to view this room');
   end if;
 
