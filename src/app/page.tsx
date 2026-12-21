@@ -95,49 +95,71 @@ export default function AuctionArenaPage() {
     if (!activeCode || !userId || !ready) return;
 
     const supabase = getSupabaseBrowserClient();
-    const channel = supabase.channel(`room:${activeCode}`, {
-      config: {
-        private: true,
-        broadcast: { self: false },
-        presence: { key: userId },
-      },
-    });
+    let cancelled = false;
 
-    channelRef.current = channel;
+    // Fetch authoritative DB state immediately so UI never waits on WebSocket handshake
+    void refreshState(activeCode);
 
-    channel
-      .on("broadcast", { event: "state_changed" }, () => {
-        void refreshState(activeCode);
-      })
-      .on("presence", { event: "sync" }, () => {
-        const presences = channel.presenceState();
-        setOnlineCount(Object.keys(presences).length);
-      })
-      .subscribe(async (status) => {
-        if (status === "SUBSCRIBED") {
-          setConnected(true);
-          await channel.track({ userId, joinedAt: new Date().toISOString() });
-          await refreshState(activeCode);
-        } else if (status === "CHANNEL_ERROR" || status === "TIMED_OUT") {
-          setConnected(false);
-          showError("Realtime connection interrupted. Retrying...");
-        } else if (status === "CLOSED") {
-          setConnected(false);
-        }
+    void (async () => {
+      try {
+        await supabase.realtime.setAuth();
+      } catch {
+        // Continue with existing session token
+      }
+      if (cancelled) return;
+
+      const channel = supabase.channel(`room:${activeCode}`, {
+        config: {
+          private: true,
+          broadcast: { self: false },
+          presence: { key: userId },
+        },
       });
+
+      channelRef.current = channel;
+
+      channel
+        .on("broadcast", { event: "state_changed" }, () => {
+          void refreshState(activeCode);
+        })
+        .on("presence", { event: "sync" }, () => {
+          const presences = channel.presenceState();
+          setOnlineCount(Object.keys(presences).length);
+        })
+        .subscribe(async (status, err) => {
+          if (status === "SUBSCRIBED") {
+            setConnected(true);
+            showInfo("");
+            await channel.track({ userId, joinedAt: new Date().toISOString() });
+            await refreshState(activeCode);
+          } else if (status === "CHANNEL_ERROR" || status === "TIMED_OUT") {
+            setConnected(false);
+            showError(
+              err?.message
+                ? `Realtime error: ${err.message}`
+                : "Realtime connection interrupted. Retrying..."
+            );
+          } else if (status === "CLOSED") {
+            setConnected(false);
+          }
+        });
+    })();
 
     // Reconnect sync on tab focus / network restore
     const handleOnline = () => void refreshState(activeCode);
     window.addEventListener("online", handleOnline);
 
     return () => {
+      cancelled = true;
       window.removeEventListener("online", handleOnline);
       setConnected(false);
       setOnlineCount(0);
-      channelRef.current = null;
-      void supabase.removeChannel(channel);
+      if (channelRef.current) {
+        void supabase.removeChannel(channelRef.current);
+        channelRef.current = null;
+      }
     };
-  }, [activeCode, userId, ready, refreshState, showError]);
+  }, [activeCode, userId, ready, refreshState, showError, showInfo]);
 
   // Authoritative server-timestamp countdown + auto-finalize when deadline passes
   useEffect(() => {
