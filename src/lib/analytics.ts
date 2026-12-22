@@ -247,15 +247,15 @@ export async function generateResultsCardPng(options: {
   if (!ctx) return null;
 
   // Background
-  ctx.fillStyle = "#0A1330";
+  ctx.fillStyle = "#0B0D12";
   ctx.fillRect(0, 0, width, height);
 
-  // Top cyan bar
-  ctx.fillStyle = "#22D3EE";
+  // Top accent bar
+  ctx.fillStyle = "#FF6B1A";
   ctx.fillRect(0, 0, width, 10);
 
   // Header
-  ctx.fillStyle = "#22D3EE";
+  ctx.fillStyle = "#FF6B1A";
   ctx.font = "700 22px system-ui, sans-serif";
   ctx.fillText(`AUCTION ARENA  ·  ROOM ${options.code}  ·  ${options.modeLabel.toUpperCase()}`, 56, 68);
 
@@ -265,7 +265,7 @@ export async function generateResultsCardPng(options: {
 
   const winner = options.ranked[0];
   if (winner) {
-    ctx.fillStyle = "#132150";
+    ctx.fillStyle = "#151923";
     ctx.fillRect(56, 168, width - 112, 92);
     ctx.fillStyle = "#FFC94D";
     ctx.fillRect(56, 168, 8, 92);
@@ -283,7 +283,7 @@ export async function generateResultsCardPng(options: {
   // Ranking rows
   let y = 304;
   ctx.font = "700 16px system-ui, sans-serif";
-  ctx.fillStyle = "#9FB0DA";
+  ctx.fillStyle = "#9BA3B4";
   ctx.fillText("RK", 68, y);
   ctx.fillText("TEAM", 124, y);
   ctx.fillText("SCORE", 480, y);
@@ -295,16 +295,16 @@ export async function generateResultsCardPng(options: {
 
   for (let i = 0; i < rowCount; i++) {
     const r = options.ranked[i];
-    ctx.fillStyle = i === 0 ? "rgba(255,201,77,0.12)" : i % 2 === 0 ? "#101D46" : "#0D183D";
+    ctx.fillStyle = i === 0 ? "rgba(255,201,77,0.12)" : i % 2 === 0 ? "#151923" : "#10131B";
     ctx.fillRect(56, y, width - 112, 54);
-    ctx.fillStyle = i === 0 ? "#FFC94D" : "#9FB0DA";
+    ctx.fillStyle = i === 0 ? "#FFC94D" : "#9BA3B4";
     ctx.font = "800 22px system-ui, sans-serif";
     ctx.fillText(`#${i + 1}`, 68, y + 35);
     ctx.fillStyle = "#F1F5FF";
     ctx.font = "700 22px system-ui, sans-serif";
     const nameLabel = `${r.id}${r.ownerName ? ` · ${r.ownerName}` : ""}`.slice(0, 22);
     ctx.fillText(nameLabel, 124, y + 35);
-    ctx.fillStyle = i === 0 ? "#FFC94D" : "#22D3EE";
+    ctx.fillStyle = i === 0 ? "#FFC94D" : "#FF6B1A";
     ctx.fillText(`${r.score}`, 480, y + 35);
     ctx.fillStyle = "#F1F5FF";
     ctx.fillText(`${r.squadCount ?? 0}`, 680, y + 35);
@@ -316,7 +316,7 @@ export async function generateResultsCardPng(options: {
   }
 
   // Footer disclaimer
-  ctx.fillStyle = "#7D91C4";
+  ctx.fillStyle = "#6E778B";
   ctx.font = "500 15px system-ui, sans-serif";
   ctx.fillText("Fan project — not affiliated with or endorsed by IPL/BCCI. Stats: Cricsheet (ODC-By).", 56, height - 22);
 

@@ -196,13 +196,13 @@ export const HomeView = React.memo(function HomeView({
                 </div>
                 <div className="preview-clock">
                   <svg viewBox="0 0 64 64" width="64" height="64">
-                    <circle cx="32" cy="32" r={PREVIEW_RING_R} fill="none" stroke="#132150" strokeWidth="5" />
+                    <circle cx="32" cy="32" r={PREVIEW_RING_R} fill="none" stroke="#1F2533" strokeWidth="5" />
                     <circle
                       cx="32"
                       cy="32"
                       r={PREVIEW_RING_R}
                       fill="none"
-                      stroke="#22D3EE"
+                      stroke="#FF6B1A"
                       strokeWidth="5"
                       strokeDasharray={PREVIEW_RING_C.toFixed(2)}
                       strokeDashoffset={(PREVIEW_RING_C * 0.38).toFixed(2)}

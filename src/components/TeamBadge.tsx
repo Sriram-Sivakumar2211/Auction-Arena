@@ -3,7 +3,7 @@
 import React from "react";
 
 export const TEAM_COLORS: Record<string, { bg: string; ink: string }> = {
-  CSK: { bg: "#EAB308", ink: "#0A1330" },
+  CSK: { bg: "#EAB308", ink: "#0B0D12" },
   DC: { bg: "#2563EB", ink: "#F1F5FF" },
   GT: { bg: "#0F766E", ink: "#F1F5FF" },
   KKR: { bg: "#7E22CE", ink: "#F1F5FF" },
@@ -12,7 +12,7 @@ export const TEAM_COLORS: Record<string, { bg: string; ink: string }> = {
   PBKS: { bg: "#9F1239", ink: "#F1F5FF" },
   RCB: { bg: "#B91C1C", ink: "#F1F5FF" },
   RR: { bg: "#BE185D", ink: "#F1F5FF" },
-  SRH: { bg: "#F97316", ink: "#0A1330" },
+  SRH: { bg: "#F97316", ink: "#0B0D12" },
 };
 
 export function teamColor(id: string): { bg: string; ink: string } {

@@ -4,7 +4,7 @@ import React, { useEffect, useRef, useState } from "react";
 import { formatMoney } from "@/lib/format";
 import type { SoundSettings } from "@/lib/sound";
 import type { LotBidEntry, PlayerView, RoomRulesView, TeamView } from "@/lib/types";
-import { TeamBadge } from "./TeamBadge";
+import { TeamBadge, teamColor } from "./TeamBadge";
 import { CountdownRing } from "./CountdownRing";
 import { CountryPill, RoleIcon } from "./RoleIcon";
 
@@ -162,8 +162,14 @@ export const BidStage = React.memo(function BidStage({
   const starredUpNext = upcomingPlayers.find((u) => shortlistSet.has(u.id)) ?? null;
   const jumpBase = leader ? bid : (player?.base ?? 0);
 
+  const leadColor = displayedLeader ? teamColor(displayedLeader).bg : "#FF6B1A";
+
   return (
-    <div className="stage" aria-label="Current lot">
+    <div
+      className="stage"
+      aria-label="Current lot"
+      style={{ "--lead-color": leadColor } as React.CSSProperties}
+    >
       {stampText && (
         <div className="stamp" aria-live="assertive">
           <div className="stamp-frame">
