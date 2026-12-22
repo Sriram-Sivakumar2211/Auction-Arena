@@ -29,6 +29,7 @@ const MIGRATIONS = [
   "supabase/migrations/0005_mega_real_players.sql",
   "supabase/migrations/0006_rpcs_sets_optout_controls.sql",
   "supabase/migrations/0007_perf_hotpath_patches_idempotency.sql",
+  "supabase/migrations/0008_unsold_jumpbid_cleanup_single_events.sql",
 ];
 
 async function asUser(db, uid, sql, params = []) {
@@ -99,7 +100,7 @@ async function main() {
     console.log(`   OK: ${m}`);
   }
 
-  console.log("2. Re-running 0004, 0005, 0006 to verify live-DB idempotency...");
+  console.log("2. Re-running 0004, 0005, 0006, 0007, 0008 to verify live-DB idempotency...");
   for (const m of MIGRATIONS.slice(3)) {
     const sql = readFileSync(resolve(process.cwd(), m), "utf8");
     await db.exec(sql);
@@ -260,6 +261,34 @@ async function main() {
   await db.query(`update public.rooms set lot_ends_at = now() - interval '2 seconds' where code = $1`, [code]);
   const closedCount = await rpc(db, USERS.host, `public.auto_close_expired_lots()`);
   assert.equal(closedCount, 1);
+
+  // Verify jump bids (0008), unsold tracking, accelerated round & cleanup RPC
+  await db.exec(`delete from public.rate_limits`);
+  const beforeJump = await rpc(db, USERS.host, `public.get_room_dynamic_state($1, false)`, [code]);
+  assert.ok(beforeJump.unsoldCount >= 2, "Skipped/all-out lots must be tracked as unsold");
+  const badJumpHuge = await rpc(db, USERS.host, `public.place_bid($1, $2, 'jump-huge', true)`, [code, beforeJump.next + 5000]);
+  assert.ok(badJumpHuge.error, "Jump bid > +₹10 Cr must be rejected");
+  const badJumpStep = await rpc(db, USERS.host, `public.place_bid($1, $2, 'jump-step', true)`, [code, beforeJump.next + 3]);
+  assert.ok(badJumpStep.error, "Non-₹5L-multiple jump bid must be rejected");
+  const goodJump = await rpc(db, USERS.host, `public.place_bid($1, $2, 'jump-ok', true)`, [code, beforeJump.next + 100]);
+  assert.equal(goodJump.error, null, "Valid +₹1 Cr jump bid must succeed");
+
+  // Single-event broadcast check on pause_auction & resume_auction
+  const rtBeforePause = Number((await db.query(`select count(*) as c from realtime.messages`)).rows[0].c);
+  assert.equal((await rpc(db, USERS.host, `public.pause_auction($1)`, [code])).error, null);
+  const rtAfterPause = Number((await db.query(`select count(*) as c from realtime.messages`)).rows[0].c);
+  assert.equal(rtAfterPause - rtBeforePause, 1, "pause_auction must emit strictly 1 Broadcast event");
+  assert.equal((await rpc(db, USERS.host, `public.resume_auction($1)`, [code])).error, null);
+
+  // Accelerated round re-queues unsold players
+  const accel = await rpc(db, USERS.host, `public.start_accelerated_round($1)`, [code]);
+  assert.equal(accel.error, null);
+  assert.equal(accel.roundNumber, 2);
+  assert.ok(accel.unsoldCount >= 2);
+
+  // Cleanup RPC removes stale rate limits / bid requests / old done rooms without touching active rooms
+  const cleanup = await db.query(`select public.cleanup_old_auction_data(30) as out`);
+  assert.equal(cleanup.rows[0].out.deletedRooms, 0, "Active rooms must not be deleted");
 
   // End auction -> verify claimed-only ranking + min-squad warnings + public results + rematch
   assert.equal((await rpc(db, USERS.host, `public.end_auction($1)`, [code])).error, null);

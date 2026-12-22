@@ -123,6 +123,8 @@ export interface RoomDynamicState {
   mine: string | null;
   lot: number;
   total: number;
+  roundNumber?: number;
+  unsoldCount?: number;
   currentSet?: PlayerSetView | null;
   upcomingPlayers?: Array<{
     id: number;
@@ -177,6 +179,8 @@ export interface LotClosedEvent {
   bidSeq: number;
   lotEndsAt?: string | null;
   serverNow: string;
+  unsoldCount?: number;
+  roundNumber?: number;
   player?: PlayerView | null;
   currentSet?: PlayerSetView | null;
   soldTeam?: {
@@ -368,4 +372,8 @@ export interface RpcResult {
   rematchCode?: string;
   outcome?: string;
   nextLot?: number;
+  roundNumber?: number;
+  unsoldCount?: number;
+  startLot?: number;
+  firstPlayer?: string;
 }

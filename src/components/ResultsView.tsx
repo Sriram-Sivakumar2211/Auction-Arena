@@ -1,9 +1,15 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useMemo, useState } from "react";
 import { formatMoney } from "@/lib/format";
-import { buildSquadsCsv, downloadTextFile, generateResultsCardPng } from "@/lib/analytics";
+import {
+  buildSquadsCsv,
+  computeBestPlayingXI,
+  downloadTextFile,
+  generateResultsCardPng,
+} from "@/lib/analytics";
 import type { AwardEntry, ResultRow, RoomRulesView, SaleLogEntry, TeamView } from "@/lib/types";
+import { CountryPill, RoleIcon } from "./RoleIcon";
 
 const TEAM_COLORS: Record<string, { bg: string; ink: string }> = {
   CSK: { bg: "#EAB308", ink: "#0A1330" },
@@ -40,7 +46,9 @@ interface ResultsViewProps {
   salesLog?: SaleLogEntry[];
   mineTeamId?: string | null;
   isHost?: boolean;
+  unsoldCount?: number;
   rematchCode?: string | null;
+  onStartAccelerated?: () => void;
   onRematch?: () => void;
   onJoinRematch?: (code: string) => void;
   onNewRoom?: () => void;
@@ -59,7 +67,9 @@ export function ResultsView({
   salesLog = [],
   mineTeamId,
   isHost,
+  unsoldCount = 0,
   rematchCode,
+  onStartAccelerated,
   onRematch,
   onJoinRematch,
   onNewRoom,
@@ -69,9 +79,15 @@ export function ResultsView({
   const [copiedLink, setCopiedLink] = useState(false);
   const [sharingCard, setSharingCard] = useState(false);
   const [salesFilter, setSalesFilter] = useState<string>("ALL");
+  const [xiTeamId, setXiTeamId] = useState<string>(mineTeamId || results[0]?.id || teams[0]?.id || "");
 
   const maxScore = Math.max(100, ...results.map((r) => Number(r.score) || 0));
   const mineTeam = teams.find((t) => t.id === mineTeamId) ?? null;
+  const xiTeam = teams.find((t) => t.id === (xiTeamId || mineTeamId || results[0]?.id)) ?? mineTeam ?? teams[0] ?? null;
+  const bestXI = useMemo(
+    () => (xiTeam && (xiTeam.squad?.length ?? 0) > 0 ? computeBestPlayingXI(xiTeam.squad ?? [], 4) : null),
+    [xiTeam]
+  );
   const filteredSales =
     salesFilter === "ALL" ? salesLog : salesLog.filter((s) => s.teamId === salesFilter);
 
@@ -145,6 +161,11 @@ export function ResultsView({
           <button type="button" onClick={handleDownloadCsv}>
             Export CSV
           </button>
+          {isHost && unsoldCount > 0 && onStartAccelerated && (
+            <button type="button" onClick={onStartAccelerated} disabled={busy}>
+              Re-auction unsold ({unsoldCount})
+            </button>
+          )}
           {rematchCode && onJoinRematch && (
             <button
               type="button"
@@ -360,6 +381,53 @@ export function ResultsView({
               </li>
             ))}
           </ul>
+        </div>
+      )}
+
+      {teams.some((t) => (t.squad?.length ?? 0) > 0) && (
+        <div className="results-squad">
+          <div className="lobbies-head">
+            <h2>Best Playing XI (Max 4 OS)</h2>
+            <select
+              aria-label="Select team for Best Playing XI"
+              value={xiTeam?.id || ""}
+              onChange={(e) => setXiTeamId(e.target.value)}
+              style={{ minHeight: 44 }}
+            >
+              {teams.map((t) => (
+                <option key={t.id} value={t.id}>
+                  {t.id}
+                  {t.ownerName ? ` (${t.ownerName})` : ""}
+                </option>
+              ))}
+            </select>
+          </div>
+          {bestXI && (
+            <>
+              <p className="kicker num" style={{ marginTop: 6 }}>
+                Avg index: {bestXI.avgScore} · {bestXI.roleCounts.BAT} BAT / {bestXI.roleCounts.WK} WK /{" "}
+                {bestXI.roleCounts.AR} AR / {bestXI.roleCounts.BOWL} BOWL · {bestXI.overseasCount} OS
+              </p>
+              <ul className="results-squad-grid">
+                {bestXI.players.map((x, idx) => (
+                  <li key={x.id}>
+                    <div>
+                      <div className="squad-item-name entry-opts" style={{ gap: 6 }}>
+                        <span className="kicker num">#{idx + 1}</span>
+                        <RoleIcon role={x.role} />
+                        <span>{x.name}</span>
+                        <CountryPill nationality={x.nationality} overseas={x.overseas} />
+                      </div>
+                      <div className="squad-item-meta">
+                        {x.role} · Rating {x.rating ?? "N/A"}
+                      </div>
+                    </div>
+                    <span className="squad-item-price num">{formatMoney(x.price)}</span>
+                  </li>
+                ))}
+              </ul>
+            </>
+          )}
         </div>
       )}
 

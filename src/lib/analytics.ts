@@ -1,6 +1,114 @@
 import { escapeCsvCell, formatMoney } from "./format";
 import type { ResultRow, RoomRulesView, SquadPlayerView, TeamView } from "./types";
 
+const COUNTRY_CODES: Record<string, string> = {
+  india: "IND",
+  australia: "AUS",
+  england: "ENG",
+  "south africa": "SA",
+  "new zealand": "NZ",
+  "west indies": "WI",
+  "sri lanka": "SL",
+  afghanistan: "AFG",
+  bangladesh: "BAN",
+  zimbabwe: "ZIM",
+  ireland: "IRE",
+  netherlands: "NED",
+  scotland: "SCO",
+  nepal: "NEP",
+  usa: "USA",
+  "united states": "USA",
+  singapore: "SGP",
+  namibia: "NAM",
+};
+
+export function getCountryCode(nationality?: string | null, overseas?: boolean): string {
+  if (nationality) {
+    const key = nationality.trim().toLowerCase();
+    if (COUNTRY_CODES[key]) return COUNTRY_CODES[key];
+    return nationality.trim().slice(0, 3).toUpperCase();
+  }
+  return overseas ? "OS" : "IND";
+}
+
+export interface BestXISummary {
+  players: SquadPlayerView[];
+  overseasCount: number;
+  roleCounts: { BAT: number; WK: number; AR: number; BOWL: number };
+  avgScore: number;
+}
+
+/**
+ * Picks a deterministic balanced Best Playing XI respecting match-day overseas cap (default 4).
+ * Uses rating, falling back to recentFormIndex or neutral prior 50 (never treats null as 0).
+ */
+export function computeBestPlayingXI(
+  squad: SquadPlayerView[],
+  maxOverseas = 4
+): BestXISummary {
+  const rankValue = (p: SquadPlayerView): number => {
+    const rating = p.rating ?? 50;
+    const form = p.stats?.recentFormIndex ?? rating;
+    return rating * 0.7 + form * 0.3;
+  };
+
+  const sorted = [...squad].sort((a, b) => {
+    const diff = rankValue(b) - rankValue(a);
+    if (Math.abs(diff) > 0.001) return diff;
+    return a.name.localeCompare(b.name);
+  });
+
+  const picked: SquadPlayerView[] = [];
+  const pickedIds = new Set<number>();
+  let overseasCount = 0;
+
+  const tryAdd = (p: SquadPlayerView) => {
+    if (picked.length >= 11 || pickedIds.has(p.id)) return false;
+    if (p.overseas && overseasCount >= maxOverseas) return false;
+    picked.push(p);
+    pickedIds.add(p.id);
+    if (p.overseas) overseasCount++;
+    return true;
+  };
+
+  // Phase 1: role minimums (1 WK, 3 BAT, 1 AR, 3 BOWL)
+  for (const [role, minCount] of [
+    ["WK", 1],
+    ["BAT", 3],
+    ["AR", 1],
+    ["BOWL", 3],
+  ] as const) {
+    let added = 0;
+    for (const p of sorted) {
+      if (added >= minCount) break;
+      if (p.role === role && tryAdd(p)) added++;
+    }
+  }
+
+  // Phase 2: fill remaining slots with highest-ranked eligible players
+  for (const p of sorted) {
+    if (picked.length >= 11) break;
+    tryAdd(p);
+  }
+
+  const roleOrder: Record<string, number> = { BAT: 0, WK: 1, AR: 2, BOWL: 3 };
+  picked.sort((a, b) => (roleOrder[a.role] ?? 9) - (roleOrder[b.role] ?? 9) || rankValue(b) - rankValue(a));
+
+  const roleCounts = { BAT: 0, WK: 0, AR: 0, BOWL: 0 };
+  let sum = 0;
+  for (const p of picked) {
+    roleCounts[p.role]++;
+    sum += rankValue(p);
+  }
+
+  return {
+    players: picked,
+    overseasCount,
+    roleCounts,
+    avgScore: picked.length > 0 ? Number((sum / picked.length).toFixed(1)) : 0,
+  };
+}
+
 export interface SquadNeedsSummary {
   total: number;
   minSquad: number;

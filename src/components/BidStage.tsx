@@ -3,18 +3,22 @@
 import React, { useEffect, useRef, useState } from "react";
 import { formatMoney } from "@/lib/format";
 import type { SoundSettings } from "@/lib/sound";
-import type {
-  LotBidEntry,
-  PlayerView,
-  RoomRulesView,
-  TeamView,
-} from "@/lib/types";
+import type { LotBidEntry, PlayerView, RoomRulesView, TeamView } from "@/lib/types";
 import { TeamBadge } from "./TeamBadge";
 import { CountdownRing } from "./CountdownRing";
+import { CountryPill, RoleIcon } from "./RoleIcon";
+
+const JUMP_RAISES = [
+  { label: "+₹50 L", add: 50 },
+  { label: "+₹1 Cr", add: 100 },
+  { label: "+₹2 Cr", add: 200 },
+] as const;
 
 interface BidStageProps {
   roomCode: string;
   lot: number;
+  roundNumber: number;
+  unsoldCount: number;
   player: PlayerView | null;
   upcomingPlayers: Array<{
     id: number;
@@ -43,6 +47,7 @@ interface BidStageProps {
   timerExpired: boolean;
   maxAffordableBid: number;
   isStarred: boolean;
+  shortlistIds: number[];
   stampText: string;
   floatingReactions: { id: number; symbol: string }[];
   lotBids: LotBidEntry[];
@@ -50,10 +55,13 @@ interface BidStageProps {
   soundRef: React.MutableRefObject<SoundSettings>;
   dockSubRef: React.RefObject<HTMLDivElement | null>;
   onToggleStar: (id: number) => void;
+  onOpenSearch: () => void;
   onBid: () => void;
+  onJumpBid: (amount: number) => void;
   onPass: () => void;
   onPauseToggle: () => void;
   onSkip: () => void;
+  onStartAccelerated: () => void;
   onEndAuction: () => void;
   onExpiredStateChange: (expired: boolean) => void;
   onFinalize: (code: string, lotKey: string) => void;
@@ -62,6 +70,8 @@ interface BidStageProps {
 export const BidStage = React.memo(function BidStage({
   roomCode,
   lot,
+  roundNumber,
+  unsoldCount,
   player,
   upcomingPlayers,
   bid,
@@ -83,6 +93,7 @@ export const BidStage = React.memo(function BidStage({
   timerExpired,
   maxAffordableBid,
   isStarred,
+  shortlistIds,
   stampText,
   floatingReactions,
   lotBids,
@@ -90,10 +101,13 @@ export const BidStage = React.memo(function BidStage({
   soundRef,
   dockSubRef,
   onToggleStar,
+  onOpenSearch,
   onBid,
+  onJumpBid,
   onPass,
   onPauseToggle,
   onSkip,
+  onStartAccelerated,
   onEndAuction,
   onExpiredStateChange,
   onFinalize,
@@ -103,7 +117,8 @@ export const BidStage = React.memo(function BidStage({
   const bidPriceRef = useRef<HTMLDivElement | null>(null);
   const prevDisplayedBidRef = useRef<number>(bid);
 
-  const displayedPrice = isBidPending && pendingAmount !== null ? pendingAmount : bid || player?.base || 0;
+  const displayedPrice =
+    isBidPending && pendingAmount !== null ? pendingAmount : bid || player?.base || 0;
   const displayedLeader = isBidPending && mineTeam ? mineTeam.id : leader;
   const displayedLeaderName = isBidPending && mineTeam ? mineTeam.ownerName : leaderName;
 
@@ -115,7 +130,6 @@ export const BidStage = React.memo(function BidStage({
     }
   }, [lot]);
 
-  // GPU-composited transform/opacity pulse without unmounting/remounting DOM node
   useEffect(() => {
     const cur = bid || 0;
     if (cur > prevDisplayedBidRef.current && bidPriceRef.current) {
@@ -144,6 +158,10 @@ export const BidStage = React.memo(function BidStage({
     !isMyTeamOptedOut &&
     !timerExpired;
 
+  const shortlistSet = React.useMemo(() => new Set(shortlistIds), [shortlistIds]);
+  const starredUpNext = upcomingPlayers.find((u) => shortlistSet.has(u.id)) ?? null;
+  const jumpBase = leader ? bid : (player?.base ?? 0);
+
   return (
     <div className="stage" aria-label="Current lot">
       {stampText && (
@@ -164,26 +182,45 @@ export const BidStage = React.memo(function BidStage({
       </div>
 
       <div className="stage-player">
+        {starredUpNext && (
+          <div className="shortlist-alert" role="status">
+            Shortlisted target coming up: <strong>{starredUpNext.name}</strong> ({starredUpNext.role})
+          </div>
+        )}
         {player && (
           <>
             <div className="player-top-meta">
-              <span className="role-tag">{player.role}</span>
+              <span className="role-tag">
+                <RoleIcon role={player.role} />
+                {player.role}
+              </span>
+              <CountryPill nationality={player.nationality} overseas={player.overseas} />
               <span className="player-flag">
                 {player.nationality || (player.overseas ? "Overseas" : "Indian")}
               </span>
               {player.age && <span className="player-flag num">Age {player.age}</span>}
+              {roundNumber > 1 && <span className="tag-host">Round {roundNumber}</span>}
               {isStarred && <span className="tag-star">Shortlisted</span>}
             </div>
             <div className="player-name-row">
               <h1 className={`player-name ${isStarred ? "is-starred" : ""}`}>{player.name}</h1>
-              <button
-                type="button"
-                className={`btn-sm ${isStarred ? "btn-primary" : "btn-ghost"}`}
-                onClick={() => onToggleStar(player.id)}
-                aria-pressed={isStarred}
-              >
-                {isStarred ? "Starred" : "Star"}
-              </button>
+              <div className="entry-opts" style={{ flexWrap: "nowrap" }}>
+                <button
+                  type="button"
+                  className={`btn-sm ${isStarred ? "btn-primary" : "btn-ghost"}`}
+                  onClick={() => onToggleStar(player.id)}
+                  aria-pressed={isStarred}
+                >
+                  {isStarred ? "Starred" : "Star"}
+                </button>
+                <button
+                  type="button"
+                  className="btn-ghost btn-sm"
+                  onClick={onOpenSearch}
+                >
+                  Pool
+                </button>
+              </div>
             </div>
             <div className="player-specs">
               <div className="player-spec">
@@ -231,10 +268,7 @@ export const BidStage = React.memo(function BidStage({
                 ? "Current bid"
                 : "Opening base"}
           </span>
-          <div
-            ref={bidPriceRef}
-            className={`bid-price ${isBidPending ? "is-pending" : ""}`}
-          >
+          <div ref={bidPriceRef} className={`bid-price ${isBidPending ? "is-pending" : ""}`}>
             {formatMoney(displayedPrice)}
           </div>
           <div className="leader-strip">
@@ -312,6 +346,28 @@ export const BidStage = React.memo(function BidStage({
           </button>
         </div>
 
+        {!isSpectator && mineTeam && (
+          <div className="jump-bid-row" role="group" aria-label="Quick jump bids">
+            <span className="kicker">Jump raise:</span>
+            {JUMP_RAISES.map((jr) => {
+              const target = Math.max(next, jumpBase + jr.add);
+              const affordable = target <= maxAffordableBid;
+              return (
+                <button
+                  key={jr.label}
+                  type="button"
+                  className="btn-ghost btn-sm jump-btn num"
+                  disabled={!canBid || !affordable || target < next}
+                  onClick={() => onJumpBid(target)}
+                  title={`Jump bid directly to ${formatMoney(target)}`}
+                >
+                  {jr.label} ({formatMoney(target)})
+                </button>
+              );
+            })}
+          </div>
+        )}
+
         <div className="stage-action-meta">
           <span className="num">
             {mineTeam
@@ -326,6 +382,15 @@ export const BidStage = React.memo(function BidStage({
               <button type="button" className="btn-ghost btn-sm" onClick={onSkip}>
                 Skip lot
               </button>
+              {unsoldCount > 0 && (
+                <button
+                  type="button"
+                  className="btn-ghost btn-sm"
+                  onClick={onStartAccelerated}
+                >
+                  Re-auction ({unsoldCount})
+                </button>
+              )}
               <button
                 type="button"
                 className="btn-danger btn-sm"
@@ -346,6 +411,13 @@ export const BidStage = React.memo(function BidStage({
           )}
         </div>
 
+        <div className="inc-legend num">
+          Increments: &lt;₹1 Cr +{formatMoney(rules.increments.under100)} · &lt;₹2 Cr +
+          {formatMoney(rules.increments.under200)} · &lt;₹5 Cr +
+          {formatMoney(rules.increments.under500)} · ₹5 Cr+ +
+          {formatMoney(rules.increments.over500)} · Keys: Space/B bid, P pass, S star
+        </div>
+
         {lotBids.length > 0 && (
           <div className="lot-bids">
             <span className="kicker">Current lot bid history</span>
@@ -364,7 +436,11 @@ export const BidStage = React.memo(function BidStage({
             <span className="kicker">Up next</span>
             <div className="lot-bids-list">
               {upcomingPlayers.slice(0, 4).map((up) => (
-                <span key={up.id} className="lot-bid-chip num">
+                <span
+                  key={up.id}
+                  className={`lot-bid-chip num ${shortlistSet.has(up.id) ? "is-starred-chip" : ""}`}
+                >
+                  {shortlistSet.has(up.id) ? "★ " : ""}
                   {up.name} ({up.role} · {formatMoney(up.base)})
                 </span>
               ))}

@@ -7,7 +7,7 @@ import {
   validateRoomName,
   escapeCsvCell,
 } from "./format";
-import { buildSquadsCsv, computeSquadNeeds } from "./analytics";
+import { buildSquadsCsv, computeBestPlayingXI, computeSquadNeeds, getCountryCode } from "./analytics";
 import type { RoomRulesView, TeamView } from "./types";
 
 test("formatMoney boundaries match lakh and crore rules", () => {
@@ -116,4 +116,48 @@ test("escapeCsvCell and buildSquadsCsv quote special characters and format money
   assert.ok(lines[1].includes('"Player, One"'));
   assert.ok(lines[1].includes("₹12.5 Cr"));
   assert.ok(lines[1].includes(",true,1250,"));
+});
+
+test("getCountryCode maps nationalities cleanly", () => {
+  assert.equal(getCountryCode("India", false), "IND");
+  assert.equal(getCountryCode("Australia", true), "AUS");
+  assert.equal(getCountryCode("South Africa", true), "SA");
+  assert.equal(getCountryCode("West Indies", true), "WI");
+  assert.equal(getCountryCode(null, true), "OS");
+  assert.equal(getCountryCode(null, false), "IND");
+});
+
+test("computeBestPlayingXI picks balanced 11 within overseas limit", () => {
+  const mk = (id: number, role: "BAT" | "BOWL" | "AR" | "WK", overseas: boolean, rating: number) => ({
+    id,
+    name: `P${id}`,
+    role,
+    overseas,
+    base: 50,
+    rating,
+    price: 100,
+  });
+  const squad = [
+    mk(1, "WK", true, 90),
+    mk(2, "WK", false, 70),
+    mk(3, "BAT", true, 88),
+    mk(4, "BAT", true, 86),
+    mk(5, "BAT", true, 84),
+    mk(6, "BAT", true, 82),
+    mk(7, "BAT", false, 75),
+    mk(8, "BAT", false, 74),
+    mk(9, "BAT", false, 73),
+    mk(10, "AR", false, 78),
+    mk(11, "AR", true, 85),
+    mk(12, "BOWL", false, 80),
+    mk(13, "BOWL", false, 79),
+    mk(14, "BOWL", false, 77),
+    mk(15, "BOWL", true, 89),
+  ];
+  const xi = computeBestPlayingXI(squad, 4);
+  assert.equal(xi.players.length, 11);
+  assert.ok(xi.overseasCount <= 4, "Must respect 4 OS limit");
+  assert.ok(xi.roleCounts.WK >= 1, "Must include at least 1 WK");
+  assert.ok(xi.roleCounts.BOWL >= 3, "Must include at least 3 BOWL");
+  assert.ok(xi.roleCounts.AR >= 1, "Must include at least 1 AR");
 });

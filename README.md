@@ -30,18 +30,25 @@ In Supabase Dashboard → **SQL Editor**, run each migration file in exact numer
 5. [supabase/migrations/0005_mega_real_players.sql](./supabase/migrations/0005_mega_real_players.sql) — upserts all 1,017 real Mega pool players (`pool_type = 'mega_real'`, IDs `500001+`) without modifying legacy `mega` rows
 6. [supabase/migrations/0006_rpcs_sets_optout_controls.sql](./supabase/migrations/0006_rpcs_sets_optout_controls.sql) — identity RPCs, role-based seeded player sets, Not interested opt-out & auto-close, pause/resume/skip/kick/ready/host transfer/rematch, live chat + rate limits, claimed-only Mega rankings & unclaimed separation in IPL 2027, min-squad warnings, `auto_close_expired_lots()`, and shareable `get_public_results()`
 7. [supabase/migrations/0007_perf_hotpath_patches_idempotency.sql](./supabase/migrations/0007_perf_hotpath_patches_idempotency.sql) — composite partial hot-path indexes, cached team squad/overseas counters, `bid_requests` client idempotency key, single-event `lot_patch`/`lot_closed`/`optout_patch` Broadcasts, explicit `"Outbid — next bid is now ..."` conflict response, and split `get_room_static_state` / `get_room_dynamic_state` / lazy `get_team_squad` RPCs
+8. [supabase/migrations/0008_unsold_jumpbid_cleanup_single_events.sql](./supabase/migrations/0008_unsold_jumpbid_cleanup_single_events.sql) — unsold tracking & `start_accelerated_round()`, server-validated jump bids (`+₹50 L`/`+₹1 Cr`/`+₹2 Cr`, max `+₹10 Cr`), single-event broadcasts on secondary host/lobby RPCs, and restricted `cleanup_old_auction_data()` DB hygiene RPC
 
-All migrations `0004`–`0007` are idempotent (`if not exists`, `create or replace`, `add column if not exists`) and preserve existing rooms and data.
+All migrations `0004`–`0008` are idempotent (`if not exists`, `create or replace`, `add column if not exists`) and preserve existing rooms and data.
 
-## Optional Supabase Scheduled Fallback
-
-To ensure expired lots close automatically even if every player closes their browser, schedule `auto_close_expired_lots()` via `pg_cron` (minimum cadence 1 minute; live clients handle second-level closing with 500ms `still_open` retries):
+## Optional Supabase Scheduled Jobs (`pg_cron`)
 
 ```sql
+create extension if not exists pg_cron;
+
 select cron.schedule(
   'close-expired-lots',
   '* * * * *',
   $$select public.auto_close_expired_lots();$$
+);
+
+select cron.schedule(
+  'cleanup-old-auctions',
+  '0 3 * * *',
+  $$select public.cleanup_old_auction_data(30);$$
 );
 ```
 
@@ -61,4 +68,4 @@ PGLITE_PATH=/path/to/node_modules/@electric-sql/pglite node scripts/simulate_pos
 
 ## Legacy Node / Socket.IO Files
 
-`engine.ts`, `server.ts`, and `public/index.html` hold the standalone Node + Socket.IO reference build (`data/ipl2027.json`). `engine.test.ts` tests the pure engine alongside `src/lib/format.test.ts` (money boundaries, validators, squad needs, and CSV export).
+`legacy/engine.ts`, `legacy/server.ts`, and `legacy/index.html` hold the archived standalone Node + Socket.IO reference build (`data/ipl2027.json`). `legacy/engine.test.ts` tests the pure engine alongside `src/lib/format.test.ts` (money boundaries, validators, squad needs, country codes, Best Playing XI, and CSV export). GitHub Actions CI (`.github/workflows/ci.yml`) runs TypeScript checking, unit tests, production Next.js build, and PGlite simulation/concurrency tests on every push and PR to `main`.

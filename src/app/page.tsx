@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import React, { startTransition, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import dynamic from "next/dynamic";
 import type { RealtimeChannel } from "@supabase/supabase-js";
 import { getSupabaseBrowserClient } from "@/lib/supabase";
@@ -32,6 +32,7 @@ import {
   setReady,
   setRoomVisibility,
   skipLot,
+  startAcceleratedRound,
   startAuction,
   transferHost,
 } from "@/lib/auction-api";
@@ -78,6 +79,14 @@ const LobbyView = dynamic(() => import("@/components/LobbyView").then((m) => m.L
 const ResultsView = dynamic(() => import("@/components/ResultsView").then((m) => m.ResultsView), {
   ssr: false,
 });
+const TeamSquadModal = dynamic(
+  () => import("@/components/TeamSquadModal").then((m) => m.TeamSquadModal),
+  { ssr: false }
+);
+const PlayerSearchDrawer = dynamic(
+  () => import("@/components/PlayerSearchDrawer").then((m) => m.PlayerSearchDrawer),
+  { ssr: false }
+);
 
 const NAME_STORAGE_KEY = "aa_display_name";
 const SHORTLIST_KEY_PREFIX = "aa_shortlist_";
@@ -139,6 +148,8 @@ function AuctionArenaInner() {
   const [stampText, setStampText] = useState("");
   const [liveAnnounce, setLiveAnnounce] = useState("");
   const [shortlist, setShortlist] = useState<number[]>([]);
+  const [inspectTeam, setInspectTeam] = useState<TeamView | null>(null);
+  const [showPoolSearch, setShowPoolSearch] = useState(false);
   const [sound, setSound] = useState<SoundSettings>({ muted: false, volume: 0.35 });
 
   // Refs for hot paths, clock drift smoothing, Realtime coalescing, and non-bid retry queue
@@ -163,12 +174,14 @@ function AuctionArenaInner() {
   const soundRef = useRef<SoundSettings>(sound);
   const mobileTabRef = useRef<MobileTab>(mobileTab);
   const rightTabRef = useRef<RightTab>(rightTab);
+  const mineRef = useRef<string | null>(null);
   const dockSubRef = useRef<HTMLDivElement | null>(null);
   const offlineQueueRef = useRef<Array<() => Promise<unknown>>>([]);
 
   useEffect(() => { soundRef.current = sound; }, [sound]);
   useEffect(() => { mobileTabRef.current = mobileTab; }, [mobileTab]);
   useEffect(() => { rightTabRef.current = rightTab; }, [rightTab]);
+  useEffect(() => { mineRef.current = dynState?.mine ?? null; }, [dynState?.mine]);
 
   // Smoothly correct clock offset without jumps
   const syncServerClock = useCallback((serverNow?: string) => {
@@ -271,28 +284,30 @@ function AuctionArenaInner() {
   const refreshLobbies = useCallback(async () => {
     try {
       const list = await listPublicRooms();
-      setPublicRooms(list);
+      startTransition(() => setPublicRooms(list));
     } catch {
       // ignore offline
     }
   }, []);
 
   const appendOrReplaceChat = useCallback((incoming: ChatMessage, replaced = false) => {
-    setMessages((prev) => {
-      if (replaced) {
-        const idx = prev.findIndex((m) => m.id === incoming.id);
-        if (idx >= 0) {
-          const copy = [...prev];
-          copy[idx] = incoming;
-          return copy;
+    startTransition(() => {
+      setMessages((prev) => {
+        if (replaced) {
+          const idx = prev.findIndex((m) => m.id === incoming.id);
+          if (idx >= 0) {
+            const copy = [...prev];
+            copy[idx] = incoming;
+            return copy;
+          }
         }
+        if (prev.some((m) => m.id === incoming.id)) return prev;
+        return [...prev.slice(-99), incoming];
+      });
+      if (mobileTabRef.current !== "chat" && rightTabRef.current !== "chat") {
+        setUnreadChat((c) => c + 1);
       }
-      if (prev.some((m) => m.id === incoming.id)) return prev;
-      return [...prev.slice(-99), incoming];
     });
-    if (mobileTabRef.current !== "chat" && rightTabRef.current !== "chat") {
-      setUnreadChat((c) => c + 1);
-    }
   }, []);
 
   // Apply authoritative dynamic state (from initial load, gap resync, or reconnect)
@@ -336,17 +351,18 @@ function AuctionArenaInner() {
       prevBidRef.current = snapshot.bid;
       prevLastRef.current = snapshot.last;
       hasSnapshotRef.current = true;
+      mineRef.current = snapshot.mine;
       setDynState(snapshot);
       setLoadingRoom(false);
 
       if (snapshot.mySquad && snapshot.mySquad.length > 0) {
-        setMySquad(snapshot.mySquad);
+        startTransition(() => setMySquad(snapshot.mySquad!));
         if (snapshot.mine) loadedSquadTeamRef.current = `${code}:${snapshot.mine}`;
       }
 
       if (snapshot.status === "done") {
         void getRoomState(code)
-          .then((full) => setFullResultsTeams(full.teams))
+          .then((full) => startTransition(() => setFullResultsTeams(full.teams)))
           .catch(() => {});
       }
     },
@@ -397,7 +413,7 @@ function AuctionArenaInner() {
     void getTeamSquad(activeCode, dynState.mine, 0, 100)
       .then((res) => {
         if (cancelled) return;
-        setMySquad(res.squad);
+        startTransition(() => setMySquad(res.squad));
         loadedSquadTeamRef.current = key;
       })
       .catch(() => {})
@@ -652,6 +668,8 @@ function AuctionArenaInner() {
               isPaused: false,
               pausedRemainingMs: null,
               lot: closed.lot,
+              roundNumber: closed.roundNumber ?? prev.roundNumber,
+              unsoldCount: closed.unsoldCount ?? prev.unsoldCount,
               last: closed.last,
               bid: closed.bid ?? 0,
               leader: closed.leader ?? null,
@@ -670,28 +688,30 @@ function AuctionArenaInner() {
           });
 
           if (closed.saleEntry && closed.soldTeam) {
-            setMySquad((prev) => {
-              if (
-                dynState?.mine !== closed.soldTeam?.id ||
-                prev.some((p) => p.id === closed.saleEntry!.playerId)
-              ) {
-                return prev;
-              }
-              return [
-                {
-                  id: closed.saleEntry!.playerId,
-                  name: closed.saleEntry!.playerName,
-                  role: closed.saleEntry!.role,
-                  overseas: closed.saleEntry!.overseas,
-                  nationality: closed.saleEntry!.nationality,
-                  base: closed.saleEntry!.base ?? closed.saleEntry!.price,
-                  rating: closed.saleEntry!.rating ?? null,
-                  price: closed.saleEntry!.price,
-                  isRetained: false,
-                },
-                ...prev,
-              ];
-            });
+            const myTeamId = mineRef.current;
+            if (myTeamId && myTeamId === closed.soldTeam.id) {
+              startTransition(() => {
+                setMySquad((prev) => {
+                  if (prev.some((p) => p.id === closed.saleEntry!.playerId)) {
+                    return prev;
+                  }
+                  return [
+                    {
+                      id: closed.saleEntry!.playerId,
+                      name: closed.saleEntry!.playerName,
+                      role: closed.saleEntry!.role,
+                      overseas: closed.saleEntry!.overseas,
+                      nationality: closed.saleEntry!.nationality,
+                      base: closed.saleEntry!.base ?? closed.saleEntry!.price,
+                      rating: closed.saleEntry!.rating ?? null,
+                      price: closed.saleEntry!.price,
+                      isRetained: false,
+                    },
+                    ...prev,
+                  ];
+                });
+              });
+            }
           }
 
           if (closed.chatMessages) {
@@ -719,7 +739,15 @@ function AuctionArenaInner() {
           );
         })
         .on("broadcast", { event: "state_changed" }, (evt) => {
-          const p = evt.payload as { bidSeq?: number } | undefined;
+          const p = evt.payload as {
+            bidSeq?: number;
+            chatMessage?: ChatMessage;
+            chatMessages?: ChatMessage[];
+          } | undefined;
+          if (p?.chatMessage) appendOrReplaceChat(p.chatMessage, false);
+          if (p?.chatMessages) {
+            for (const cm of p.chatMessages) appendOrReplaceChat(cm, false);
+          }
           if (typeof p?.bidSeq === "number" && p.bidSeq <= localBidSeqRef.current) return;
           scheduleRefresh(activeCode);
         })
@@ -831,82 +859,111 @@ function AuctionArenaInner() {
     [refreshDynamic]
   );
 
-  // Optimistic BID handler: immediate feedback (<100ms), single RPC with idempotency key, ZERO second get_room_state!
-  const handleBid = useCallback(async () => {
-    if (!activeCode || !dynState || pendingBidInFlightRef.current) return;
+  // Optimistic BID handler (supports standard next bid and server-validated jump bid)
+  const submitBidAmount = useCallback(
+    async (amount: number, isJump: boolean) => {
+      if (!activeCode || !dynState || pendingBidInFlightRef.current) return;
 
-    const amount = dynState.next;
-    const reqId = newRequestId();
-    pendingBidInFlightRef.current = true;
-    setPendingBid({ amount, requestId: reqId });
-    window.setTimeout(() => {
-      unlockAudio();
-      vibrateLight(18);
-      playBidSound(soundRef.current);
-    }, 0);
+      const reqId = newRequestId();
+      pendingBidInFlightRef.current = true;
+      setPendingBid({ amount, requestId: reqId });
+      window.setTimeout(() => {
+        unlockAudio();
+        vibrateLight(18);
+        playBidSound(soundRef.current);
+      }, 0);
 
-    try {
-      const res = await placeBid(activeCode, amount, reqId);
-      if (res.serverNow) syncServerClock(res.serverNow);
+      try {
+        const res = await placeBid(activeCode, amount, reqId, isJump);
+        if (res.serverNow) syncServerClock(res.serverNow);
 
-      if (res.error) {
-        if (res.outbid && typeof res.bid === "number") {
-          showInfo(res.error);
-          if (typeof res.bidSeq === "number" && res.bidSeq > localBidSeqRef.current) {
-            localBidSeqRef.current = res.bidSeq;
+        if (res.error) {
+          if (res.outbid && typeof res.bid === "number") {
+            showInfo(res.error);
+            if (typeof res.bidSeq === "number" && res.bidSeq > localBidSeqRef.current) {
+              localBidSeqRef.current = res.bidSeq;
+            }
+            setDynState((prev) =>
+              prev
+                ? {
+                    ...prev,
+                    bid: res.bid ?? prev.bid,
+                    leader: res.leader ?? prev.leader,
+                    leaderName: res.leaderName ?? prev.leaderName,
+                    next: res.next ?? res.expected ?? prev.next,
+                    bidSeq: res.bidSeq ?? prev.bidSeq,
+                    lotEndsAt: res.lotEndsAt ?? prev.lotEndsAt,
+                    serverNow: res.serverNow ?? prev.serverNow,
+                  }
+                : prev
+            );
+          } else {
+            showError(res.error);
           }
-          setDynState((prev) =>
-            prev
-              ? {
-                  ...prev,
-                  bid: res.bid ?? prev.bid,
-                  leader: res.leader ?? prev.leader,
-                  leaderName: res.leaderName ?? prev.leaderName,
-                  next: res.next ?? res.expected ?? prev.next,
-                  bidSeq: res.bidSeq ?? prev.bidSeq,
-                  lotEndsAt: res.lotEndsAt ?? prev.lotEndsAt,
-                  serverNow: res.serverNow ?? prev.serverNow,
-                }
-              : prev
-          );
-        } else {
-          showError(res.error);
+          return;
         }
-        return;
-      }
 
-      showInfo("");
-      if (typeof res.bidSeq === "number" && res.bidSeq > localBidSeqRef.current) {
-        localBidSeqRef.current = res.bidSeq;
+        showInfo("");
+        if (typeof res.bidSeq === "number" && res.bidSeq > localBidSeqRef.current) {
+          localBidSeqRef.current = res.bidSeq;
+        }
+        prevBidRef.current = res.bid ?? amount;
+        setDynState((prev) => {
+          if (!prev) return prev;
+          const nextBids = res.bidEntry
+            ? [res.bidEntry, ...(prev.lotBids ?? []).filter((b) => b.id !== res.bidEntry!.id)].slice(0, 10)
+            : prev.lotBids;
+          return {
+            ...prev,
+            bid: res.bid ?? amount,
+            leader: res.leader ?? prev.mine,
+            leaderName: res.leaderName ?? displayName ?? prev.leaderName,
+            next: res.next ?? prev.next,
+            bidSeq: res.bidSeq ?? prev.bidSeq,
+            lotEndsAt: res.lotEndsAt ?? prev.lotEndsAt,
+            serverNow: res.serverNow ?? prev.serverNow,
+            lotBids: nextBids,
+          };
+        });
+        if (res.chatPatch?.message) {
+          appendOrReplaceChat(res.chatPatch.message, res.chatPatch.replaced);
+        }
+      } catch (err) {
+        showError(err instanceof Error ? err.message : "Network error submitting bid.");
+      } finally {
+        pendingBidInFlightRef.current = false;
+        setPendingBid(null);
       }
-      prevBidRef.current = res.bid ?? amount;
-      setDynState((prev) => {
-        if (!prev) return prev;
-        const nextBids = res.bidEntry
-          ? [res.bidEntry, ...(prev.lotBids ?? []).filter((b) => b.id !== res.bidEntry!.id)].slice(0, 10)
-          : prev.lotBids;
-        return {
-          ...prev,
-          bid: res.bid ?? amount,
-          leader: res.leader ?? prev.mine,
-          leaderName: res.leaderName ?? displayName ?? prev.leaderName,
-          next: res.next ?? prev.next,
-          bidSeq: res.bidSeq ?? prev.bidSeq,
-          lotEndsAt: res.lotEndsAt ?? prev.lotEndsAt,
-          serverNow: res.serverNow ?? prev.serverNow,
-          lotBids: nextBids,
-        };
-      });
-      if (res.chatPatch?.message) {
-        appendOrReplaceChat(res.chatPatch.message, res.chatPatch.replaced);
-      }
-    } catch (err) {
-      showError(err instanceof Error ? err.message : "Network error submitting bid.");
+    },
+    [activeCode, appendOrReplaceChat, displayName, dynState, showError, showInfo, syncServerClock]
+  );
+
+  const handleBid = useCallback(() => {
+    if (!dynState) return;
+    void submitBidAmount(dynState.next, false);
+  }, [dynState, submitBidAmount]);
+
+  const handleJumpBid = useCallback(
+    (amount: number) => {
+      void submitBidAmount(amount, true);
+    },
+    [submitBidAmount]
+  );
+
+  const handleStartAccelerated = useCallback(async () => {
+    if (!activeCode) return;
+    setActionBusy(true);
+    try {
+      const res = await startAcceleratedRound(activeCode);
+      if (res.error) showError(res.error);
+      else showInfo(`Accelerated Round ${res.roundNumber} started!`);
+      await refreshDynamic(activeCode);
+      const st = await getRoomStaticState(activeCode);
+      setStaticState(st);
     } finally {
-      pendingBidInFlightRef.current = false;
-      setPendingBid(null);
+      setActionBusy(false);
     }
-  }, [activeCode, appendOrReplaceChat, displayName, dynState, showError, showInfo, syncServerClock]);
+  }, [activeCode, refreshDynamic, showError, showInfo]);
 
   const handlePass = useCallback(async () => {
     if (!activeCode) return;
@@ -1129,6 +1186,36 @@ function AuctionArenaInner() {
       setActionBusy(false);
     }
   }, [activeCode, enterRoomCode, showError]);
+
+  // Desktop keyboard shortcuts (Space/B bid, P pass, S star) when not typing
+  useEffect(() => {
+    if (!dynState || dynState.status !== "live") return;
+    const onKey = (e: KeyboardEvent) => {
+      const target = e.target as HTMLElement | null;
+      if (target && (target.tagName === "INPUT" || target.tagName === "TEXTAREA" || target.tagName === "SELECT" || target.isContentEditable)) {
+        return;
+      }
+      if (showPoolSearch || inspectTeam) return;
+      if (e.metaKey || e.ctrlKey || e.altKey) return;
+      const key = e.key.toLowerCase();
+      if (key === " " || key === "b") {
+        e.preventDefault();
+        if (!pendingBidInFlightRef.current && !actionBusy && !dynState.isPaused && dynState.myRole !== "spectator" && dynState.mine && dynState.leader !== dynState.mine && !(dynState.optedOutTeams ?? []).includes(dynState.mine)) {
+          void handleBid();
+        }
+      } else if (key === "p") {
+        e.preventDefault();
+        if (!pendingBidInFlightRef.current && !actionBusy && !dynState.isPaused && dynState.myRole !== "spectator" && dynState.mine && dynState.leader !== dynState.mine && !(dynState.optedOutTeams ?? []).includes(dynState.mine)) {
+          void handlePass();
+        }
+      } else if (key === "s" && dynState.player) {
+        e.preventDefault();
+        toggleShortlist(dynState.player.id);
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [dynState, actionBusy, showPoolSearch, inspectTeam, handleBid, handlePass, toggleShortlist]);
 
   const activeRules = staticState?.rules ?? DEFAULT_RULES;
   const mineTeam: TeamView | null = useMemo(
@@ -1440,11 +1527,14 @@ function AuctionArenaInner() {
                 isHost={dynState.isHost}
                 optedOutTeams={optedOutTeams}
                 onKick={(uid, nm) => void handleKick(uid, nm)}
+                onInspectTeam={(t) => setInspectTeam(t)}
               />
 
               <BidStage
                 roomCode={dynState.code}
                 lot={dynState.lot}
+                roundNumber={dynState.roundNumber ?? 1}
+                unsoldCount={dynState.unsoldCount ?? 0}
                 player={dynState.player}
                 upcomingPlayers={dynState.upcomingPlayers ?? []}
                 bid={dynState.bid}
@@ -1466,6 +1556,7 @@ function AuctionArenaInner() {
                 timerExpired={timerExpired}
                 maxAffordableBid={maxAffordableBid}
                 isStarred={Boolean(dynState.player && shortlist.includes(dynState.player.id))}
+                shortlistIds={shortlist}
                 stampText={stampText}
                 floatingReactions={floatingReactions}
                 lotBids={dynState.lotBids ?? []}
@@ -1473,7 +1564,9 @@ function AuctionArenaInner() {
                 soundRef={soundRef}
                 dockSubRef={dockSubRef}
                 onToggleStar={toggleShortlist}
+                onOpenSearch={() => setShowPoolSearch(true)}
                 onBid={() => void handleBid()}
+                onJumpBid={(amt) => void handleJumpBid(amt)}
                 onPass={() => void handlePass()}
                 onPauseToggle={() =>
                   void (dynState.isPaused
@@ -1490,6 +1583,7 @@ function AuctionArenaInner() {
                     return refreshDynamic(dynState.code);
                   })
                 }
+                onStartAccelerated={() => void handleStartAccelerated()}
                 onEndAuction={() =>
                   void endAuction(dynState.code).then((res) => {
                     if (res.error) showError(res.error);
@@ -1579,7 +1673,9 @@ function AuctionArenaInner() {
             salesLog={dynState.salesLog || []}
             mineTeamId={dynState.mine}
             isHost={dynState.isHost}
+            unsoldCount={dynState.unsoldCount ?? 0}
             rematchCode={dynState.rematchCode}
+            onStartAccelerated={() => void handleStartAccelerated()}
             onRematch={() => void handleRematch()}
             onJoinRematch={(c) => void handleJoinCode(c, false)}
             onNewRoom={() => void handleLeave()}
@@ -1626,6 +1722,23 @@ function AuctionArenaInner() {
                       : `Bid ${formatMoney(dynState.next)}`}
           </button>
         </div>
+      )}
+      {inspectTeam && dynState && (
+        <TeamSquadModal
+          roomCode={dynState.code}
+          team={inspectTeam}
+          rules={activeRules}
+          onClose={() => setInspectTeam(null)}
+        />
+      )}
+
+      {showPoolSearch && dynState && (
+        <PlayerSearchDrawer
+          mode={dynState.mode}
+          shortlist={shortlist}
+          onToggleStar={toggleShortlist}
+          onClose={() => setShowPoolSearch(false)}
+        />
       )}
     </>
   );

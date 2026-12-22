@@ -1,0 +1,39 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+
+      - name: Install dependencies
+        run: npm ci --no-audit --no-fund
+
+      - name: TypeScript check
+        run: npx tsc --noEmit
+
+      - name: Unit tests
+        run: npm test
+
+      - name: Production Next.js build
+        env:
+          NEXT_PUBLIC_SUPABASE_URL: https://placeholder.supabase.co
+          NEXT_PUBLIC_SUPABASE_ANON_KEY: placeholder-anon-key
+        run: npm run build
+
+      - name: Install PGlite & run Postgres migration + concurrency tests
+        run: |
+          mkdir -p /tmp/pglite && npm --prefix /tmp/pglite install --no-save @electric-sql/pglite
+          PGLITE_PATH=/tmp/pglite/node_modules/@electric-sql/pglite node scripts/simulate_postgres.mjs
+          PGLITE_PATH=/tmp/pglite/node_modules/@electric-sql/pglite node scripts/load_test_concurrency.mjs

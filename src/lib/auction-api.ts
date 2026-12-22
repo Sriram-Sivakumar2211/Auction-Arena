@@ -231,7 +231,8 @@ export async function markNotInterested(code: string): Promise<RpcResult> {
 export async function placeBid(
   code: string,
   amount: number,
-  requestId?: string
+  requestId?: string,
+  isJump = false
 ): Promise<RpcResult> {
   const reqId = requestId || newRequestId();
   return withTransientRetry(async () => {
@@ -240,10 +241,20 @@ export async function placeBid(
       p_code: code,
       p_amount: amount,
       p_request_id: reqId,
+      p_is_jump: isJump,
     });
     if (error) throw new Error(error.message);
     return data as RpcResult;
   }, 1);
+}
+
+export async function startAcceleratedRound(code: string): Promise<RpcResult> {
+  const supabase = getSupabaseBrowserClient();
+  const { data, error } = await supabase.rpc("start_accelerated_round", {
+    p_code: code.trim(),
+  });
+  if (error) return { error: error.message };
+  return data as RpcResult;
 }
 
 export async function finalizeLot(code: string): Promise<RpcResult> {

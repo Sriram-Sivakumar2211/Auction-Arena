@@ -19,6 +19,7 @@ const MIGRATIONS = [
   "supabase/migrations/0005_mega_real_players.sql",
   "supabase/migrations/0006_rpcs_sets_optout_controls.sql",
   "supabase/migrations/0007_perf_hotpath_patches_idempotency.sql",
+  "supabase/migrations/0008_unsold_jumpbid_cleanup_single_events.sql",
 ];
 
 function pct(sorted, p) {
@@ -39,11 +40,13 @@ function stats(arr) {
 }
 
 async function rpc(db, uid, expr, params = []) {
-  await db.exec(`select set_config('request.jwt.claim.sub', '${uid}', false);`);
   const t0 = performance.now();
-  const res = await db.query(`select ${expr} as out`, params);
+  const out = await db.transaction(async (tx) => {
+    await tx.query(`select set_config('request.jwt.claim.sub', $1, true)`, [uid]);
+    const res = await tx.query(`select ${expr} as out`, params);
+    return res.rows[0].out;
+  });
   const ms = performance.now() - t0;
-  const out = res.rows[0].out;
   return { out, ms, bytes: Buffer.byteLength(JSON.stringify(out ?? null), "utf8") };
 }
 
@@ -80,8 +83,9 @@ async function setupDb() {
     sql = sql.replace(/create\s+extension\s+if\s+not\s+exists\s+"pgcrypto";/gi, "-- stubbed");
     await db.exec(sql);
   }
-  // Verify idempotent re-run of 0007
+  // Verify idempotent re-run of 0007 & 0008
   await db.exec(readFileSync(resolve(process.cwd(), MIGRATIONS[6]), "utf8"));
+  await db.exec(readFileSync(resolve(process.cwd(), MIGRATIONS[7]), "utf8"));
   return db;
 }
 
@@ -132,6 +136,7 @@ async function main() {
   for (let i = 0; i < 30; i++) {
     const bidderIdx = i % 10;
     if (TEAMS[bidderIdx] === state.leader) continue;
+    await db.exec(`delete from public.rate_limits where user_id = '${users[bidderIdx]}'`);
     const reqId = `req-bench-${i}`;
     const beforeEvt = Number((await db.query(`select count(*) as c from realtime.messages`)).rows[0].c);
     const b = await rpc(db, users[bidderIdx], `public.place_bid($1, $2, $3)`, [code, state.next, reqId]);
