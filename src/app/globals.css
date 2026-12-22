@@ -79,7 +79,7 @@ button:hover:not(:disabled) {
   background: #192B66;
 }
 
-button:disabled { opacity: 0.44; cursor: not-allowed; }
+button:disabled { opacity: 0.56; cursor: not-allowed; }
 button:focus-visible, input:focus-visible, select:focus-visible {
   outline: 2px solid var(--cyan);
   outline-offset: 2px;
@@ -306,7 +306,7 @@ input::placeholder { color: #7D91C4; }
 .hero-copy { min-width: 0; }
 .hero-tag { display: inline-flex; align-items: center; gap: 10px; color: var(--cyan); font-size: 11px; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; margin-bottom: 10px; }
 .hero-tag::before { content: ""; width: 22px; height: 2px; background: var(--cyan); }
-.hero h1 { margin: 0; font-family: var(--display); font-size: clamp(2.6rem, 6vw, 4.6rem); font-weight: 900; line-height: 0.88; text-transform: uppercase; max-width: 14ch; }
+.hero h1 { margin: 0; font-family: var(--display); font-size: clamp(2.6rem, 6vw, 4.6rem); font-weight: 900; line-height: 0.94; text-transform: uppercase; max-width: 14ch; }
 .hero h1 .accent { color: var(--cyan); }
 .hero-sub { margin: 10px 0 0; max-width: 50ch; color: var(--muted); font-size: 15px; line-height: 1.45; }
 
@@ -726,6 +726,7 @@ input::placeholder { color: #7D91C4; }
 
 @media (max-width: 720px) {
   .hero-top { grid-template-columns: 1fr; gap: 16px; }
+  .entry-name-input { max-width: none; width: 100%; flex: 1 1 100%; }
   .entry-band { grid-template-columns: 1fr; gap: 18px; }
   .entry-join { padding-left: 0; border-left: 0; padding-top: 16px; border-top: 1px solid var(--line); }
   .spec-inner { grid-template-columns: repeat(2, minmax(0, 1fr)); }

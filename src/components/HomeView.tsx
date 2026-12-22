@@ -607,6 +607,8 @@ export const HomeView = React.memo(function HomeView({
                 </span>
                 <button
                   type="button"
+                  className="btn-sm"
+                  style={{ minHeight: 44 }}
                   onClick={() => onJoinCode(rm.code, false)}
                   disabled={busy}
                 >
