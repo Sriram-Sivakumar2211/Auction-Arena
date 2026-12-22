@@ -74,10 +74,12 @@ export function ChatPanel({
   return (
     <div className="chat-panel" aria-label="Room chat">
       <div className="chat-list" ref={listRef} onScroll={handleScroll} role="log" aria-live="polite">
-        {messages.length === 0 ? (
+        {messages.filter((m) => !(m.kind === "system" && m.messageType === "bid")).length === 0 ? (
           <p className="empty-note">No messages yet. Say hello to the room.</p>
         ) : (
-          messages.map((m) => {
+          messages
+            .filter((m) => !(m.kind === "system" && m.messageType === "bid"))
+            .map((m) => {
             const isSystem = m.kind === "system";
             const isMine = !isSystem && m.userId && m.userId === myUserId;
             return (
