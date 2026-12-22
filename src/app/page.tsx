@@ -150,6 +150,7 @@ function AuctionArenaInner() {
   const [shortlist, setShortlist] = useState<number[]>([]);
   const [inspectTeam, setInspectTeam] = useState<TeamView | null>(null);
   const [showPoolSearch, setShowPoolSearch] = useState(false);
+  const [reconnectNonce, setReconnectNonce] = useState(0);
   const [sound, setSound] = useState<SoundSettings>({ muted: false, volume: 0.35 });
 
   // Refs for hot paths, clock drift smoothing, Realtime coalescing, and non-bid retry queue
@@ -825,6 +826,7 @@ function AuctionArenaInner() {
     activeCode,
     userId,
     authReady,
+    reconnectNonce,
     applyDynamicSnapshot,
     appendOrReplaceChat,
     flushCoalescedPatch,
@@ -833,6 +835,59 @@ function AuctionArenaInner() {
     showInfo,
     syncServerClock,
   ]);
+
+  // Free-tier optimization #1: release Realtime slot as soon as the auction finishes
+  useEffect(() => {
+    if (dynState?.status !== "done" || !channelRef.current) return;
+    const supabase = getSupabaseBrowserClient();
+    const ch = channelRef.current;
+    channelRef.current = null;
+    void supabase.removeChannel(ch);
+    setConnected(false);
+    setOnlineCount(0);
+    setConnLabel("Finished");
+  }, [dynState?.status]);
+
+  // Free-tier optimization #3: pause idle hidden waiting-room tabs after 10 min, resync on return
+  useEffect(() => {
+    if (!activeCode || dynState?.status !== "waiting") return;
+    let idleTimer: number | null = null;
+    let pausedForIdle = false;
+
+    const onVisibility = () => {
+      if (document.visibilityState === "hidden") {
+        if (idleTimer) window.clearTimeout(idleTimer);
+        idleTimer = window.setTimeout(() => {
+          if (channelRef.current) {
+            const supabase = getSupabaseBrowserClient();
+            const ch = channelRef.current;
+            channelRef.current = null;
+            pausedForIdle = true;
+            wasDisconnectedRef.current = true;
+            void supabase.removeChannel(ch);
+            setConnected(false);
+            setOnlineCount(0);
+            setConnLabel("Idle");
+          }
+        }, 10 * 60 * 1000);
+      } else {
+        if (idleTimer) {
+          window.clearTimeout(idleTimer);
+          idleTimer = null;
+        }
+        if (pausedForIdle) {
+          pausedForIdle = false;
+          setReconnectNonce((n) => n + 1);
+        }
+      }
+    };
+
+    document.addEventListener("visibilitychange", onVisibility);
+    return () => {
+      document.removeEventListener("visibilitychange", onVisibility);
+      if (idleTimer) window.clearTimeout(idleTimer);
+    };
+  }, [activeCode, dynState?.status]);
 
   // Finalize callback passed to isolated CountdownRing (retries on still_open after 500ms)
   const handleFinalize = useCallback(
