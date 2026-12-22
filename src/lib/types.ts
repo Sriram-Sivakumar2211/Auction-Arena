@@ -89,7 +89,109 @@ export interface TeamView {
   optedOut?: boolean;
   ineligible?: boolean;
   ineligibleReason?: string | null;
-  squad: SquadPlayerView[];
+  squadCount?: number;
+  overseasCount?: number;
+  squad?: SquadPlayerView[];
+}
+
+export interface RoomStaticState {
+  error?: string | null;
+  kicked?: boolean;
+  code: string;
+  roomName: string;
+  mode: AuctionMode;
+  total: number;
+  rules: RoomRulesView;
+  playerSets: PlayerSetView[];
+}
+
+export interface RoomDynamicState {
+  error?: string | null;
+  kicked?: boolean;
+  code: string;
+  roomName?: string;
+  mode: AuctionMode;
+  isPrivate?: boolean;
+  hostId?: string;
+  hostName?: string;
+  status: RoomStatus;
+  isPaused?: boolean;
+  pausedRemainingMs?: number | null;
+  isHost: boolean;
+  myRole?: MemberRole;
+  myReady?: boolean;
+  mine: string | null;
+  lot: number;
+  total: number;
+  currentSet?: PlayerSetView | null;
+  upcomingPlayers?: Array<{
+    id: number;
+    name: string;
+    role: Role;
+    overseas: boolean;
+    base: number;
+    rating: number | null;
+  }>;
+  player: PlayerView | null;
+  bid: number;
+  bidSeq?: number;
+  leader: string | null;
+  leaderName?: string | null;
+  next: number;
+  lotEndsAt: string | null;
+  serverNow: string;
+  last: string | null;
+  optedOutTeams?: string[];
+  rematchCode?: string | null;
+  teams: TeamView[];
+  mySquad?: SquadPlayerView[];
+  members?: MemberView[];
+  spectators?: MemberView[];
+  lotBids?: LotBidEntry[];
+  salesLog?: SaleLogEntry[];
+  results?: ResultRow[] | null;
+  unclaimedResults?: ResultRow[] | null;
+  awards?: AwardEntry[] | null;
+}
+
+export interface LotPatchEvent {
+  lot: number;
+  bid: number;
+  leader: string;
+  leaderName?: string | null;
+  next: number;
+  bidSeq: number;
+  lotEndsAt: string;
+  serverNow: string;
+  bidEntry?: LotBidEntry;
+  chatPatch?: { replaced: boolean; message: ChatMessage };
+}
+
+export interface LotClosedEvent {
+  status: RoomStatus;
+  lot: number;
+  last: string;
+  bid?: number;
+  leader?: string | null;
+  next?: number;
+  bidSeq: number;
+  lotEndsAt?: string | null;
+  serverNow: string;
+  player?: PlayerView | null;
+  currentSet?: PlayerSetView | null;
+  soldTeam?: {
+    id: string;
+    purse: number;
+    squadCount: number;
+    overseasCount: number;
+  } | null;
+  saleEntry?: (SaleLogEntry & {
+    base?: number;
+    rating?: number | null;
+    nationality?: string | null;
+    isRetained?: boolean;
+  }) | null;
+  chatMessages?: ChatMessage[];
 }
 
 export interface MemberView {
@@ -242,6 +344,20 @@ export interface RpcResult {
   code?: string;
   mine?: string;
   expected?: number;
+  outbid?: boolean;
+  closed?: boolean;
+  deduplicated?: boolean;
+  lot?: number;
+  bid?: number;
+  leader?: string | null;
+  leaderName?: string | null;
+  next?: number;
+  bidSeq?: number;
+  lotEndsAt?: string | null;
+  purse?: number;
+  serverNow?: string;
+  bidEntry?: LotBidEntry;
+  chatPatch?: { replaced: boolean; message: ChatMessage };
   message?: string;
   status?: string;
   isPrivate?: boolean;
@@ -250,7 +366,6 @@ export interface RpcResult {
   requiresConfirm?: boolean;
   displayName?: string;
   rematchCode?: string;
-  closed?: boolean;
   outcome?: string;
   nextLot?: number;
 }

@@ -28,6 +28,7 @@ const MIGRATIONS = [
   "supabase/migrations/0004_core_fixes_identity_money.sql",
   "supabase/migrations/0005_mega_real_players.sql",
   "supabase/migrations/0006_rpcs_sets_optout_controls.sql",
+  "supabase/migrations/0007_perf_hotpath_patches_idempotency.sql",
 ];
 
 async function asUser(db, uid, sql, params = []) {

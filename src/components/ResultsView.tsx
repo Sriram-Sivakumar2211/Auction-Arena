@@ -363,13 +363,13 @@ export function ResultsView({
         </div>
       )}
 
-      {mineTeam && mineTeam.squad.length > 0 && (
+      {mineTeam && (mineTeam.squad?.length ?? 0) > 0 && (
         <div className="results-squad">
           <h2>
-            Your squad ({mineTeam.id} · {mineTeam.squad.length} players)
+            Your squad ({mineTeam.id} · {mineTeam.squad?.length ?? 0} players)
           </h2>
           <ul className="results-squad-grid">
-            {mineTeam.squad.map((x) => (
+            {(mineTeam.squad ?? []).map((x) => (
               <li key={x.id}>
                 <div>
                   <div className="squad-item-name">{x.name}</div>

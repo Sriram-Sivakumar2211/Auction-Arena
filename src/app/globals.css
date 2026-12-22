@@ -12,8 +12,8 @@
   --ok: #34D399;
   --line: rgba(241, 245, 255, 0.14);
   --line-strong: rgba(241, 245, 255, 0.28);
-  --display: "Big Shoulders Display", "Arial Narrow", "Trebuchet MS", sans-serif;
-  --body: "Manrope", system-ui, -apple-system, sans-serif;
+  --display: var(--font-display), "Big Shoulders Display", "Arial Narrow", sans-serif;
+  --body: var(--font-body), "Manrope", system-ui, -apple-system, sans-serif;
   --radius: 2px;
   --header-h: 56px;
   --dock-h: 92px;
@@ -227,6 +227,7 @@ input::placeholder { color: #7D91C4; }
   text-align: center;
 }
 
+.lobby.is-skeleton { min-height: 75svh; }
 .skeleton-line {
   height: 28px;
   background: linear-gradient(90deg, var(--panel) 25%, #1A2D69 50%, var(--panel) 75%);
@@ -451,9 +452,9 @@ input::placeholder { color: #7D91C4; }
 
 .bid-stage { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 20px; align-items: center; padding: 6px 0; }
 .bid-hero { min-width: 0; }
-.bid-price { font-family: var(--display); font-size: clamp(4.2rem, 11vw, 8.2rem); font-weight: 900; line-height: 0.84; color: var(--gold); font-variant-numeric: tabular-nums; margin: 6px 0 12px; transform-origin: left center; white-space: nowrap; }
-.bid-price.is-pulse { animation: pricePulse 320ms cubic-bezier(0.2, 0.9, 0.3, 1); }
-@keyframes pricePulse { 0% { transform: scale(1); } 35% { transform: scale(1.07); filter: brightness(1.22); } 100% { transform: scale(1); } }
+.bid-price { font-family: var(--display); font-size: clamp(4.2rem, 11vw, 8.2rem); font-weight: 900; line-height: 0.84; color: var(--gold); font-variant-numeric: tabular-nums; margin: 6px 0 12px; transform-origin: left center; white-space: nowrap; transition: opacity 100ms ease; }
+.bid-price.is-pending { opacity: 0.78; }
+.bid-btn-desktop.is-pending, .dock-btn.is-pending { opacity: 0.86; }
 .leader-strip { display: flex; align-items: center; gap: 10px; padding-top: 10px; border-top: 1px solid var(--line); min-height: 44px; flex-wrap: wrap; }
 .leader-value { font-family: var(--display); font-size: 25px; font-weight: 800; color: var(--ink); line-height: 1; }
 .leader-value.is-active { color: var(--cyan); }
@@ -668,5 +669,6 @@ input::placeholder { color: #7D91C4; }
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
-  .bid-price.is-pulse, .stamp-frame, .float-emoji, .skeleton-line { animation: none; }
+  .bid-price.is-pulse, .stamp-frame, .float-emoji, .lobby.is-skeleton { min-height: 75svh; }
+.skeleton-line { animation: none; }
 }

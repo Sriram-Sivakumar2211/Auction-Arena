@@ -1,5 +1,5 @@
 import { escapeCsvCell, formatMoney } from "./format";
-import type { ResultRow, RoomRulesView, TeamView } from "./types";
+import type { ResultRow, RoomRulesView, SquadPlayerView, TeamView } from "./types";
 
 export interface SquadNeedsSummary {
   total: number;
@@ -15,14 +15,20 @@ export interface SquadNeedsSummary {
   warnings: string[];
 }
 
-export function computeSquadNeeds(team: TeamView, rules: RoomRulesView): SquadNeedsSummary {
+export function computeSquadNeeds(
+  team: TeamView,
+  rules: RoomRulesView,
+  overrideSquad?: SquadPlayerView[]
+): SquadNeedsSummary {
+  const squad = overrideSquad ?? team.squad ?? [];
   const roleCounts = { BAT: 0, BOWL: 0, AR: 0, WK: 0 };
   let overseas = 0;
-  for (const p of team.squad) {
+  for (const p of squad) {
     roleCounts[p.role]++;
     if (p.overseas) overseas++;
   }
-  const total = team.squad.length;
+  const total = squad.length || team.squadCount || 0;
+  const osCount = overseas || team.overseasCount || 0;
   const slotsLeftToMin = Math.max(0, rules.minSquad - total - 1);
   const minReserve = Math.max(0, rules.minSquad - total) * rules.minBase;
   const reserveAfterOneBuy = slotsLeftToMin * rules.minBase;
@@ -32,26 +38,28 @@ export function computeSquadNeeds(team: TeamView, rules: RoomRulesView): SquadNe
     rules.purse > 0 ? Math.max(0, Math.min(100, (maxAffordableBid / rules.purse) * 100)) : 0;
 
   const warnings: string[] = [];
-  if (roleCounts.WK === 0) warnings.push("Missing wicketkeeper (0 WK)");
-  else if (roleCounts.WK === 1) warnings.push("Only 1 keeper (2 recommended)");
-  if (roleCounts.BOWL + roleCounts.AR < 5) warnings.push("Thin bowling attack (<5 BOWL/AR)");
-  if (roleCounts.BAT + roleCounts.WK < 5) warnings.push("Thin batting core (<5 BAT/WK)");
-  const deathBowlingCount = team.squad.filter(
-    (p) => (p.role === "BOWL" || p.role === "AR") && (p.stats?.economy ?? 99) <= 9.2
-  ).length;
-  if (team.squad.length >= 6 && deathBowlingCount < 2) {
-    warnings.push("Thin economical/death bowling (<2 under 9.2 eco)");
+  if (squad.length > 0 || total === 0) {
+    if (roleCounts.WK === 0) warnings.push("Missing wicketkeeper (0 WK)");
+    else if (roleCounts.WK === 1) warnings.push("Only 1 keeper (2 recommended)");
+    if (roleCounts.BOWL + roleCounts.AR < 5) warnings.push("Thin bowling attack (<5 BOWL/AR)");
+    if (roleCounts.BAT + roleCounts.WK < 5) warnings.push("Thin batting core (<5 BAT/WK)");
+    const deathBowlingCount = squad.filter(
+      (p) => (p.role === "BOWL" || p.role === "AR") && (p.stats?.economy ?? (p as { economy?: number }).economy ?? 99) <= 9.2
+    ).length;
+    if (squad.length >= 6 && deathBowlingCount < 2) {
+      warnings.push("Thin economical/death bowling (<2 under 9.2 eco)");
+    }
   }
-  if (overseas >= rules.maxOverseas) warnings.push("Overseas slots full");
+  if (osCount >= rules.maxOverseas) warnings.push("Overseas slots full");
   if (total < rules.minSquad) warnings.push(`Need ${rules.minSquad - total} more for min squad`);
 
   return {
     total,
     minSquad: rules.minSquad,
     maxSquad: rules.maxSquad,
-    overseas,
+    overseas: osCount,
     maxOverseas: rules.maxOverseas,
-    overseasLeft: Math.max(0, rules.maxOverseas - overseas),
+    overseasLeft: Math.max(0, rules.maxOverseas - osCount),
     minReserve,
     maxAffordableBid,
     safetyPct,
@@ -76,7 +84,7 @@ export function buildSquadsCsv(teams: TeamView[], roomCode: string): string {
   ];
   const rows: string[] = [header.join(",")];
   for (const t of teams) {
-    for (const p of t.squad) {
+    for (const p of t.squad ?? []) {
       rows.push(
         [
           roomCode,

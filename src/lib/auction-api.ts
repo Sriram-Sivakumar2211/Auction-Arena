@@ -9,32 +9,66 @@ import type {
   PlayerView,
   PublicResultsPayload,
   PublicRoomSummary,
+  RoomDynamicState,
+  RoomStaticState,
   RoomState,
   RpcResult,
   SaleLogEntry,
+  SquadPlayerView,
 } from "./types";
 import type { RulePresetKey } from "./format";
 
-export async function ensureSignedIn() {
-  const supabase = getSupabaseBrowserClient();
-  const { data: sessionData } = await supabase.auth.getSession();
-  if (sessionData.session?.user) {
-    return sessionData.session.user;
+export function newRequestId(): string {
+  if (typeof crypto !== "undefined" && typeof crypto.randomUUID === "function") {
+    return crypto.randomUUID();
   }
+  return `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 10)}`;
+}
 
-  const { data, error } = await supabase.auth.signInAnonymously();
-  if (error) throw new Error(error.message);
-  if (!data.user) throw new Error("Unable to sign in.");
-  return data.user;
+/**
+ * Retries transient transport/network errors with jittered exponential backoff.
+ * Never retries explicit application errors (e.g. "Outbid", "Bidding is closed").
+ */
+async function withTransientRetry<T>(fn: () => Promise<T>, attempts = 2): Promise<T> {
+  let lastErr: unknown;
+  for (let i = 0; i <= attempts; i++) {
+    try {
+      return await fn();
+    } catch (err) {
+      lastErr = err;
+      const msg = err instanceof Error ? err.message : String(err);
+      const isTransient = /network|fetch|timeout|502|503|504|connection/i.test(msg);
+      if (!isTransient || i === attempts) throw err;
+      const delay = 140 * Math.pow(2, i) + Math.floor(Math.random() * 90);
+      await new Promise((r) => setTimeout(r, delay));
+    }
+  }
+  throw lastErr;
+}
+
+export async function ensureSignedIn() {
+  return withTransientRetry(async () => {
+    const supabase = getSupabaseBrowserClient();
+    const { data: sessionData } = await supabase.auth.getSession();
+    if (sessionData.session?.user) {
+      return sessionData.session.user;
+    }
+    const { data, error } = await supabase.auth.signInAnonymously();
+    if (error) throw new Error(error.message);
+    if (!data.user) throw new Error("Unable to sign in.");
+    return data.user;
+  });
 }
 
 export async function getProfile(): Promise<{ userId: string; displayName: string | null }> {
-  const supabase = getSupabaseBrowserClient();
-  const { data, error } = await supabase.rpc("get_profile");
-  if (error) throw new Error(error.message);
-  const res = data as { error: string | null; userId?: string; displayName?: string | null };
-  if (res.error) throw new Error(res.error);
-  return { userId: res.userId ?? "", displayName: res.displayName ?? null };
+  return withTransientRetry(async () => {
+    const supabase = getSupabaseBrowserClient();
+    const { data, error } = await supabase.rpc("get_profile");
+    if (error) throw new Error(error.message);
+    const res = data as { error: string | null; userId?: string; displayName?: string | null };
+    if (res.error) throw new Error(res.error);
+    return { userId: res.userId ?? "", displayName: res.displayName ?? null };
+  });
 }
 
 export async function setProfileName(name: string): Promise<RpcResult> {
@@ -79,10 +113,12 @@ export async function quickPlay(
 }
 
 export async function listPublicRooms(): Promise<PublicRoomSummary[]> {
-  const supabase = getSupabaseBrowserClient();
-  const { data, error } = await supabase.rpc("list_public_rooms");
-  if (error) throw new Error(error.message);
-  return Array.isArray(data) ? (data as PublicRoomSummary[]) : [];
+  return withTransientRetry(async () => {
+    const supabase = getSupabaseBrowserClient();
+    const { data, error } = await supabase.rpc("list_public_rooms");
+    if (error) throw new Error(error.message);
+    return Array.isArray(data) ? (data as PublicRoomSummary[]) : [];
+  });
 }
 
 export async function setRoomVisibility(code: string, isPrivate: boolean): Promise<RpcResult> {
@@ -192,14 +228,22 @@ export async function markNotInterested(code: string): Promise<RpcResult> {
   return data as RpcResult;
 }
 
-export async function placeBid(code: string, amount: number): Promise<RpcResult> {
-  const supabase = getSupabaseBrowserClient();
-  const { data, error } = await supabase.rpc("place_bid", {
-    p_code: code,
-    p_amount: amount,
-  });
-  if (error) return { error: error.message };
-  return data as RpcResult;
+export async function placeBid(
+  code: string,
+  amount: number,
+  requestId?: string
+): Promise<RpcResult> {
+  const reqId = requestId || newRequestId();
+  return withTransientRetry(async () => {
+    const supabase = getSupabaseBrowserClient();
+    const { data, error } = await supabase.rpc("place_bid", {
+      p_code: code,
+      p_amount: amount,
+      p_request_id: reqId,
+    });
+    if (error) throw new Error(error.message);
+    return data as RpcResult;
+  }, 1);
 }
 
 export async function finalizeLot(code: string): Promise<RpcResult> {
@@ -234,15 +278,17 @@ export async function sendChatMessage(code: string, text: string): Promise<RpcRe
 }
 
 export async function getChatMessages(code: string, limit = 100): Promise<ChatMessage[]> {
-  const supabase = getSupabaseBrowserClient();
-  const { data, error } = await supabase.rpc("get_chat_messages", {
-    p_code: code,
-    p_limit: limit,
+  return withTransientRetry(async () => {
+    const supabase = getSupabaseBrowserClient();
+    const { data, error } = await supabase.rpc("get_chat_messages", {
+      p_code: code,
+      p_limit: limit,
+    });
+    if (error) throw new Error(error.message);
+    const res = data as { error: string | null; messages?: ChatMessage[] };
+    if (res.error) throw new Error(res.error);
+    return res.messages ?? [];
   });
-  if (error) throw new Error(error.message);
-  const res = data as { error: string | null; messages?: ChatMessage[] };
-  if (res.error) throw new Error(res.error);
-  return res.messages ?? [];
 }
 
 export async function getLotBids(code: string): Promise<LotBidEntry[]> {
@@ -264,24 +310,85 @@ export async function getSalesLog(code: string, teamId?: string): Promise<SaleLo
   return res.sales ?? [];
 }
 
+export async function getRoomStaticState(code: string): Promise<RoomStaticState> {
+  return withTransientRetry(async () => {
+    const supabase = getSupabaseBrowserClient();
+    const { data, error } = await supabase.rpc("get_room_static_state", { p_code: code.trim() });
+    if (error) throw new Error(error.message);
+    const state = data as RoomStaticState;
+    if (state.error) {
+      const err = new Error(state.error) as Error & { kicked?: boolean };
+      err.kicked = Boolean(state.kicked);
+      throw err;
+    }
+    return state;
+  });
+}
+
+export async function getRoomDynamicState(
+  code: string,
+  includeMySquad = false
+): Promise<RoomDynamicState> {
+  return withTransientRetry(async () => {
+    const supabase = getSupabaseBrowserClient();
+    const { data, error } = await supabase.rpc("get_room_dynamic_state", {
+      p_code: code.trim(),
+      p_include_my_squad: includeMySquad,
+    });
+    if (error) throw new Error(error.message);
+    const state = data as RoomDynamicState;
+    if (state.error) {
+      const err = new Error(state.error) as Error & { kicked?: boolean };
+      err.kicked = Boolean(state.kicked);
+      throw err;
+    }
+    return state;
+  });
+}
+
+export async function getTeamSquad(
+  code: string,
+  teamId: string,
+  offset = 0,
+  limit = 50
+): Promise<{ total: number; squad: SquadPlayerView[] }> {
+  return withTransientRetry(async () => {
+    const supabase = getSupabaseBrowserClient();
+    const { data, error } = await supabase.rpc("get_team_squad", {
+      p_code: code.trim(),
+      p_team_id: teamId,
+      p_offset: offset,
+      p_limit: limit,
+    });
+    if (error) throw new Error(error.message);
+    const res = data as { error: string | null; total?: number; squad?: SquadPlayerView[] };
+    if (res.error) throw new Error(res.error);
+    return { total: res.total ?? 0, squad: res.squad ?? [] };
+  });
+}
+
 export async function getRoomState(code: string): Promise<RoomState> {
-  const supabase = getSupabaseBrowserClient();
-  const { data, error } = await supabase.rpc("get_room_state", { p_code: code.trim() });
-  if (error) throw new Error(error.message);
-  const state = data as RoomState;
-  if (state.error) {
-    const err = new Error(state.error) as Error & { kicked?: boolean };
-    err.kicked = Boolean(state.kicked);
-    throw err;
-  }
-  return state;
+  return withTransientRetry(async () => {
+    const supabase = getSupabaseBrowserClient();
+    const { data, error } = await supabase.rpc("get_room_state", { p_code: code.trim() });
+    if (error) throw new Error(error.message);
+    const state = data as RoomState;
+    if (state.error) {
+      const err = new Error(state.error) as Error & { kicked?: boolean };
+      err.kicked = Boolean(state.kicked);
+      throw err;
+    }
+    return state;
+  });
 }
 
 export async function getPublicResults(code: string): Promise<PublicResultsPayload> {
-  const supabase = getSupabaseBrowserClient();
-  const { data, error } = await supabase.rpc("get_public_results", { p_code: code.trim() });
-  if (error) return { error: error.message };
-  return data as PublicResultsPayload;
+  return withTransientRetry(async () => {
+    const supabase = getSupabaseBrowserClient();
+    const { data, error } = await supabase.rpc("get_public_results", { p_code: code.trim() });
+    if (error) return { error: error.message };
+    return data as PublicResultsPayload;
+  });
 }
 
 export async function searchPlayers(options: {

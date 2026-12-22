@@ -1,5 +1,21 @@
 import type { Metadata, Viewport } from "next";
+import { Big_Shoulders, Manrope } from "next/font/google";
 import "./globals.css";
+
+const bigShoulders = Big_Shoulders({
+  subsets: ["latin"],
+  weight: ["700", "800", "900"],
+  display: "swap",
+  adjustFontFallback: false,
+  variable: "--font-display",
+});
+
+const manrope = Manrope({
+  subsets: ["latin"],
+  weight: ["400", "600", "700", "800"],
+  display: "swap",
+  variable: "--font-body",
+});
 
 export const metadata: Metadata = {
   title: "Auction Arena",
@@ -15,15 +31,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
-      <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link
-          href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;700;800;900&family=Manrope:wght@400;500;600;700;800&display=swap"
-          rel="stylesheet"
-        />
-      </head>
+    <html lang="en" className={`${bigShoulders.variable} ${manrope.variable}`}>
       <body>{children}</body>
     </html>
   );
