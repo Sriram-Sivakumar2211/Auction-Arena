@@ -1,12 +1,26 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" fill="none">
-  <!-- Bold forward-leaning geometric esports silhouette (charcoal outline for light/dark tabs) -->
-  <path d="M35 5H27L7 59H21L26.5 43H39.5L43 59H57L35 5Z" fill="#0B0D12" stroke="#0B0D12" stroke-width="4" stroke-linejoin="round"/>
-  <!-- Electric Orange dominant A emblem -->
-  <path d="M35 6H27.5L9 58H20.8L25.5 44H39.8L43.2 58H55L35 6Z" fill="#FF6B1A"/>
-  <!-- Clean inner A negative-space cutout -->
-  <path d="M31.5 21L27.5 36.5H37.8L31.5 21Z" fill="#0B0D12"/>
-  <!-- Sparing Gold highlight facet on the outer-right crest -->
-  <path d="M35 6L55 58H49.5L32.8 11.5L35 6Z" fill="#FFC94D"/>
-  <!-- Crisp minimal cricket-ball seam slash across the crossbar -->
-  <path d="M18 42.5C26 39 36 37.5 46.5 38.5L47.5 42.5C37 41.5 27 43 19.2 46.5L18 42.5Z" fill="#F5F7FA"/>
+  <!-- Bold outer dark charcoal silhouette so emblem pops cleanly on light AND dark tabs -->
+  <g stroke="#0B0D12" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+    <circle cx="24" cy="41" r="17" fill="#0B0D12"/>
+    <path d="M27 18L42 6L52 17L37 29Z" fill="#0B0D12"/>
+    <path d="M40 22L57 42L51 47L34 27Z" fill="#0B0D12"/>
+  </g>
+
+  <!-- Cricket Ball (lower-left) -->
+  <circle cx="24" cy="41" r="16.5" fill="#151923" stroke="#FF6B1A" stroke-width="3.5"/>
+  <!-- Bold curved cricket-ball seam -->
+  <path d="M12.5 31.5C20 35 28 43 35.5 51.5" stroke="#F5F7FA" stroke-width="3.5" stroke-linecap="round"/>
+  <!-- Minimal high-visibility stitch ticks along the seam -->
+  <path d="M16 30L14 34.5M23.5 36.5L21 40.5M31 44L28 47.5" stroke="#FF6B1A" stroke-width="2.4" stroke-linecap="round"/>
+
+  <!-- Auction Gavel Handle -->
+  <path d="M39.5 21.5L56.5 41.5L51 46.2L34 26.2Z" fill="#FFC94D" stroke="#0B0D12" stroke-width="2" stroke-linejoin="round"/>
+  <!-- Auction Gavel Head (dominant Electric Orange) -->
+  <path d="M25.5 18L41.5 5.2L51.8 18L35.8 30.8Z" fill="#FF6B1A" stroke="#0B0D12" stroke-width="2" stroke-linejoin="round"/>
+  <!-- Crisp end caps on gavel head -->
+  <path d="M23.8 19.3L26.8 16.9L37.1 29.7L34.1 32.1Z" fill="#FFC94D"/>
+  <path d="M40.3 6.2L43.3 3.8L53.6 16.6L50.6 19Z" fill="#FFC94D"/>
+
+  <!-- Impact spark lines where gavel strikes the cricket ball -->
+  <path d="M17 20L19 14M27 25L22 23" stroke="#FFC94D" stroke-width="2.8" stroke-linecap="round"/>
 </svg>
