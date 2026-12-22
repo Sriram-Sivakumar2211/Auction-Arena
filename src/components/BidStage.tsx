@@ -230,8 +230,8 @@ export const BidStage = React.memo(function BidStage({
               <div className="player-spec">
                 <span className="kicker">Role rating</span>
                 <span className="player-spec-val num">
-                  {player.rating === null
-                    ? "No stats"
+                  {player.rating === null || player.confidence === 0
+                    ? "No recent data"
                     : `${player.rating}${typeof player.confidence === "number" ? ` (${Math.round(player.confidence * 100)}%)` : ""}`}
                 </span>
               </div>

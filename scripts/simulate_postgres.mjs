@@ -30,6 +30,7 @@ const MIGRATIONS = [
   "supabase/migrations/0006_rpcs_sets_optout_controls.sql",
   "supabase/migrations/0007_perf_hotpath_patches_idempotency.sql",
   "supabase/migrations/0008_unsold_jumpbid_cleanup_single_events.sql",
+  "supabase/migrations/0009_mega_era_and_unrated_awards.sql",
 ];
 
 async function asUser(db, uid, sql, params = []) {
@@ -100,12 +101,23 @@ async function main() {
     console.log(`   OK: ${m}`);
   }
 
-  console.log("2. Re-running 0004, 0005, 0006, 0007, 0008 to verify live-DB idempotency...");
+  console.log("2. Re-running 0004, 0005, 0006, 0007, 0008, 0009 to verify live-DB idempotency...");
   for (const m of MIGRATIONS.slice(3)) {
     const sql = readFileSync(resolve(process.cwd(), m), "utf8");
     await db.exec(sql);
   }
   console.log("   OK: Idempotency verified");
+
+  // Verify era counts & minimum-squad capacity for 10 teams
+  const eraRows = await db.query(
+    `select era, count(*)::int as c from public.players where pool_type = 'mega_real' group by era order by era`
+  );
+  const byEra = Object.fromEntries(eraRows.rows.map((r) => [r.era, r.c]));
+  console.log("   Mega era counts:", byEra);
+  assert.equal(byEra.active, 593);
+  assert.equal(byEra.classic, 424);
+  assert.ok(byEra.active >= 10 * 18, "Active Mega pool must cover 10 teams x min 18");
+  assert.ok(byEra.active >= 10 * 25, "Active Mega pool must cover 10 teams x max 25");
 
   // Verify pool counts
   const counts = await db.query(
@@ -151,20 +163,31 @@ async function main() {
   assert.equal((await rpc(db, USERS.spec, `public.set_profile_name('Viewer Sam')`)).error, null);
   console.log("   OK: Profiles validated & reserved/profane names blocked");
 
-  // 5. Verify two rooms back-to-back get DIFFERENT random orders
-  console.log("5. Testing per-room random seed & role-based sets...");
-  const rA = await rpc(db, USERS.host, `public.create_room('mega', false, null, $1::jsonb, 'Mega Room A', 'fast')`, [JSON.stringify({ timerSec: 15 })]);
+  // 5. Verify two rooms back-to-back get DIFFERENT random orders & era toggle works
+  console.log("5. Testing per-room random seed, role-based sets & include_classic toggle...");
+  const rA = await rpc(db, USERS.host, `public.create_room('mega', false, null, $1::jsonb, 'Mega Room A', 'fast', false)`, [JSON.stringify({ timerSec: 15 })]);
   assert.equal(rA.error, null);
   await db.exec(`delete from public.rate_limits where user_id = '${USERS.host}'`);
-  const rB = await rpc(db, USERS.host, `public.create_room('mega', false, null, $1::jsonb, 'Mega Room B', 'classic')`, [JSON.stringify({ timerSec: 20 })]);
+  const rB = await rpc(db, USERS.host, `public.create_room('mega', false, null, $1::jsonb, 'Mega Room B', 'classic', true)`, [JSON.stringify({ timerSec: 20 })]);
   assert.equal(rB.error, null);
 
-  const idsA = (await db.query(`select player_ids, player_sets from public.rooms where code = $1`, [rA.code])).rows[0];
-  const idsB = (await db.query(`select player_ids, player_sets from public.rooms where code = $1`, [rB.code])).rows[0];
-  assert.notDeepEqual(idsA.player_ids, idsB.player_ids, "Two rooms must produce different shuffled orders!");
+  const idsA = (await db.query(`select player_ids, player_sets, rules_label from public.rooms where code = $1`, [rA.code])).rows[0];
+  const idsB = (await db.query(`select player_ids, player_sets, rules_label from public.rooms where code = $1`, [rB.code])).rows[0];
+  assert.equal(idsA.player_ids.length, 593, "Default Mega room must use active players only (593)");
+  assert.ok(idsA.player_sets.every((s) => s.era !== "classic"), "Default Mega room must have no classic sets");
+  assert.ok(!/Includes past players/i.test(idsA.rules_label));
+
+  assert.equal(idsB.player_ids.length, 1017, "include_classic=true Mega room must include all 1,017 players");
+  assert.match(idsB.rules_label, /Includes past players/i, "include_classic room must display label");
+  const firstClassicIdx = idsB.player_sets.findIndex((s) => s.era === "classic");
+  assert.ok(firstClassicIdx > 0, "Classic sets must exist when include_classic=true");
+  assert.ok(idsB.player_sets.slice(0, firstClassicIdx).every((s) => s.era === "active"), "All active sets must precede classic sets");
+  assert.ok(idsB.player_sets.slice(firstClassicIdx).every((s) => s.era === "classic"), "All classic sets must be contiguous after active sets");
+
+  assert.notDeepEqual(idsA.player_ids, idsB.player_ids.slice(0, 593), "Two rooms must produce different shuffled orders!");
   assert.ok(idsA.player_sets.length > 10, "Mega pool must be divided into role-based sets");
   assert.match(idsA.player_sets[0].name, /^(Batters|Wicketkeepers|All-rounders|Bowlers) \d+$/);
-  console.log(`   OK: Orders differ; ${idsA.player_sets.length} role-based sets built (e.g. "${idsA.player_sets[0].name}")`);
+  console.log(`   OK: Orders differ; active=${idsA.player_sets.length} sets (593), withClassic=${idsB.player_sets.length} sets (1017)`);
 
   // 6. Full Mega Auction simulation (6 players + 1 spectator + kick + pause/resume + opt-out + simultaneous bids + skip + rematch)
   console.log("6. Running full Mega Auction simulation...");
@@ -346,6 +369,34 @@ async function main() {
   assert.equal(pubIpl.awards.length, 6, "get_public_results must return all 6 awards");
   assert.ok(Array.isArray(pubIpl.salesLog), "get_public_results must include salesLog");
   console.log("   OK: IPL 2027 simulation passed (181 retained, 2 claimed ranked, 8 unclaimed separated, 6 public awards)");
+
+  // 8. Verify unrated / neutral-50 players lower confidence and never earn awards
+  console.log("8. Testing unrated player confidence & award guards...");
+  await db.exec(`delete from public.rate_limits`);
+  const unratedRoom = await rpc(db, USERS.host, `public.create_room('mega', false, null, $1::jsonb, 'Unrated Test', 'classic', false)`, [JSON.stringify({ timerSec: 15 })]);
+  assert.equal(unratedRoom.error, null);
+  assert.equal((await rpc(db, USERS.p2, `public.join_room($1, false)`, [unratedRoom.code])).error, null);
+  assert.equal((await rpc(db, USERS.host, `public.pick_team($1, 'CSK')`, [unratedRoom.code])).error, null);
+  assert.equal((await rpc(db, USERS.p2, `public.pick_team($1, 'MI')`, [unratedRoom.code])).error, null);
+  assert.equal((await rpc(db, USERS.host, `public.set_ready($1, true)`, [unratedRoom.code])).error, null);
+  assert.equal((await rpc(db, USERS.p2, `public.set_ready($1, true)`, [unratedRoom.code])).error, null);
+  assert.equal((await rpc(db, USERS.host, `public.start_auction($1)`, [unratedRoom.code])).error, null);
+
+  const uRoomId = (await db.query(`select id from public.rooms where code = $1`, [unratedRoom.code])).rows[0].id;
+  const unratedPid = (await db.query(`select id from public.players where pool_type = 'mega_real' and rating is null limit 1`)).rows[0].id;
+  const ratedPid = (await db.query(`select id from public.players where pool_type = 'mega_real' and rating is not null and coalesce(confidence, 0) > 0 limit 1`)).rows[0].id;
+  await db.query(`insert into public.squad_players (room_id, team_id, player_id, price, lot_index, is_retained) values ($1, 'CSK', $2, 30, 0, false)`, [uRoomId, unratedPid]);
+  await db.query(`insert into public.squad_players (room_id, team_id, player_id, price, lot_index, is_retained) values ($1, 'MI', $2, 100, 1, false)`, [uRoomId, ratedPid]);
+  assert.equal((await rpc(db, USERS.host, `public.end_auction($1)`, [unratedRoom.code])).error, null);
+
+  const uPub = await rpc(db, USERS.outsider, `public.get_public_results($1)`, [unratedRoom.code]);
+  const uCsk = uPub.results.find((r) => r.id === "CSK");
+  assert.equal(uCsk.confidence, 0, "Team with only unrated player must have confidence 0");
+  for (const key of ["bestSquad", "bestBatting", "bestBowling", "bestBalance", "biggestBargain"]) {
+    const aw = uPub.awards.find((a) => a.key === key);
+    assert.notEqual(aw.teamId, "CSK", `Neutral-50 unrated team must never win ${key}`);
+  }
+  console.log("   OK: Unrated neutral-50 team has confidence=0 and earned zero skill/bargain awards");
 
   console.log("\nALL POSTGRES MIGRATION & SIMULATION CHECKS PASSED!");
   await db.close();

@@ -1033,6 +1033,7 @@ function AuctionArenaInner() {
       isPrivate: boolean;
       preset: RulePresetKey;
       rules: MegaRulesInput;
+      includeClassic: boolean;
     }) => {
       unlockAudio();
       const roomErr = validateRoomName(opts.roomName);
@@ -1050,6 +1051,7 @@ function AuctionArenaInner() {
           roomName: opts.roomName.trim(),
           preset: opts.mode === "mega" ? opts.preset : "custom",
           rules: opts.rules,
+          includeClassic: opts.includeClassic,
         });
         if (res.error || !res.code) showError(res.error || "Could not create room");
         else enterRoomCode(res.code);

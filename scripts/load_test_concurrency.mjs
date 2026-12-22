@@ -20,6 +20,7 @@ const MIGRATIONS = [
   "supabase/migrations/0006_rpcs_sets_optout_controls.sql",
   "supabase/migrations/0007_perf_hotpath_patches_idempotency.sql",
   "supabase/migrations/0008_unsold_jumpbid_cleanup_single_events.sql",
+  "supabase/migrations/0009_mega_era_and_unrated_awards.sql",
 ];
 
 function pct(sorted, p) {
@@ -83,9 +84,10 @@ async function setupDb() {
     sql = sql.replace(/create\s+extension\s+if\s+not\s+exists\s+"pgcrypto";/gi, "-- stubbed");
     await db.exec(sql);
   }
-  // Verify idempotent re-run of 0007 & 0008
+  // Verify idempotent re-run of 0007, 0008 & 0009
   await db.exec(readFileSync(resolve(process.cwd(), MIGRATIONS[6]), "utf8"));
   await db.exec(readFileSync(resolve(process.cwd(), MIGRATIONS[7]), "utf8"));
+  await db.exec(readFileSync(resolve(process.cwd(), MIGRATIONS[8]), "utf8"));
   return db;
 }
 

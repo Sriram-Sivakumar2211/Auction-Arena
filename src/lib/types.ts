@@ -68,6 +68,7 @@ export interface PlayerView {
   confidence?: number | null;
   stats?: PlayerStatsView | null;
   verified?: boolean;
+  era?: "active" | "classic";
   photoUrl?: string | null;
   sourceUrl?: string | null;
   sourceDate?: string | null;
@@ -101,6 +102,7 @@ export interface RoomStaticState {
   roomName: string;
   mode: AuctionMode;
   total: number;
+  includeClassic?: boolean;
   rules: RoomRulesView;
   playerSets: PlayerSetView[];
 }
@@ -211,6 +213,7 @@ export interface MemberView {
 export interface PlayerSetView {
   name: string;
   role: Role;
+  era?: "active" | "classic";
   startIndex: number;
   count: number;
   playerIds: number[];

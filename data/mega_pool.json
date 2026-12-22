@@ -58,7 +58,8 @@
       "unverifiedFields": [
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500002,
@@ -99,7 +100,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500003,
@@ -140,7 +142,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500004,
@@ -181,7 +184,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500005,
@@ -219,7 +223,8 @@
       "unverifiedFields": [
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500006,
@@ -262,7 +267,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500007,
@@ -299,7 +305,8 @@
       "unverifiedFields": [
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500008,
@@ -341,7 +348,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500009,
@@ -383,7 +391,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500010,
@@ -422,7 +431,8 @@
       "unverifiedFields": [
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500011,
@@ -464,7 +474,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500012,
@@ -504,7 +515,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500013,
@@ -541,7 +553,8 @@
       "unverifiedFields": [
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500014,
@@ -580,7 +593,8 @@
       "unverifiedFields": [
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500015,
@@ -623,7 +637,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500016,
@@ -666,7 +681,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500017,
@@ -707,7 +723,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500018,
@@ -751,7 +768,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500019,
@@ -788,7 +806,8 @@
       "unverifiedFields": [
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500020,
@@ -832,7 +851,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500021,
@@ -875,7 +895,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500022,
@@ -918,7 +939,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500023,
@@ -961,7 +983,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500024,
@@ -1003,7 +1026,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500025,
@@ -1042,7 +1066,8 @@
       "unverifiedFields": [
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500026,
@@ -1081,7 +1106,8 @@
       "unverifiedFields": [
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500027,
@@ -1122,7 +1148,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500028,
@@ -1162,7 +1189,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500029,
@@ -1204,7 +1232,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500030,
@@ -1241,7 +1270,8 @@
       "unverifiedFields": [
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500031,
@@ -1284,7 +1314,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500032,
@@ -1326,7 +1357,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500033,
@@ -1367,7 +1399,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500034,
@@ -1405,7 +1438,8 @@
       "unverifiedFields": [
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500035,
@@ -1448,7 +1482,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500036,
@@ -1491,7 +1526,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500037,
@@ -1532,7 +1568,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500038,
@@ -1572,7 +1609,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500039,
@@ -1615,7 +1653,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500040,
@@ -1654,7 +1693,8 @@
       "unverifiedFields": [
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500041,
@@ -1695,7 +1735,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500042,
@@ -1733,7 +1774,8 @@
       "unverifiedFields": [
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500043,
@@ -1775,7 +1817,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500044,
@@ -1818,7 +1861,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500045,
@@ -1861,7 +1905,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500046,
@@ -1900,7 +1945,8 @@
       "unverifiedFields": [
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500047,
@@ -1941,7 +1987,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500048,
@@ -1980,7 +2027,8 @@
       "unverifiedFields": [
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500049,
@@ -2024,7 +2072,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500050,
@@ -2067,7 +2116,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500051,
@@ -2103,7 +2153,8 @@
       "unverifiedFields": [
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500052,
@@ -2146,7 +2197,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500053,
@@ -2184,7 +2236,8 @@
       "unverifiedFields": [
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500054,
@@ -2224,7 +2277,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500055,
@@ -2268,7 +2322,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500056,
@@ -2309,7 +2364,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500057,
@@ -2352,7 +2408,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500058,
@@ -2395,7 +2452,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500059,
@@ -2436,7 +2494,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500060,
@@ -2479,7 +2538,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500061,
@@ -2518,7 +2578,8 @@
       "unverifiedFields": [
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500062,
@@ -2559,7 +2620,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500063,
@@ -2600,7 +2662,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500064,
@@ -2643,7 +2706,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500065,
@@ -2684,7 +2748,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500066,
@@ -2727,7 +2792,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500067,
@@ -2770,7 +2836,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500068,
@@ -2813,7 +2880,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500069,
@@ -2852,7 +2920,8 @@
       "unverifiedFields": [
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500070,
@@ -2890,7 +2959,8 @@
       "unverifiedFields": [
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500071,
@@ -2928,7 +2998,8 @@
       "unverifiedFields": [
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500072,
@@ -2970,7 +3041,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500073,
@@ -3011,7 +3083,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500074,
@@ -3054,7 +3127,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500075,
@@ -3096,7 +3170,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500076,
@@ -3134,7 +3209,8 @@
       "unverifiedFields": [
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500077,
@@ -3175,7 +3251,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500078,
@@ -3217,7 +3294,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500079,
@@ -3260,7 +3338,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500080,
@@ -3297,7 +3376,8 @@
       "unverifiedFields": [
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500081,
@@ -3336,7 +3416,8 @@
       "unverifiedFields": [
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500082,
@@ -3379,7 +3460,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500083,
@@ -3420,7 +3502,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500084,
@@ -3456,7 +3539,8 @@
       "unverifiedFields": [
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500085,
@@ -3498,7 +3582,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500086,
@@ -3541,7 +3626,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500087,
@@ -3582,7 +3668,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500088,
@@ -3619,7 +3706,8 @@
       "unverifiedFields": [
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500089,
@@ -3660,7 +3748,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500090,
@@ -3703,7 +3792,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500091,
@@ -3742,7 +3832,8 @@
       "unverifiedFields": [
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500092,
@@ -3781,7 +3872,8 @@
       "unverifiedFields": [
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500093,
@@ -3824,7 +3916,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500094,
@@ -3865,7 +3958,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500095,
@@ -3908,7 +4002,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500096,
@@ -3949,7 +4044,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500097,
@@ -3992,7 +4088,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500098,
@@ -4030,7 +4127,8 @@
       "unverifiedFields": [
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500099,
@@ -4071,7 +4169,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500100,
@@ -4109,7 +4208,8 @@
       "unverifiedFields": [
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500101,
@@ -4152,7 +4252,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500102,
@@ -4188,7 +4289,8 @@
       "unverifiedFields": [
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500103,
@@ -4229,7 +4331,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500104,
@@ -4270,7 +4373,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500105,
@@ -4309,7 +4413,8 @@
       "unverifiedFields": [
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500106,
@@ -4352,7 +4457,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500107,
@@ -4395,7 +4501,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500108,
@@ -4436,7 +4543,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500109,
@@ -4479,7 +4587,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500110,
@@ -4522,7 +4631,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500111,
@@ -4560,7 +4670,8 @@
       "unverifiedFields": [
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500112,
@@ -4601,7 +4712,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500113,
@@ -4642,7 +4754,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500114,
@@ -4684,7 +4797,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500115,
@@ -4726,7 +4840,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500116,
@@ -4764,7 +4879,8 @@
       "unverifiedFields": [
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500117,
@@ -4807,7 +4923,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500118,
@@ -4850,7 +4967,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500119,
@@ -4892,7 +5010,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500120,
@@ -4935,7 +5054,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500121,
@@ -4978,7 +5098,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500122,
@@ -5021,7 +5142,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500123,
@@ -5063,7 +5185,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500124,
@@ -5103,7 +5226,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500125,
@@ -5144,7 +5268,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500126,
@@ -5181,7 +5306,8 @@
       "unverifiedFields": [
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500127,
@@ -5223,7 +5349,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500128,
@@ -5262,7 +5389,8 @@
       "unverifiedFields": [
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500129,
@@ -5301,7 +5429,8 @@
       "unverifiedFields": [
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500130,
@@ -5338,7 +5467,8 @@
       "unverifiedFields": [
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500131,
@@ -5381,7 +5511,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500132,
@@ -5420,7 +5551,8 @@
       "unverifiedFields": [
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500133,
@@ -5457,7 +5589,8 @@
       "unverifiedFields": [
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500134,
@@ -5496,7 +5629,8 @@
       "unverifiedFields": [
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500135,
@@ -5539,7 +5673,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500136,
@@ -5581,7 +5716,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500137,
@@ -5620,7 +5756,8 @@
       "unverifiedFields": [
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500138,
@@ -5661,7 +5798,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500139,
@@ -5702,7 +5840,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500140,
@@ -5741,7 +5880,8 @@
       "unverifiedFields": [
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500141,
@@ -5785,7 +5925,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500142,
@@ -5826,7 +5967,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500143,
@@ -5868,7 +6010,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500144,
@@ -5907,7 +6050,8 @@
       "unverifiedFields": [
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500145,
@@ -5948,7 +6092,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500146,
@@ -5987,7 +6132,8 @@
       "unverifiedFields": [
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500147,
@@ -6030,7 +6176,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500148,
@@ -6067,7 +6214,8 @@
       "unverifiedFields": [
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500149,
@@ -6111,7 +6259,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500150,
@@ -6152,7 +6301,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500151,
@@ -6195,7 +6345,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500152,
@@ -6238,7 +6389,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500153,
@@ -6278,7 +6430,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500154,
@@ -6320,7 +6473,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500155,
@@ -6362,7 +6516,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500156,
@@ -6401,7 +6556,8 @@
       "unverifiedFields": [
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500157,
@@ -6444,7 +6600,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500158,
@@ -6485,7 +6642,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500159,
@@ -6527,7 +6685,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500160,
@@ -6564,7 +6723,8 @@
       "unverifiedFields": [
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500161,
@@ -6605,7 +6765,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500162,
@@ -6642,7 +6803,8 @@
       "unverifiedFields": [
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500163,
@@ -6679,7 +6841,8 @@
       "unverifiedFields": [
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500164,
@@ -6721,7 +6884,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500165,
@@ -6762,7 +6926,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500166,
@@ -6801,7 +6966,8 @@
       "unverifiedFields": [
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500167,
@@ -6844,7 +7010,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500168,
@@ -6887,7 +7054,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500169,
@@ -6928,7 +7096,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500170,
@@ -6971,7 +7140,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500171,
@@ -7014,7 +7184,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500172,
@@ -7053,7 +7224,8 @@
       "unverifiedFields": [
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500173,
@@ -7095,7 +7267,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500174,
@@ -7137,7 +7310,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500175,
@@ -7180,7 +7354,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500176,
@@ -7217,7 +7392,8 @@
       "unverifiedFields": [
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500177,
@@ -7254,7 +7430,8 @@
       "unverifiedFields": [
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500178,
@@ -7297,7 +7474,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500179,
@@ -7341,7 +7519,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500180,
@@ -7384,7 +7563,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500181,
@@ -7427,7 +7607,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500182,
@@ -7470,7 +7651,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500183,
@@ -7514,7 +7696,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500184,
@@ -7555,7 +7738,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500185,
@@ -7599,7 +7783,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500186,
@@ -7637,7 +7822,8 @@
       "unverifiedFields": [
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500187,
@@ -7678,7 +7864,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500188,
@@ -7721,7 +7908,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500189,
@@ -7763,7 +7951,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500190,
@@ -7806,7 +7995,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500191,
@@ -7849,7 +8039,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500192,
@@ -7891,7 +8082,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500193,
@@ -7934,7 +8126,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500194,
@@ -7971,7 +8164,8 @@
       "unverifiedFields": [
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500195,
@@ -8012,7 +8206,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500196,
@@ -8051,7 +8246,8 @@
       "unverifiedFields": [
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500197,
@@ -8092,7 +8288,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500198,
@@ -8129,7 +8326,8 @@
       "unverifiedFields": [
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500199,
@@ -8172,7 +8370,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500200,
@@ -8213,7 +8412,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500201,
@@ -8252,7 +8452,8 @@
       "unverifiedFields": [
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500202,
@@ -8290,7 +8491,8 @@
       "unverifiedFields": [
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500203,
@@ -8327,7 +8529,8 @@
       "unverifiedFields": [
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500204,
@@ -8369,7 +8572,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500205,
@@ -8408,7 +8612,8 @@
       "unverifiedFields": [
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500206,
@@ -8450,7 +8655,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500207,
@@ -8487,7 +8693,8 @@
       "unverifiedFields": [
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500208,
@@ -8528,7 +8735,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500209,
@@ -8570,7 +8778,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500210,
@@ -8614,7 +8823,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500211,
@@ -8656,7 +8866,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500212,
@@ -8697,7 +8908,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500213,
@@ -8734,7 +8946,8 @@
       "unverifiedFields": [
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500214,
@@ -8777,7 +8990,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500215,
@@ -8820,7 +9034,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500216,
@@ -8864,7 +9079,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500217,
@@ -8907,7 +9123,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500218,
@@ -8950,7 +9167,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500219,
@@ -8986,7 +9204,8 @@
       "unverifiedFields": [
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500220,
@@ -9027,7 +9246,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500221,
@@ -9066,7 +9286,8 @@
       "unverifiedFields": [
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500222,
@@ -9107,7 +9328,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500223,
@@ -9150,7 +9372,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500224,
@@ -9192,7 +9415,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500225,
@@ -9233,7 +9457,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500226,
@@ -9274,7 +9499,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500227,
@@ -9315,7 +9541,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500228,
@@ -9353,7 +9580,8 @@
       "unverifiedFields": [
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500229,
@@ -9397,7 +9625,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500230,
@@ -9440,7 +9669,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500231,
@@ -9477,7 +9707,8 @@
       "unverifiedFields": [
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500232,
@@ -9518,7 +9749,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500233,
@@ -9560,7 +9792,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500234,
@@ -9601,7 +9834,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500235,
@@ -9642,7 +9876,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500236,
@@ -9683,7 +9918,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500237,
@@ -9724,7 +9960,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500238,
@@ -9766,7 +10003,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500239,
@@ -9801,7 +10039,8 @@
       "unverifiedFields": [
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500240,
@@ -9840,7 +10079,8 @@
       "unverifiedFields": [
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500241,
@@ -9883,7 +10123,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500242,
@@ -9922,7 +10163,8 @@
       "unverifiedFields": [
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500243,
@@ -9965,7 +10207,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500244,
@@ -10008,7 +10251,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500245,
@@ -10044,7 +10288,8 @@
       "unverifiedFields": [
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500246,
@@ -10085,7 +10330,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500247,
@@ -10124,7 +10370,8 @@
       "unverifiedFields": [
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500248,
@@ -10161,7 +10408,8 @@
       "unverifiedFields": [
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500249,
@@ -10200,7 +10448,8 @@
       "unverifiedFields": [
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500250,
@@ -10243,7 +10492,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500251,
@@ -10282,7 +10532,8 @@
       "unverifiedFields": [
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500252,
@@ -10323,7 +10574,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500253,
@@ -10365,7 +10617,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500254,
@@ -10407,7 +10660,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500255,
@@ -10444,7 +10698,8 @@
       "unverifiedFields": [
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500256,
@@ -10488,7 +10743,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500257,
@@ -10527,7 +10783,8 @@
       "unverifiedFields": [
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500258,
@@ -10566,7 +10823,8 @@
       "unverifiedFields": [
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500259,
@@ -10609,7 +10867,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500260,
@@ -10652,7 +10911,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500261,
@@ -10695,7 +10955,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500262,
@@ -10736,7 +10997,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500263,
@@ -10775,7 +11037,8 @@
       "unverifiedFields": [
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500264,
@@ -10818,7 +11081,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500265,
@@ -10860,7 +11124,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500266,
@@ -10903,7 +11168,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500267,
@@ -10942,7 +11208,8 @@
       "unverifiedFields": [
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500268,
@@ -10982,7 +11249,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500269,
@@ -11025,7 +11293,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500270,
@@ -11064,7 +11333,8 @@
       "unverifiedFields": [
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500271,
@@ -11106,7 +11376,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500272,
@@ -11149,7 +11420,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500273,
@@ -11190,7 +11462,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500274,
@@ -11226,7 +11499,8 @@
       "unverifiedFields": [
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500275,
@@ -11269,7 +11543,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500276,
@@ -11310,7 +11585,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500277,
@@ -11351,7 +11627,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500278,
@@ -11392,7 +11669,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500279,
@@ -11432,7 +11710,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500280,
@@ -11475,7 +11754,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500281,
@@ -11513,7 +11793,8 @@
       "unverifiedFields": [
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500282,
@@ -11552,7 +11833,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500283,
@@ -11595,7 +11877,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500284,
@@ -11638,7 +11921,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500285,
@@ -11680,7 +11964,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500286,
@@ -11717,7 +12002,8 @@
       "unverifiedFields": [
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500287,
@@ -11760,7 +12046,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500288,
@@ -11803,7 +12090,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500289,
@@ -11846,7 +12134,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500290,
@@ -11885,7 +12174,8 @@
       "unverifiedFields": [
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500291,
@@ -11928,7 +12218,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500292,
@@ -11970,7 +12261,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500293,
@@ -12013,7 +12305,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500294,
@@ -12054,7 +12347,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500295,
@@ -12097,7 +12391,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500296,
@@ -12140,7 +12435,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500297,
@@ -12183,7 +12479,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500298,
@@ -12224,7 +12521,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500299,
@@ -12267,7 +12565,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500300,
@@ -12304,7 +12603,8 @@
       "unverifiedFields": [
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500301,
@@ -12343,7 +12643,8 @@
       "unverifiedFields": [
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500302,
@@ -12384,7 +12685,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500303,
@@ -12427,7 +12729,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500304,
@@ -12468,7 +12771,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500305,
@@ -12507,7 +12811,8 @@
       "unverifiedFields": [
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500306,
@@ -12548,7 +12853,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500307,
@@ -12591,7 +12897,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500308,
@@ -12632,7 +12939,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500309,
@@ -12675,7 +12983,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500310,
@@ -12717,7 +13026,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500311,
@@ -12758,7 +13068,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500312,
@@ -12801,7 +13112,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500313,
@@ -12839,7 +13151,8 @@
       "unverifiedFields": [
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500314,
@@ -12882,7 +13195,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500315,
@@ -12925,7 +13239,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500316,
@@ -12966,7 +13281,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500317,
@@ -13007,7 +13323,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500318,
@@ -13050,7 +13367,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500319,
@@ -13092,7 +13410,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500320,
@@ -13134,7 +13453,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500321,
@@ -13174,7 +13494,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500322,
@@ -13215,7 +13536,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500323,
@@ -13256,7 +13578,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500324,
@@ -13297,7 +13620,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500325,
@@ -13338,7 +13662,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500326,
@@ -13376,7 +13701,8 @@
       "unverifiedFields": [
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500327,
@@ -13419,7 +13745,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500328,
@@ -13460,7 +13787,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500329,
@@ -13499,7 +13827,8 @@
       "unverifiedFields": [
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500330,
@@ -13542,7 +13871,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500331,
@@ -13586,7 +13916,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500332,
@@ -13624,7 +13955,8 @@
       "unverifiedFields": [
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500333,
@@ -13662,7 +13994,8 @@
       "unverifiedFields": [
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500334,
@@ -13705,7 +14038,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500335,
@@ -13749,7 +14083,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500336,
@@ -13790,7 +14125,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500337,
@@ -13833,7 +14169,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500338,
@@ -13871,7 +14208,8 @@
       "unverifiedFields": [
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500339,
@@ -13909,7 +14247,8 @@
       "unverifiedFields": [
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500340,
@@ -13948,7 +14287,8 @@
       "unverifiedFields": [
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500341,
@@ -13990,7 +14330,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500342,
@@ -14030,7 +14371,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500343,
@@ -14067,7 +14409,8 @@
       "unverifiedFields": [
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500344,
@@ -14105,7 +14448,8 @@
       "unverifiedFields": [
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500345,
@@ -14144,7 +14488,8 @@
       "unverifiedFields": [
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500346,
@@ -14180,7 +14525,8 @@
       "unverifiedFields": [
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500347,
@@ -14221,7 +14567,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500348,
@@ -14261,7 +14608,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500349,
@@ -14300,7 +14648,8 @@
       "unverifiedFields": [
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500350,
@@ -14338,7 +14687,8 @@
       "unverifiedFields": [
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500351,
@@ -14381,7 +14731,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500352,
@@ -14424,7 +14775,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500353,
@@ -14467,7 +14819,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500354,
@@ -14509,7 +14862,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500355,
@@ -14552,7 +14906,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500356,
@@ -14593,7 +14948,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500357,
@@ -14634,7 +14990,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500358,
@@ -14677,7 +15034,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500359,
@@ -14721,7 +15079,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500360,
@@ -14762,7 +15121,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500361,
@@ -14805,7 +15165,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500362,
@@ -14848,7 +15209,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500363,
@@ -14886,7 +15248,8 @@
       "unverifiedFields": [
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500364,
@@ -14924,7 +15287,8 @@
       "unverifiedFields": [
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500365,
@@ -14962,7 +15326,8 @@
       "unverifiedFields": [
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500366,
@@ -15006,7 +15371,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500367,
@@ -15049,7 +15415,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500368,
@@ -15086,7 +15453,8 @@
       "unverifiedFields": [
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500369,
@@ -15127,7 +15495,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500370,
@@ -15166,7 +15535,8 @@
       "unverifiedFields": [
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500371,
@@ -15204,7 +15574,8 @@
       "unverifiedFields": [
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500372,
@@ -15241,7 +15612,8 @@
       "unverifiedFields": [
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500373,
@@ -15282,7 +15654,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500374,
@@ -15325,7 +15698,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500375,
@@ -15364,7 +15738,8 @@
       "unverifiedFields": [
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500376,
@@ -15408,7 +15783,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500377,
@@ -15446,7 +15822,8 @@
       "unverifiedFields": [
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500378,
@@ -15489,7 +15866,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500379,
@@ -15530,7 +15908,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500380,
@@ -15573,7 +15952,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500381,
@@ -15616,7 +15996,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500382,
@@ -15655,7 +16036,8 @@
       "unverifiedFields": [
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500383,
@@ -15698,7 +16080,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500384,
@@ -15739,7 +16122,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500385,
@@ -15781,7 +16165,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500386,
@@ -15824,7 +16209,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500387,
@@ -15865,7 +16251,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500388,
@@ -15901,7 +16288,8 @@
       "unverifiedFields": [
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500389,
@@ -15944,7 +16332,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500390,
@@ -15982,7 +16371,8 @@
       "unverifiedFields": [
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500391,
@@ -16025,7 +16415,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500392,
@@ -16062,7 +16453,8 @@
       "unverifiedFields": [
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500393,
@@ -16105,7 +16497,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500394,
@@ -16145,7 +16538,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500395,
@@ -16181,7 +16575,8 @@
       "unverifiedFields": [
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500396,
@@ -16219,7 +16614,8 @@
       "unverifiedFields": [
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500397,
@@ -16261,7 +16657,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500398,
@@ -16304,7 +16701,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500399,
@@ -16343,7 +16741,8 @@
       "unverifiedFields": [
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500400,
@@ -16382,7 +16781,8 @@
       "unverifiedFields": [
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500401,
@@ -16424,7 +16824,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500402,
@@ -16462,7 +16863,8 @@
       "unverifiedFields": [
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500403,
@@ -16498,7 +16900,8 @@
       "unverifiedFields": [
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500404,
@@ -16537,7 +16940,8 @@
       "unverifiedFields": [
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500405,
@@ -16574,7 +16978,8 @@
       "unverifiedFields": [
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500406,
@@ -16613,7 +17018,8 @@
       "unverifiedFields": [
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500407,
@@ -16656,7 +17062,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500408,
@@ -16697,7 +17104,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500409,
@@ -16740,7 +17148,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500410,
@@ -16783,7 +17192,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500411,
@@ -16826,7 +17236,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500412,
@@ -16863,7 +17274,8 @@
       "unverifiedFields": [
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500413,
@@ -16906,7 +17318,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500414,
@@ -16947,7 +17360,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500415,
@@ -16990,7 +17404,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500416,
@@ -17033,7 +17448,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500417,
@@ -17071,7 +17487,8 @@
       "unverifiedFields": [
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500418,
@@ -17108,7 +17525,8 @@
       "unverifiedFields": [
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500419,
@@ -17149,7 +17567,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500420,
@@ -17190,7 +17609,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500421,
@@ -17233,7 +17653,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500422,
@@ -17270,7 +17691,8 @@
       "unverifiedFields": [
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500423,
@@ -17313,7 +17735,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500424,
@@ -17354,7 +17777,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500425,
@@ -17391,7 +17815,8 @@
       "unverifiedFields": [
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500426,
@@ -17433,7 +17858,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500427,
@@ -17475,7 +17901,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500428,
@@ -17518,7 +17945,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500429,
@@ -17561,7 +17989,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500430,
@@ -17604,7 +18033,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500431,
@@ -17645,7 +18075,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500432,
@@ -17686,7 +18117,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500433,
@@ -17729,7 +18161,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500434,
@@ -17768,7 +18201,8 @@
       "unverifiedFields": [
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500435,
@@ -17804,7 +18238,8 @@
       "unverifiedFields": [
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500436,
@@ -17842,7 +18277,8 @@
       "unverifiedFields": [
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500437,
@@ -17885,7 +18321,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500438,
@@ -17922,7 +18359,8 @@
       "unverifiedFields": [
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500439,
@@ -17965,7 +18403,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500440,
@@ -18001,7 +18440,8 @@
       "unverifiedFields": [
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500441,
@@ -18042,7 +18482,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500442,
@@ -18084,7 +18525,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500443,
@@ -18121,7 +18563,8 @@
       "unverifiedFields": [
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500444,
@@ -18162,7 +18605,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500445,
@@ -18204,7 +18648,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500446,
@@ -18247,7 +18692,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500447,
@@ -18290,7 +18736,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500448,
@@ -18329,7 +18776,8 @@
       "unverifiedFields": [
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500449,
@@ -18366,7 +18814,8 @@
       "unverifiedFields": [
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500450,
@@ -18408,7 +18857,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500451,
@@ -18451,7 +18901,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500452,
@@ -18492,7 +18943,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500453,
@@ -18534,7 +18986,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500454,
@@ -18572,7 +19025,8 @@
       "unverifiedFields": [
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500455,
@@ -18611,7 +19065,8 @@
       "unverifiedFields": [
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500456,
@@ -18650,7 +19105,8 @@
       "unverifiedFields": [
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500457,
@@ -18692,7 +19148,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500458,
@@ -18735,7 +19192,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500459,
@@ -18770,7 +19228,8 @@
       "unverifiedFields": [
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500460,
@@ -18811,7 +19270,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500461,
@@ -18850,7 +19310,8 @@
       "unverifiedFields": [
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500462,
@@ -18892,7 +19353,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500463,
@@ -18930,7 +19392,8 @@
       "unverifiedFields": [
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500464,
@@ -18973,7 +19436,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500465,
@@ -19014,7 +19478,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500466,
@@ -19056,7 +19521,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500467,
@@ -19099,7 +19565,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500468,
@@ -19141,7 +19608,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500469,
@@ -19178,7 +19646,8 @@
       "unverifiedFields": [
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500470,
@@ -19221,7 +19690,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500471,
@@ -19260,7 +19730,8 @@
       "unverifiedFields": [
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500472,
@@ -19301,7 +19772,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500473,
@@ -19339,7 +19811,8 @@
       "unverifiedFields": [
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500474,
@@ -19381,7 +19854,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500475,
@@ -19424,7 +19898,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500476,
@@ -19467,7 +19942,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500477,
@@ -19504,7 +19980,8 @@
       "unverifiedFields": [
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500478,
@@ -19544,7 +20021,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500479,
@@ -19586,7 +20064,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500480,
@@ -19629,7 +20108,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500481,
@@ -19666,7 +20146,8 @@
       "unverifiedFields": [
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500482,
@@ -19705,7 +20186,8 @@
       "unverifiedFields": [
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500483,
@@ -19748,7 +20230,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500484,
@@ -19788,7 +20271,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500485,
@@ -19830,7 +20314,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500486,
@@ -19869,7 +20354,8 @@
       "unverifiedFields": [
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500487,
@@ -19910,7 +20396,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500488,
@@ -19954,7 +20441,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500489,
@@ -19998,7 +20486,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500490,
@@ -20040,7 +20529,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500491,
@@ -20079,7 +20569,8 @@
       "unverifiedFields": [
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500492,
@@ -20119,7 +20610,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500493,
@@ -20162,7 +20654,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500494,
@@ -20205,7 +20698,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500495,
@@ -20244,7 +20738,8 @@
       "unverifiedFields": [
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500496,
@@ -20287,7 +20782,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500497,
@@ -20329,7 +20825,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500498,
@@ -20372,7 +20869,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500499,
@@ -20414,7 +20912,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500500,
@@ -20455,7 +20954,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500501,
@@ -20497,7 +20997,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500502,
@@ -20536,7 +21037,8 @@
       "unverifiedFields": [
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500503,
@@ -20579,7 +21081,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500504,
@@ -20616,7 +21119,8 @@
       "unverifiedFields": [
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500505,
@@ -20654,7 +21158,8 @@
       "unverifiedFields": [
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500506,
@@ -20695,7 +21200,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500507,
@@ -20736,7 +21242,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500508,
@@ -20772,7 +21279,8 @@
       "unverifiedFields": [
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500509,
@@ -20815,7 +21323,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500510,
@@ -20856,7 +21365,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500511,
@@ -20897,7 +21407,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500512,
@@ -20940,7 +21451,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500513,
@@ -20981,7 +21493,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500514,
@@ -21024,7 +21537,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500515,
@@ -21067,7 +21581,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500516,
@@ -21108,7 +21623,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500517,
@@ -21149,7 +21665,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500518,
@@ -21188,7 +21705,8 @@
       "unverifiedFields": [
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500519,
@@ -21231,7 +21749,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500520,
@@ -21271,7 +21790,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500521,
@@ -21307,7 +21827,8 @@
       "unverifiedFields": [
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500522,
@@ -21350,7 +21871,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500523,
@@ -21387,7 +21909,8 @@
       "unverifiedFields": [
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500524,
@@ -21430,7 +21953,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500525,
@@ -21473,7 +21997,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500526,
@@ -21514,7 +22039,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500527,
@@ -21557,7 +22083,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500528,
@@ -21600,7 +22127,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500529,
@@ -21642,7 +22170,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500530,
@@ -21679,7 +22208,8 @@
       "unverifiedFields": [
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500531,
@@ -21722,7 +22252,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500532,
@@ -21764,7 +22295,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500533,
@@ -21801,7 +22333,8 @@
       "unverifiedFields": [
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500534,
@@ -21838,7 +22371,8 @@
       "unverifiedFields": [
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500535,
@@ -21881,7 +22415,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500536,
@@ -21922,7 +22457,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500537,
@@ -21960,7 +22496,8 @@
       "unverifiedFields": [
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500538,
@@ -22003,7 +22540,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500539,
@@ -22045,7 +22583,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500540,
@@ -22082,7 +22621,8 @@
       "unverifiedFields": [
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500541,
@@ -22125,7 +22665,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500542,
@@ -22166,7 +22707,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500543,
@@ -22209,7 +22751,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500544,
@@ -22250,7 +22793,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500545,
@@ -22291,7 +22835,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500546,
@@ -22335,7 +22880,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500547,
@@ -22377,7 +22923,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500548,
@@ -22420,7 +22967,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500549,
@@ -22456,7 +23004,8 @@
       "unverifiedFields": [
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500550,
@@ -22500,7 +23049,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500551,
@@ -22541,7 +23091,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500552,
@@ -22584,7 +23135,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500553,
@@ -22625,7 +23177,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500554,
@@ -22661,7 +23214,8 @@
       "unverifiedFields": [
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500555,
@@ -22700,7 +23254,8 @@
       "unverifiedFields": [
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500556,
@@ -22739,7 +23294,8 @@
       "unverifiedFields": [
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500557,
@@ -22778,7 +23334,8 @@
       "unverifiedFields": [
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500558,
@@ -22820,7 +23377,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500559,
@@ -22857,7 +23415,8 @@
       "unverifiedFields": [
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500560,
@@ -22900,7 +23459,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500561,
@@ -22941,7 +23501,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500562,
@@ -22985,7 +23546,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500563,
@@ -23026,7 +23588,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500564,
@@ -23070,7 +23633,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500565,
@@ -23113,7 +23677,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500566,
@@ -23150,7 +23715,8 @@
       "unverifiedFields": [
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500567,
@@ -23193,7 +23759,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500568,
@@ -23234,7 +23801,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500569,
@@ -23277,7 +23845,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500570,
@@ -23317,7 +23886,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500571,
@@ -23356,7 +23926,8 @@
       "unverifiedFields": [
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500572,
@@ -23398,7 +23969,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500573,
@@ -23439,7 +24011,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500574,
@@ -23482,7 +24055,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500575,
@@ -23518,7 +24092,8 @@
       "unverifiedFields": [
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500576,
@@ -23559,7 +24134,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500577,
@@ -23598,7 +24174,8 @@
       "unverifiedFields": [
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500578,
@@ -23641,7 +24218,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500579,
@@ -23684,7 +24262,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500580,
@@ -23725,7 +24304,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500581,
@@ -23763,7 +24343,8 @@
       "unverifiedFields": [
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500582,
@@ -23800,7 +24381,8 @@
       "unverifiedFields": [
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500583,
@@ -23842,7 +24424,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500584,
@@ -23885,7 +24468,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500585,
@@ -23926,7 +24510,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500586,
@@ -23966,7 +24551,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500587,
@@ -24005,7 +24591,8 @@
       "unverifiedFields": [
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500588,
@@ -24043,7 +24630,8 @@
       "unverifiedFields": [
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500589,
@@ -24086,7 +24674,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500590,
@@ -24127,7 +24716,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500591,
@@ -24170,7 +24760,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500592,
@@ -24213,7 +24804,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500593,
@@ -24256,7 +24848,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500594,
@@ -24299,7 +24892,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500595,
@@ -24340,7 +24934,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500596,
@@ -24379,7 +24974,8 @@
       "unverifiedFields": [
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500597,
@@ -24420,7 +25016,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500598,
@@ -24463,7 +25060,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500599,
@@ -24506,7 +25104,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500600,
@@ -24542,7 +25141,8 @@
       "unverifiedFields": [
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500601,
@@ -24585,7 +25185,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500602,
@@ -24622,7 +25223,8 @@
       "unverifiedFields": [
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500603,
@@ -24666,7 +25268,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500604,
@@ -24709,7 +25312,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500605,
@@ -24745,7 +25349,8 @@
       "unverifiedFields": [
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500606,
@@ -24787,7 +25392,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500607,
@@ -24828,7 +25434,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500608,
@@ -24867,7 +25474,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500609,
@@ -24906,7 +25514,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500610,
@@ -24947,7 +25556,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500611,
@@ -24988,7 +25598,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500612,
@@ -25026,7 +25637,8 @@
       "unverifiedFields": [
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500613,
@@ -25063,7 +25675,8 @@
       "unverifiedFields": [
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500614,
@@ -25105,7 +25718,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500615,
@@ -25143,7 +25757,8 @@
       "unverifiedFields": [
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500616,
@@ -25183,7 +25798,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500617,
@@ -25226,7 +25842,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500618,
@@ -25269,7 +25886,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500619,
@@ -25310,7 +25928,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500620,
@@ -25352,7 +25971,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500621,
@@ -25390,7 +26010,8 @@
       "unverifiedFields": [
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500622,
@@ -25429,7 +26050,8 @@
       "unverifiedFields": [
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500623,
@@ -25470,7 +26092,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500624,
@@ -25507,7 +26130,8 @@
       "unverifiedFields": [
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500625,
@@ -25544,7 +26168,8 @@
       "unverifiedFields": [
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500626,
@@ -25587,7 +26212,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500627,
@@ -25629,7 +26255,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500628,
@@ -25672,7 +26299,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500629,
@@ -25711,7 +26339,8 @@
       "unverifiedFields": [
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500630,
@@ -25754,7 +26383,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500631,
@@ -25797,7 +26427,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500632,
@@ -25838,7 +26469,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500633,
@@ -25879,7 +26511,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500634,
@@ -25918,7 +26551,8 @@
       "unverifiedFields": [
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500635,
@@ -25959,7 +26593,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500636,
@@ -26001,7 +26636,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500637,
@@ -26042,7 +26678,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500638,
@@ -26083,7 +26720,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500639,
@@ -26126,7 +26764,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500640,
@@ -26169,7 +26808,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500641,
@@ -26210,7 +26850,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500642,
@@ -26251,7 +26892,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500643,
@@ -26292,7 +26934,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500644,
@@ -26330,7 +26973,8 @@
       "unverifiedFields": [
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500645,
@@ -26366,7 +27010,8 @@
       "unverifiedFields": [
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500646,
@@ -26408,7 +27053,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500647,
@@ -26449,7 +27095,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500648,
@@ -26491,7 +27138,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500649,
@@ -26529,7 +27177,8 @@
       "unverifiedFields": [
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500650,
@@ -26566,7 +27215,8 @@
       "unverifiedFields": [
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500651,
@@ -26609,7 +27259,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500652,
@@ -26646,7 +27297,8 @@
       "unverifiedFields": [
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500653,
@@ -26688,7 +27340,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500654,
@@ -26725,7 +27378,8 @@
       "unverifiedFields": [
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500655,
@@ -26768,7 +27422,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500656,
@@ -26805,7 +27460,8 @@
       "unverifiedFields": [
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500657,
@@ -26848,7 +27504,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500658,
@@ -26889,7 +27546,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500659,
@@ -26930,7 +27588,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500660,
@@ -26972,7 +27631,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500661,
@@ -27015,7 +27675,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500662,
@@ -27052,7 +27713,8 @@
       "unverifiedFields": [
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500663,
@@ -27091,7 +27753,8 @@
       "unverifiedFields": [
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500664,
@@ -27133,7 +27796,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500665,
@@ -27171,7 +27835,8 @@
       "unverifiedFields": [
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500666,
@@ -27208,7 +27873,8 @@
       "unverifiedFields": [
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500667,
@@ -27251,7 +27917,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500668,
@@ -27294,7 +27961,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500669,
@@ -27337,7 +28005,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500670,
@@ -27376,7 +28045,8 @@
       "unverifiedFields": [
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500671,
@@ -27418,7 +28088,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500672,
@@ -27460,7 +28131,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500673,
@@ -27502,7 +28174,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500674,
@@ -27543,7 +28216,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500675,
@@ -27586,7 +28260,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500676,
@@ -27629,7 +28304,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500677,
@@ -27665,7 +28341,8 @@
       "unverifiedFields": [
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500678,
@@ -27705,7 +28382,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500679,
@@ -27748,7 +28426,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500680,
@@ -27790,7 +28469,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500681,
@@ -27831,7 +28511,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500682,
@@ -27874,7 +28555,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500683,
@@ -27911,7 +28593,8 @@
       "unverifiedFields": [
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500684,
@@ -27952,7 +28635,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500685,
@@ -27988,7 +28672,8 @@
       "unverifiedFields": [
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500686,
@@ -28031,7 +28716,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500687,
@@ -28070,7 +28756,8 @@
       "unverifiedFields": [
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500688,
@@ -28107,7 +28794,8 @@
       "unverifiedFields": [
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500689,
@@ -28144,7 +28832,8 @@
       "unverifiedFields": [
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500690,
@@ -28187,7 +28876,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500691,
@@ -28229,7 +28919,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500692,
@@ -28271,7 +28962,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500693,
@@ -28313,7 +29005,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500694,
@@ -28351,7 +29044,8 @@
       "unverifiedFields": [
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500695,
@@ -28390,7 +29084,8 @@
       "unverifiedFields": [
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500696,
@@ -28432,7 +29127,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500697,
@@ -28469,7 +29165,8 @@
       "unverifiedFields": [
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500698,
@@ -28510,7 +29207,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500699,
@@ -28551,7 +29249,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500700,
@@ -28594,7 +29293,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500701,
@@ -28632,7 +29332,8 @@
       "unverifiedFields": [
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500702,
@@ -28675,7 +29376,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500703,
@@ -28710,7 +29412,8 @@
       "unverifiedFields": [
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500704,
@@ -28753,7 +29456,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500705,
@@ -28795,7 +29499,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500706,
@@ -28834,7 +29539,8 @@
       "unverifiedFields": [
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500707,
@@ -28873,7 +29579,8 @@
       "unverifiedFields": [
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500708,
@@ -28912,7 +29619,8 @@
       "unverifiedFields": [
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500709,
@@ -28951,7 +29659,8 @@
       "unverifiedFields": [
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500710,
@@ -28990,7 +29699,8 @@
       "unverifiedFields": [
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500711,
@@ -29027,7 +29737,8 @@
       "unverifiedFields": [
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500712,
@@ -29068,7 +29779,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500713,
@@ -29111,7 +29823,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500714,
@@ -29149,7 +29862,8 @@
       "unverifiedFields": [
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500715,
@@ -29187,7 +29901,8 @@
       "unverifiedFields": [
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500716,
@@ -29226,7 +29941,8 @@
       "unverifiedFields": [
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500717,
@@ -29266,7 +29982,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500718,
@@ -29305,7 +30022,8 @@
       "unverifiedFields": [
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500719,
@@ -29347,7 +30065,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500720,
@@ -29391,7 +30110,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500721,
@@ -29430,7 +30150,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500722,
@@ -29468,7 +30189,8 @@
       "unverifiedFields": [
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500723,
@@ -29505,7 +30227,8 @@
       "unverifiedFields": [
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500724,
@@ -29543,7 +30266,8 @@
       "unverifiedFields": [
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500725,
@@ -29582,7 +30306,8 @@
       "unverifiedFields": [
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500726,
@@ -29625,7 +30350,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500727,
@@ -29662,7 +30388,8 @@
       "unverifiedFields": [
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500728,
@@ -29704,7 +30431,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500729,
@@ -29746,7 +30474,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500730,
@@ -29787,7 +30516,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500731,
@@ -29826,7 +30556,8 @@
       "unverifiedFields": [
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500732,
@@ -29869,7 +30600,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500733,
@@ -29908,7 +30640,8 @@
       "unverifiedFields": [
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500734,
@@ -29951,7 +30684,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500735,
@@ -29990,7 +30724,8 @@
       "unverifiedFields": [
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500736,
@@ -30028,7 +30763,8 @@
       "unverifiedFields": [
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500737,
@@ -30069,7 +30805,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500738,
@@ -30106,7 +30843,8 @@
       "unverifiedFields": [
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500739,
@@ -30148,7 +30886,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500740,
@@ -30187,7 +30926,8 @@
       "unverifiedFields": [
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500741,
@@ -30225,7 +30965,8 @@
       "unverifiedFields": [
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500742,
@@ -30266,7 +31007,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500743,
@@ -30309,7 +31051,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500744,
@@ -30348,7 +31091,8 @@
       "unverifiedFields": [
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500745,
@@ -30390,7 +31134,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500746,
@@ -30429,7 +31174,8 @@
       "unverifiedFields": [
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500747,
@@ -30469,7 +31215,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500748,
@@ -30510,7 +31257,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500749,
@@ -30551,7 +31299,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500750,
@@ -30592,7 +31341,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500751,
@@ -30633,7 +31383,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500752,
@@ -30674,7 +31425,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500753,
@@ -30717,7 +31469,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500754,
@@ -30759,7 +31512,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500755,
@@ -30802,7 +31556,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500756,
@@ -30843,7 +31598,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500757,
@@ -30882,7 +31638,8 @@
       "unverifiedFields": [
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500758,
@@ -30925,7 +31682,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500759,
@@ -30968,7 +31726,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500760,
@@ -31006,7 +31765,8 @@
       "unverifiedFields": [
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500761,
@@ -31047,7 +31807,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500762,
@@ -31090,7 +31851,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500763,
@@ -31133,7 +31895,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500764,
@@ -31170,7 +31933,8 @@
       "unverifiedFields": [
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500765,
@@ -31209,7 +31973,8 @@
       "unverifiedFields": [
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500766,
@@ -31251,7 +32016,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500767,
@@ -31294,7 +32060,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500768,
@@ -31335,7 +32102,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500769,
@@ -31378,7 +32146,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500770,
@@ -31419,7 +32188,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500771,
@@ -31463,7 +32233,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500772,
@@ -31502,7 +32273,8 @@
       "unverifiedFields": [
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500773,
@@ -31545,7 +32317,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500774,
@@ -31587,7 +32360,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500775,
@@ -31626,7 +32400,8 @@
       "unverifiedFields": [
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500776,
@@ -31669,7 +32444,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500777,
@@ -31711,7 +32487,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500778,
@@ -31752,7 +32529,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500779,
@@ -31793,7 +32571,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500780,
@@ -31834,7 +32613,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500781,
@@ -31871,7 +32651,8 @@
       "unverifiedFields": [
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500782,
@@ -31914,7 +32695,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500783,
@@ -31953,7 +32735,8 @@
       "unverifiedFields": [
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500784,
@@ -31994,7 +32777,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500785,
@@ -32035,7 +32819,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500786,
@@ -32076,7 +32861,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500787,
@@ -32117,7 +32903,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "classic"
     },
     {
       "id": 500788,
@@ -32160,7 +32947,8 @@
         "age",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500789,
@@ -32199,7 +32987,8 @@
       "unverifiedFields": [
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500790,
@@ -32224,7 +33013,8 @@
         "stats_no_ipl_matches",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500791,
@@ -32249,7 +33039,8 @@
         "stats_no_ipl_matches",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500792,
@@ -32274,7 +33065,8 @@
         "stats_no_ipl_matches",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500793,
@@ -32299,7 +33091,8 @@
         "stats_no_ipl_matches",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500794,
@@ -32324,7 +33117,8 @@
         "stats_no_ipl_matches",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500795,
@@ -32349,7 +33143,8 @@
         "stats_no_ipl_matches",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500796,
@@ -32374,7 +33169,8 @@
         "stats_no_ipl_matches",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500797,
@@ -32399,7 +33195,8 @@
         "stats_no_ipl_matches",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500798,
@@ -32424,7 +33221,8 @@
         "stats_no_ipl_matches",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500799,
@@ -32449,7 +33247,8 @@
         "stats_no_ipl_matches",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500800,
@@ -32474,7 +33273,8 @@
         "stats_no_ipl_matches",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500801,
@@ -32499,7 +33299,8 @@
         "stats_no_ipl_matches",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500802,
@@ -32524,7 +33325,8 @@
         "stats_no_ipl_matches",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500803,
@@ -32549,7 +33351,8 @@
         "stats_no_ipl_matches",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500804,
@@ -32574,7 +33377,8 @@
         "stats_no_ipl_matches",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500805,
@@ -32599,7 +33403,8 @@
         "stats_no_ipl_matches",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500806,
@@ -32624,7 +33429,8 @@
         "stats_no_ipl_matches",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500807,
@@ -32649,7 +33455,8 @@
         "stats_no_ipl_matches",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500808,
@@ -32674,7 +33481,8 @@
         "stats_no_ipl_matches",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500809,
@@ -32699,7 +33507,8 @@
         "stats_no_ipl_matches",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500810,
@@ -32724,7 +33533,8 @@
         "stats_no_ipl_matches",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500811,
@@ -32749,7 +33559,8 @@
         "stats_no_ipl_matches",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500812,
@@ -32774,7 +33585,8 @@
         "stats_no_ipl_matches",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500813,
@@ -32799,7 +33611,8 @@
         "stats_no_ipl_matches",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500814,
@@ -32824,7 +33637,8 @@
         "stats_no_ipl_matches",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500815,
@@ -32849,7 +33663,8 @@
         "stats_no_ipl_matches",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500816,
@@ -32874,7 +33689,8 @@
         "stats_no_ipl_matches",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500817,
@@ -32899,7 +33715,8 @@
         "stats_no_ipl_matches",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500818,
@@ -32924,7 +33741,8 @@
         "stats_no_ipl_matches",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500819,
@@ -32949,7 +33767,8 @@
         "stats_no_ipl_matches",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500820,
@@ -32974,7 +33793,8 @@
         "stats_no_ipl_matches",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500821,
@@ -32999,7 +33819,8 @@
         "stats_no_ipl_matches",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500822,
@@ -33024,7 +33845,8 @@
         "stats_no_ipl_matches",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500823,
@@ -33049,7 +33871,8 @@
         "stats_no_ipl_matches",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500824,
@@ -33074,7 +33897,8 @@
         "stats_no_ipl_matches",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500825,
@@ -33099,7 +33923,8 @@
         "stats_no_ipl_matches",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500826,
@@ -33124,7 +33949,8 @@
         "stats_no_ipl_matches",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500827,
@@ -33149,7 +33975,8 @@
         "stats_no_ipl_matches",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500828,
@@ -33174,7 +34001,8 @@
         "stats_no_ipl_matches",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500829,
@@ -33199,7 +34027,8 @@
         "stats_no_ipl_matches",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500830,
@@ -33224,7 +34053,8 @@
         "stats_no_ipl_matches",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500831,
@@ -33249,7 +34079,8 @@
         "stats_no_ipl_matches",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500832,
@@ -33274,7 +34105,8 @@
         "stats_no_ipl_matches",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500833,
@@ -33299,7 +34131,8 @@
         "stats_no_ipl_matches",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500834,
@@ -33324,7 +34157,8 @@
         "stats_no_ipl_matches",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500835,
@@ -33349,7 +34183,8 @@
         "stats_no_ipl_matches",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500836,
@@ -33374,7 +34209,8 @@
         "stats_no_ipl_matches",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500837,
@@ -33399,7 +34235,8 @@
         "stats_no_ipl_matches",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500838,
@@ -33424,7 +34261,8 @@
         "stats_no_ipl_matches",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500839,
@@ -33449,7 +34287,8 @@
         "stats_no_ipl_matches",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500840,
@@ -33474,7 +34313,8 @@
         "stats_no_ipl_matches",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500841,
@@ -33499,7 +34339,8 @@
         "stats_no_ipl_matches",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500842,
@@ -33524,7 +34365,8 @@
         "stats_no_ipl_matches",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500843,
@@ -33549,7 +34391,8 @@
         "stats_no_ipl_matches",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500844,
@@ -33574,7 +34417,8 @@
         "stats_no_ipl_matches",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500845,
@@ -33599,7 +34443,8 @@
         "stats_no_ipl_matches",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500846,
@@ -33624,7 +34469,8 @@
         "stats_no_ipl_matches",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500847,
@@ -33649,7 +34495,8 @@
         "stats_no_ipl_matches",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500848,
@@ -33674,7 +34521,8 @@
         "stats_no_ipl_matches",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500849,
@@ -33699,7 +34547,8 @@
         "stats_no_ipl_matches",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500850,
@@ -33724,7 +34573,8 @@
         "stats_no_ipl_matches",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500851,
@@ -33749,7 +34599,8 @@
         "stats_no_ipl_matches",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500852,
@@ -33774,7 +34625,8 @@
         "stats_no_ipl_matches",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500853,
@@ -33799,7 +34651,8 @@
         "stats_no_ipl_matches",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500854,
@@ -33824,7 +34677,8 @@
         "stats_no_ipl_matches",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500855,
@@ -33849,7 +34703,8 @@
         "stats_no_ipl_matches",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500856,
@@ -33874,7 +34729,8 @@
         "stats_no_ipl_matches",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500857,
@@ -33899,7 +34755,8 @@
         "stats_no_ipl_matches",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500858,
@@ -33924,7 +34781,8 @@
         "stats_no_ipl_matches",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500859,
@@ -33949,7 +34807,8 @@
         "stats_no_ipl_matches",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500860,
@@ -33974,7 +34833,8 @@
         "stats_no_ipl_matches",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500861,
@@ -33999,7 +34859,8 @@
         "stats_no_ipl_matches",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500862,
@@ -34024,7 +34885,8 @@
         "stats_no_ipl_matches",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500863,
@@ -34049,7 +34911,8 @@
         "stats_no_ipl_matches",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500864,
@@ -34074,7 +34937,8 @@
         "stats_no_ipl_matches",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500865,
@@ -34099,7 +34963,8 @@
         "stats_no_ipl_matches",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500866,
@@ -34124,7 +34989,8 @@
         "stats_no_ipl_matches",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500867,
@@ -34149,7 +35015,8 @@
         "stats_no_ipl_matches",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500868,
@@ -34174,7 +35041,8 @@
         "stats_no_ipl_matches",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500869,
@@ -34199,7 +35067,8 @@
         "stats_no_ipl_matches",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500870,
@@ -34224,7 +35093,8 @@
         "stats_no_ipl_matches",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500871,
@@ -34249,7 +35119,8 @@
         "stats_no_ipl_matches",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500872,
@@ -34274,7 +35145,8 @@
         "stats_no_ipl_matches",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500873,
@@ -34299,7 +35171,8 @@
         "stats_no_ipl_matches",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500874,
@@ -34324,7 +35197,8 @@
         "stats_no_ipl_matches",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500875,
@@ -34349,7 +35223,8 @@
         "stats_no_ipl_matches",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500876,
@@ -34374,7 +35249,8 @@
         "stats_no_ipl_matches",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500877,
@@ -34399,7 +35275,8 @@
         "stats_no_ipl_matches",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500878,
@@ -34424,7 +35301,8 @@
         "stats_no_ipl_matches",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500879,
@@ -34449,7 +35327,8 @@
         "stats_no_ipl_matches",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500880,
@@ -34474,7 +35353,8 @@
         "stats_no_ipl_matches",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500881,
@@ -34499,7 +35379,8 @@
         "stats_no_ipl_matches",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500882,
@@ -34524,7 +35405,8 @@
         "stats_no_ipl_matches",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500883,
@@ -34549,7 +35431,8 @@
         "stats_no_ipl_matches",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500884,
@@ -34574,7 +35457,8 @@
         "stats_no_ipl_matches",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500885,
@@ -34599,7 +35483,8 @@
         "stats_no_ipl_matches",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500886,
@@ -34624,7 +35509,8 @@
         "stats_no_ipl_matches",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500887,
@@ -34649,7 +35535,8 @@
         "stats_no_ipl_matches",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500888,
@@ -34674,7 +35561,8 @@
         "stats_no_ipl_matches",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500889,
@@ -34699,7 +35587,8 @@
         "stats_no_ipl_matches",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500890,
@@ -34724,7 +35613,8 @@
         "stats_no_ipl_matches",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500891,
@@ -34749,7 +35639,8 @@
         "stats_no_ipl_matches",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500892,
@@ -34774,7 +35665,8 @@
         "stats_no_ipl_matches",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500893,
@@ -34799,7 +35691,8 @@
         "stats_no_ipl_matches",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500894,
@@ -34824,7 +35717,8 @@
         "stats_no_ipl_matches",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500895,
@@ -34849,7 +35743,8 @@
         "stats_no_ipl_matches",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500896,
@@ -34874,7 +35769,8 @@
         "stats_no_ipl_matches",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500897,
@@ -34899,7 +35795,8 @@
         "stats_no_ipl_matches",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500898,
@@ -34924,7 +35821,8 @@
         "stats_no_ipl_matches",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500899,
@@ -34949,7 +35847,8 @@
         "stats_no_ipl_matches",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500900,
@@ -34974,7 +35873,8 @@
         "stats_no_ipl_matches",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500901,
@@ -34999,7 +35899,8 @@
         "stats_no_ipl_matches",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500902,
@@ -35024,7 +35925,8 @@
         "stats_no_ipl_matches",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500903,
@@ -35049,7 +35951,8 @@
         "stats_no_ipl_matches",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500904,
@@ -35074,7 +35977,8 @@
         "stats_no_ipl_matches",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500905,
@@ -35099,7 +36003,8 @@
         "stats_no_ipl_matches",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500906,
@@ -35124,7 +36029,8 @@
         "stats_no_ipl_matches",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500907,
@@ -35149,7 +36055,8 @@
         "stats_no_ipl_matches",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500908,
@@ -35174,7 +36081,8 @@
         "stats_no_ipl_matches",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500909,
@@ -35199,7 +36107,8 @@
         "stats_no_ipl_matches",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500910,
@@ -35224,7 +36133,8 @@
         "stats_no_ipl_matches",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500911,
@@ -35249,7 +36159,8 @@
         "stats_no_ipl_matches",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500912,
@@ -35274,7 +36185,8 @@
         "stats_no_ipl_matches",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500913,
@@ -35299,7 +36211,8 @@
         "stats_no_ipl_matches",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500914,
@@ -35324,7 +36237,8 @@
         "stats_no_ipl_matches",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500915,
@@ -35349,7 +36263,8 @@
         "stats_no_ipl_matches",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500916,
@@ -35374,7 +36289,8 @@
         "stats_no_ipl_matches",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500917,
@@ -35399,7 +36315,8 @@
         "stats_no_ipl_matches",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500918,
@@ -35424,7 +36341,8 @@
         "stats_no_ipl_matches",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500919,
@@ -35449,7 +36367,8 @@
         "stats_no_ipl_matches",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500920,
@@ -35474,7 +36393,8 @@
         "stats_no_ipl_matches",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500921,
@@ -35499,7 +36419,8 @@
         "stats_no_ipl_matches",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500922,
@@ -35524,7 +36445,8 @@
         "stats_no_ipl_matches",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500923,
@@ -35549,7 +36471,8 @@
         "stats_no_ipl_matches",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500924,
@@ -35574,7 +36497,8 @@
         "stats_no_ipl_matches",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500925,
@@ -35599,7 +36523,8 @@
         "stats_no_ipl_matches",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500926,
@@ -35624,7 +36549,8 @@
         "stats_no_ipl_matches",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500927,
@@ -35649,7 +36575,8 @@
         "stats_no_ipl_matches",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500928,
@@ -35674,7 +36601,8 @@
         "stats_no_ipl_matches",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500929,
@@ -35699,7 +36627,8 @@
         "stats_no_ipl_matches",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500930,
@@ -35724,7 +36653,8 @@
         "stats_no_ipl_matches",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500931,
@@ -35749,7 +36679,8 @@
         "stats_no_ipl_matches",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500932,
@@ -35774,7 +36705,8 @@
         "stats_no_ipl_matches",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500933,
@@ -35799,7 +36731,8 @@
         "stats_no_ipl_matches",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500934,
@@ -35824,7 +36757,8 @@
         "stats_no_ipl_matches",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500935,
@@ -35849,7 +36783,8 @@
         "stats_no_ipl_matches",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500936,
@@ -35874,7 +36809,8 @@
         "stats_no_ipl_matches",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500937,
@@ -35899,7 +36835,8 @@
         "stats_no_ipl_matches",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500938,
@@ -35924,7 +36861,8 @@
         "stats_no_ipl_matches",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500939,
@@ -35949,7 +36887,8 @@
         "stats_no_ipl_matches",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500940,
@@ -35974,7 +36913,8 @@
         "stats_no_ipl_matches",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500941,
@@ -35999,7 +36939,8 @@
         "stats_no_ipl_matches",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500942,
@@ -36024,7 +36965,8 @@
         "stats_no_ipl_matches",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500943,
@@ -36049,7 +36991,8 @@
         "stats_no_ipl_matches",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500944,
@@ -36074,7 +37017,8 @@
         "stats_no_ipl_matches",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500945,
@@ -36099,7 +37043,8 @@
         "stats_no_ipl_matches",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500946,
@@ -36124,7 +37069,8 @@
         "stats_no_ipl_matches",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500947,
@@ -36149,7 +37095,8 @@
         "stats_no_ipl_matches",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500948,
@@ -36174,7 +37121,8 @@
         "stats_no_ipl_matches",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500949,
@@ -36199,7 +37147,8 @@
         "stats_no_ipl_matches",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500950,
@@ -36224,7 +37173,8 @@
         "stats_no_ipl_matches",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500951,
@@ -36249,7 +37199,8 @@
         "stats_no_ipl_matches",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500952,
@@ -36274,7 +37225,8 @@
         "stats_no_ipl_matches",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500953,
@@ -36299,7 +37251,8 @@
         "stats_no_ipl_matches",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500954,
@@ -36324,7 +37277,8 @@
         "stats_no_ipl_matches",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500955,
@@ -36349,7 +37303,8 @@
         "stats_no_ipl_matches",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500956,
@@ -36374,7 +37329,8 @@
         "stats_no_ipl_matches",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500957,
@@ -36399,7 +37355,8 @@
         "stats_no_ipl_matches",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500958,
@@ -36424,7 +37381,8 @@
         "stats_no_ipl_matches",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500959,
@@ -36449,7 +37407,8 @@
         "stats_no_ipl_matches",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500960,
@@ -36474,7 +37433,8 @@
         "stats_no_ipl_matches",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500961,
@@ -36499,7 +37459,8 @@
         "stats_no_ipl_matches",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500962,
@@ -36524,7 +37485,8 @@
         "stats_no_ipl_matches",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500963,
@@ -36549,7 +37511,8 @@
         "stats_no_ipl_matches",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500964,
@@ -36574,7 +37537,8 @@
         "stats_no_ipl_matches",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500965,
@@ -36599,7 +37563,8 @@
         "stats_no_ipl_matches",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500966,
@@ -36624,7 +37589,8 @@
         "stats_no_ipl_matches",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500967,
@@ -36649,7 +37615,8 @@
         "stats_no_ipl_matches",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500968,
@@ -36674,7 +37641,8 @@
         "stats_no_ipl_matches",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500969,
@@ -36699,7 +37667,8 @@
         "stats_no_ipl_matches",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500970,
@@ -36724,7 +37693,8 @@
         "stats_no_ipl_matches",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500971,
@@ -36749,7 +37719,8 @@
         "stats_no_ipl_matches",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500972,
@@ -36774,7 +37745,8 @@
         "stats_no_ipl_matches",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500973,
@@ -36799,7 +37771,8 @@
         "stats_no_ipl_matches",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500974,
@@ -36824,7 +37797,8 @@
         "stats_no_ipl_matches",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500975,
@@ -36849,7 +37823,8 @@
         "stats_no_ipl_matches",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500976,
@@ -36874,7 +37849,8 @@
         "stats_no_ipl_matches",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500977,
@@ -36899,7 +37875,8 @@
         "stats_no_ipl_matches",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500978,
@@ -36924,7 +37901,8 @@
         "stats_no_ipl_matches",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500979,
@@ -36949,7 +37927,8 @@
         "stats_no_ipl_matches",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500980,
@@ -36974,7 +37953,8 @@
         "stats_no_ipl_matches",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500981,
@@ -36999,7 +37979,8 @@
         "stats_no_ipl_matches",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500982,
@@ -37024,7 +38005,8 @@
         "stats_no_ipl_matches",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500983,
@@ -37049,7 +38031,8 @@
         "stats_no_ipl_matches",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500984,
@@ -37074,7 +38057,8 @@
         "stats_no_ipl_matches",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500985,
@@ -37099,7 +38083,8 @@
         "stats_no_ipl_matches",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500986,
@@ -37124,7 +38109,8 @@
         "stats_no_ipl_matches",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500987,
@@ -37149,7 +38135,8 @@
         "stats_no_ipl_matches",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500988,
@@ -37174,7 +38161,8 @@
         "stats_no_ipl_matches",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500989,
@@ -37199,7 +38187,8 @@
         "stats_no_ipl_matches",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500990,
@@ -37224,7 +38213,8 @@
         "stats_no_ipl_matches",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500991,
@@ -37249,7 +38239,8 @@
         "stats_no_ipl_matches",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500992,
@@ -37274,7 +38265,8 @@
         "stats_no_ipl_matches",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500993,
@@ -37299,7 +38291,8 @@
         "stats_no_ipl_matches",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500994,
@@ -37324,7 +38317,8 @@
         "stats_no_ipl_matches",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500995,
@@ -37349,7 +38343,8 @@
         "stats_no_ipl_matches",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500996,
@@ -37374,7 +38369,8 @@
         "stats_no_ipl_matches",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500997,
@@ -37399,7 +38395,8 @@
         "stats_no_ipl_matches",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500998,
@@ -37424,7 +38421,8 @@
         "stats_no_ipl_matches",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 500999,
@@ -37449,7 +38447,8 @@
         "stats_no_ipl_matches",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 501000,
@@ -37474,7 +38473,8 @@
         "stats_no_ipl_matches",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 501001,
@@ -37499,7 +38499,8 @@
         "stats_no_ipl_matches",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 501002,
@@ -37524,7 +38525,8 @@
         "stats_no_ipl_matches",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 501003,
@@ -37549,7 +38551,8 @@
         "stats_no_ipl_matches",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 501004,
@@ -37574,7 +38577,8 @@
         "stats_no_ipl_matches",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 501005,
@@ -37599,7 +38603,8 @@
         "stats_no_ipl_matches",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 501006,
@@ -37624,7 +38629,8 @@
         "stats_no_ipl_matches",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 501007,
@@ -37649,7 +38655,8 @@
         "stats_no_ipl_matches",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 501008,
@@ -37674,7 +38681,8 @@
         "stats_no_ipl_matches",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 501009,
@@ -37699,7 +38707,8 @@
         "stats_no_ipl_matches",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 501010,
@@ -37724,7 +38733,8 @@
         "stats_no_ipl_matches",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 501011,
@@ -37749,7 +38759,8 @@
         "stats_no_ipl_matches",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 501012,
@@ -37774,7 +38785,8 @@
         "stats_no_ipl_matches",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 501013,
@@ -37799,7 +38811,8 @@
         "stats_no_ipl_matches",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 501014,
@@ -37824,7 +38837,8 @@
         "stats_no_ipl_matches",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 501015,
@@ -37849,7 +38863,8 @@
         "stats_no_ipl_matches",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 501016,
@@ -37874,7 +38889,8 @@
         "stats_no_ipl_matches",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     },
     {
       "id": 501017,
@@ -37899,7 +38915,8 @@
         "stats_no_ipl_matches",
         "batting_style",
         "bowling_style"
-      ]
+      ],
+      "era": "active"
     }
   ]
 }

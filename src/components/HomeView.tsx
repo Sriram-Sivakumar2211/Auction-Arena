@@ -25,6 +25,7 @@ interface HomeViewProps {
     isPrivate: boolean;
     preset: RulePresetKey;
     rules: MegaRulesInput;
+    includeClassic: boolean;
   }) => void;
   onQuickPlay: (mode: AuctionMode) => void;
   onJoinCode: (code: string, asSpectator: boolean) => void;
@@ -44,6 +45,7 @@ export const HomeView = React.memo(function HomeView({
   const [mode, setMode] = useState<AuctionMode>("replay_2027");
   const [roomNameInput, setRoomNameInput] = useState("Weekend IPL Auction");
   const [isPrivate, setIsPrivate] = useState(true);
+  const [includeClassic, setIncludeClassic] = useState(false);
   const [preset, setPreset] = useState<RulePresetKey>("classic");
   const [timerSec, setTimerSec] = useState<number>(15);
   const [extendSec, setExtendSec] = useState<number>(5);
@@ -218,6 +220,20 @@ export const HomeView = React.memo(function HomeView({
                     </button>
                   </div>
                 </div>
+                <label className="entry-opts" style={{ marginTop: 8, cursor: "pointer", fontSize: 13 }}>
+                  <input
+                    type="checkbox"
+                    checked={includeClassic}
+                    onChange={(e) => setIncludeClassic(e.target.checked)}
+                    style={{ width: 18, height: 18, minHeight: 18, accentColor: "var(--cyan)" }}
+                  />
+                  <span>
+                    Include classic players{" "}
+                    <span style={{ color: "var(--muted)", fontSize: 12 }}>
+                      (424 past players in separate sets after the 593 active players)
+                    </span>
+                  </span>
+                </label>
                 {showRulesEditor && (
                   <div className="rules-grid">
                     <div className="rule-field">
@@ -347,6 +363,7 @@ export const HomeView = React.memo(function HomeView({
                     isPrivate,
                     preset,
                     rules: buildRulesPayload(),
+                    includeClassic: mode === "mega" ? includeClassic : false,
                   })
                 }
                 disabled={!authReady || busy}

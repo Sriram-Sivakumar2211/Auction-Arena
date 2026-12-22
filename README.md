@@ -31,8 +31,9 @@ In Supabase Dashboard → **SQL Editor**, run each migration file in exact numer
 6. [supabase/migrations/0006_rpcs_sets_optout_controls.sql](./supabase/migrations/0006_rpcs_sets_optout_controls.sql) — identity RPCs, role-based seeded player sets, Not interested opt-out & auto-close, pause/resume/skip/kick/ready/host transfer/rematch, live chat + rate limits, claimed-only Mega rankings & unclaimed separation in IPL 2027, min-squad warnings, `auto_close_expired_lots()`, and shareable `get_public_results()`
 7. [supabase/migrations/0007_perf_hotpath_patches_idempotency.sql](./supabase/migrations/0007_perf_hotpath_patches_idempotency.sql) — composite partial hot-path indexes, cached team squad/overseas counters, `bid_requests` client idempotency key, single-event `lot_patch`/`lot_closed`/`optout_patch` Broadcasts, explicit `"Outbid — next bid is now ..."` conflict response, and split `get_room_static_state` / `get_room_dynamic_state` / lazy `get_team_squad` RPCs
 8. [supabase/migrations/0008_unsold_jumpbid_cleanup_single_events.sql](./supabase/migrations/0008_unsold_jumpbid_cleanup_single_events.sql) — unsold tracking & `start_accelerated_round()`, server-validated jump bids (`+₹50 L`/`+₹1 Cr`/`+₹2 Cr`, max `+₹10 Cr`), single-event broadcasts on secondary host/lobby RPCs, and restricted `cleanup_old_auction_data()` DB hygiene RPC
+9. [supabase/migrations/0009_mega_era_and_unrated_awards.sql](./supabase/migrations/0009_mega_era_and_unrated_awards.sql) — `era` column (`active`/`classic`: 593 active, 424 classic), `include_classic` host toggle placing classic sets strictly after active sets with `"Includes past players"` label, and award guards preventing unrated neutral-50 players from earning awards
 
-All migrations `0004`–`0008` are idempotent (`if not exists`, `create or replace`, `add column if not exists`) and preserve existing rooms and data.
+All migrations `0004`–`0009` are idempotent (`if not exists`, `create or replace`, `add column if not exists`) and preserve existing rooms and data.
 
 ## Optional Supabase Scheduled Jobs (`pg_cron`)
 

@@ -1,0 +1,86 @@
+{
+  "generatedAt": "2026-12-22",
+  "definition": "active = origin in (retained_2027, auction_pool_2027_sold, auction_pool_2027_unsold) OR lastSeason year >= 2023; classic = everyone else. No player is labeled retired.",
+  "totalPlayers": 1017,
+  "countsByEra": {
+    "active": 593,
+    "classic": 424
+  },
+  "countsByEraAndRole": {
+    "active": {
+      "BAT": 188,
+      "BOWL": 229,
+      "AR": 128,
+      "WK": 48
+    },
+    "classic": {
+      "BAT": 150,
+      "BOWL": 187,
+      "AR": 68,
+      "WK": 19
+    }
+  },
+  "countsByEraAndOverseas": {
+    "active": {
+      "indian": 460,
+      "overseas": 133
+    },
+    "classic": {
+      "indian": 424,
+      "overseas": 0
+    }
+  },
+  "activeSufficientFor10TeamsMin18": true,
+  "activeSufficientFor10TeamsMax25": true,
+  "countsByLastPlayedYear": {
+    "2007": 43,
+    "2009": 58,
+    "2011": 42,
+    "2012": 36,
+    "2013": 55,
+    "2014": 26,
+    "2015": 22,
+    "2016": 21,
+    "2017": 30,
+    "2018": 18,
+    "2019": 31,
+    "2020": 14,
+    "2021": 25,
+    "2022": 28,
+    "2023": 42,
+    "2024": 50,
+    "2025": 56,
+    "2026": 192,
+    "unknown": 228
+  },
+  "ratingAvailabilityByEra": {
+    "active": {
+      "rated": 354,
+      "unrated": 239
+    },
+    "classic": {
+      "rated": 401,
+      "unrated": 23
+    }
+  },
+  "oldestLastPlayedYearInActivePool": 2007,
+  "oldestActivePlayersCount": 2,
+  "oldestActivePlayers": [
+    {
+      "id": 500554,
+      "name": "Ajay Yadav",
+      "role": "BOWL",
+      "origin": "auction_pool_2027_unsold",
+      "lastSeason": "2007/08",
+      "rating": null
+    },
+    {
+      "id": 500388,
+      "name": "Gurjapneet Singh",
+      "role": "BOWL",
+      "origin": "retained_2027",
+      "lastSeason": "2007/08",
+      "rating": 46
+    }
+  ]
+}

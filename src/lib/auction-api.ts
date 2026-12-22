@@ -85,6 +85,7 @@ export async function createRoom(options: {
   roomName?: string;
   preset?: RulePresetKey | "custom";
   rules?: MegaRulesInput | null;
+  includeClassic?: boolean;
 }): Promise<RpcResult> {
   const supabase = getSupabaseBrowserClient();
   const { data, error } = await supabase.rpc("create_room", {
@@ -94,6 +95,7 @@ export async function createRoom(options: {
     p_rules: options.rules ?? null,
     p_room_name: options.roomName?.trim() || "Auction Room",
     p_preset: options.preset ?? "custom",
+    p_include_classic: options.includeClassic ?? false,
   });
   if (error) return { error: error.message };
   return data as RpcResult;
