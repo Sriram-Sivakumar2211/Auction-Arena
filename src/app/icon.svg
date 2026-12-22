@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" fill="none">
+  <!-- Bold forward-leaning geometric esports silhouette (charcoal outline for light/dark tabs) -->
+  <path d="M35 5H27L7 59H21L26.5 43H39.5L43 59H57L35 5Z" fill="#0B0D12" stroke="#0B0D12" stroke-width="4" stroke-linejoin="round"/>
+  <!-- Electric Orange dominant A emblem -->
+  <path d="M35 6H27.5L9 58H20.8L25.5 44H39.8L43.2 58H55L35 6Z" fill="#FF6B1A"/>
+  <!-- Clean inner A negative-space cutout -->
+  <path d="M31.5 21L27.5 36.5H37.8L31.5 21Z" fill="#0B0D12"/>
+  <!-- Sparing Gold highlight facet on the outer-right crest -->
+  <path d="M35 6L55 58H49.5L32.8 11.5L35 6Z" fill="#FFC94D"/>
+  <!-- Crisp minimal cricket-ball seam slash across the crossbar -->
+  <path d="M18 42.5C26 39 36 37.5 46.5 38.5L47.5 42.5C37 41.5 27 43 19.2 46.5L18 42.5Z" fill="#F5F7FA"/>
+</svg>
