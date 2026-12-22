@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { RealtimeChannel } from "@supabase/supabase-js";
 import { getSupabaseBrowserClient } from "@/lib/supabase";
 import {
@@ -8,26 +8,64 @@ import {
   endAuction,
   ensureSignedIn,
   finalizeLot,
+  getChatMessages,
+  getProfile,
   getRoomState,
   joinRoom,
+  kickMember,
+  leaveRoom,
   listPublicRooms,
+  markNotInterested,
+  pauseAuction,
   pickTeam,
   placeBid,
   quickPlay,
+  rematchRoom,
+  resumeAuction,
+  sendChatMessage,
+  setProfileName,
+  setReady,
   setRoomVisibility,
+  skipLot,
   startAuction,
+  transferHost,
 } from "@/lib/auction-api";
+import {
+  ALLOWED_TIMER_OPTIONS,
+  RULE_PRESETS,
+  formatMoney,
+  validateDisplayName,
+  validateRoomName,
+  type RulePresetKey,
+} from "@/lib/format";
+import {
+  loadSoundSettings,
+  playBidSound,
+  playSoldSound,
+  playTickSound,
+  playUnsoldSound,
+  saveSoundSettings,
+  unlockAudio,
+  vibrateLight,
+  type SoundSettings,
+} from "@/lib/sound";
+import { computeSquadNeeds } from "@/lib/analytics";
+import { ErrorBoundary } from "@/components/ErrorBoundary";
+import { ChatPanel } from "@/components/ChatPanel";
+import { ResultsView } from "@/components/ResultsView";
 import type {
   AuctionMode,
+  ChatMessage,
   MegaRulesInput,
   PublicRoomSummary,
   RoomState,
   TeamView,
 } from "@/lib/types";
 
-const DEFAULT_RULES = { minSquad: 18, maxSquad: 25, maxOverseas: 8, timerMs: 15000, extendMs: 5000 };
 const RING_R = 54;
 const RING_C = 2 * Math.PI * RING_R;
+const NAME_STORAGE_KEY = "aa_display_name";
+const SHORTLIST_KEY_PREFIX = "aa_shortlist_";
 
 const TEAM_COLORS: Record<string, { bg: string; ink: string }> = {
   CSK: { bg: "#EAB308", ink: "#0A1330" },
@@ -41,10 +79,6 @@ const TEAM_COLORS: Record<string, { bg: string; ink: string }> = {
   RR: { bg: "#BE185D", ink: "#F1F5FF" },
   SRH: { bg: "#F97316", ink: "#0A1330" },
 };
-
-function fmtL(n: number): string {
-  return `₹${Number(n || 0).toLocaleString("en-IN")}L`;
-}
 
 function teamColor(id: string): { bg: string; ink: string } {
   return TEAM_COLORS[id] ?? { bg: "#334155", ink: "#F1F5FF" };
@@ -60,14 +94,25 @@ function TeamBadge({ id, size }: { id: string; size?: "sm" | "lg" }) {
   );
 }
 
-type TabKey = "auction" | "teams" | "squad";
+type MobileTab = "auction" | "teams" | "squad" | "chat";
+type RightTab = "squad" | "chat" | "sets";
 
-export default function AuctionArenaPage() {
-  const [ready, setReady] = useState(false);
+function AuctionArenaInner() {
+  // Identity & auth
+  const [authReady, setAuthReady] = useState(false);
   const [userId, setUserId] = useState<string | null>(null);
-  const [mode, setMode] = useState<AuctionMode>("mega");
+  const [displayName, setDisplayName] = useState<string | null>(null);
+  const [nameDraft, setNameDraft] = useState("");
+  const [nameErr, setNameErr] = useState("");
+  const [editingName, setEditingName] = useState(false);
+
+  // Home / creation form
+  const [mode, setMode] = useState<AuctionMode>("replay_2027");
+  const [roomNameInput, setRoomNameInput] = useState("Weekend IPL Auction");
   const [isPrivate, setIsPrivate] = useState(true);
-  const [hostName, setHostName] = useState("");
+  const [preset, setPreset] = useState<RulePresetKey>("classic");
+  const [timerSec, setTimerSec] = useState<number>(15);
+  const [extendSec, setExtendSec] = useState<number>(5);
   const [showRulesEditor, setShowRulesEditor] = useState(false);
   const [ruleInputs, setRuleInputs] = useState({
     purse: 12000,
@@ -75,47 +120,134 @@ export default function AuctionArenaPage() {
     maxSquad: 25,
     maxOverseas: 8,
     retentions: 0,
-    timerSec: 15,
-    extendSec: 5,
+    minBase: 30,
     under100: 5,
     under200: 10,
     under500: 20,
     over500: 25,
   });
 
+  // Lobbies & room state
   const [publicRooms, setPublicRooms] = useState<PublicRoomSummary[]>([]);
   const [codeInput, setCodeInput] = useState("");
   const [activeCode, setActiveCode] = useState<string | null>(null);
+  const [loadingRoom, setLoadingRoom] = useState(false);
   const [state, setState] = useState<RoomState | null>(null);
+  const [messages, setMessages] = useState<ChatMessage[]>([]);
+  const [unreadChat, setUnreadChat] = useState(0);
+  const [floatingReactions, setFloatingReactions] = useState<{ id: number; symbol: string }[]>([]);
+  const [kickedMsg, setKickedMsg] = useState("");
+
+  // UI feedback & tabs
   const [msg, setMsg] = useState("");
   const [msgKind, setMsgKind] = useState<"info" | "error">("info");
   const [busy, setBusy] = useState(false);
   const [connected, setConnected] = useState(false);
+  const [isOffline, setIsOffline] = useState(false);
   const [connLabel, setConnLabel] = useState("Connecting");
   const [onlineCount, setOnlineCount] = useState(0);
-  const [activeTab, setActiveTab] = useState<TabKey>("auction");
+  const [mobileTab, setMobileTab] = useState<MobileTab>("auction");
+  const [rightTab, setRightTab] = useState<RightTab>("squad");
   const [copiedCode, setCopiedCode] = useState(false);
   const [copiedLink, setCopiedLink] = useState(false);
   const [confirmEnd, setConfirmEnd] = useState(false);
   const [pulseKey, setPulseKey] = useState(0);
   const [stampText, setStampText] = useState("");
   const [timerExpired, setTimerExpired] = useState(false);
+  const [liveAnnounce, setLiveAnnounce] = useState("");
+  const [salesFilter, setSalesFilter] = useState("ALL");
+  const [setFilter, setSetFilter] = useState("ALL");
 
+  // Shortlist (per-room localStorage)
+  const [shortlist, setShortlist] = useState<number[]>([]);
+
+  // Sound settings
+  const [sound, setSound] = useState<SoundSettings>({ muted: false, volume: 0.35 });
+
+  // Refs
   const channelRef = useRef<RealtimeChannel | null>(null);
   const clockOffsetRef = useRef(0);
   const finalizeGuardRef = useRef<string | null>(null);
+  const finalizeRetryTimerRef = useRef<number | null>(null);
+  const refreshDebounceRef = useRef<number | null>(null);
   const prevLotRef = useRef<number | null>(null);
   const prevBidRef = useRef<number | null>(null);
   const prevLastRef = useRef<string | null>(null);
   const hasSnapshotRef = useRef(false);
+  const lastTickSecRef = useRef<number | null>(null);
+  const reactionIdRef = useRef(0);
   const confirmTimerRef = useRef<number | null>(null);
   const stampTimerRef = useRef<number | null>(null);
   const msgTimerRef = useRef<number | null>(null);
+  const soundRef = useRef<SoundSettings>(sound);
+  const mobileTabRef = useRef<MobileTab>(mobileTab);
+  const rightTabRef = useRef<RightTab>(rightTab);
 
   const clockNumRef = useRef<HTMLDivElement | null>(null);
   const clockRingRef = useRef<SVGCircleElement | null>(null);
   const clockWrapRef = useRef<HTMLDivElement | null>(null);
   const dockSubRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => { soundRef.current = sound; }, [sound]);
+  useEffect(() => { mobileTabRef.current = mobileTab; }, [mobileTab]);
+  useEffect(() => { rightTabRef.current = rightTab; }, [rightTab]);
+
+  // Load sound settings & offline listener
+  useEffect(() => {
+    setSound(loadSoundSettings());
+    setIsOffline(typeof navigator !== "undefined" ? !navigator.onLine : false);
+    const onOffline = () => setIsOffline(true);
+    const onOnline = () => setIsOffline(false);
+    const onGesture = () => unlockAudio();
+    window.addEventListener("offline", onOffline);
+    window.addEventListener("online", onOnline);
+    window.addEventListener("pointerdown", onGesture, { once: true });
+    window.addEventListener("keydown", onGesture, { once: true });
+    return () => {
+      window.removeEventListener("offline", onOffline);
+      window.removeEventListener("online", onOnline);
+      window.removeEventListener("pointerdown", onGesture);
+      window.removeEventListener("keydown", onGesture);
+    };
+  }, []);
+
+  // Load shortlist for active room
+  useEffect(() => {
+    if (!activeCode) {
+      setShortlist([]);
+      return;
+    }
+    try {
+      const raw = window.localStorage.getItem(`${SHORTLIST_KEY_PREFIX}${activeCode}`);
+      setShortlist(raw ? (JSON.parse(raw) as number[]) : []);
+    } catch {
+      setShortlist([]);
+    }
+  }, [activeCode]);
+
+  const toggleShortlist = (playerId: number) => {
+    if (!activeCode) return;
+    setShortlist((prev) => {
+      const next = prev.includes(playerId)
+        ? prev.filter((x) => x !== playerId)
+        : [...prev, playerId];
+      try {
+        window.localStorage.setItem(`${SHORTLIST_KEY_PREFIX}${activeCode}`, JSON.stringify(next));
+      } catch {
+        // ignore storage error
+      }
+      return next;
+    });
+  };
+
+  const updateSound = (patch: Partial<SoundSettings>) => {
+    unlockAudio();
+    setSound((prev) => {
+      const next = { ...prev, ...patch };
+      saveSoundSettings(next);
+      return next;
+    });
+  };
 
   const showError = useCallback((text: string) => {
     if (msgTimerRef.current) {
@@ -145,7 +277,7 @@ export default function AuctionArenaPage() {
       const list = await listPublicRooms();
       setPublicRooms(list);
     } catch {
-      // Quiet fallback before migration 0002 is applied
+      // ignore if offline
     }
   }, []);
 
@@ -165,22 +297,34 @@ export default function AuctionArenaPage() {
           snapshot.bid > (prevBidRef.current ?? 0)
         ) {
           setPulseKey((k) => k + 1);
+          playBidSound(soundRef.current);
+          setLiveAnnounce(
+            `${snapshot.leader || "Bid"} at ${formatMoney(snapshot.bid)} for ${snapshot.player?.name || "player"}`
+          );
         }
 
         if (
           hasSnapshotRef.current &&
           snapshot.last &&
-          snapshot.last !== prevLastRef.current &&
-          snapshot.last.startsWith("SOLD:")
+          snapshot.last !== prevLastRef.current
         ) {
-          setStampText(snapshot.last);
-          if (stampTimerRef.current) window.clearTimeout(stampTimerRef.current);
-          stampTimerRef.current = window.setTimeout(() => setStampText(""), 2200);
+          if (snapshot.last.startsWith("SOLD:")) {
+            setStampText(snapshot.last);
+            playSoldSound(soundRef.current);
+            setLiveAnnounce(snapshot.last);
+            if (stampTimerRef.current) window.clearTimeout(stampTimerRef.current);
+            stampTimerRef.current = window.setTimeout(() => setStampText(""), 2200);
+          } else if (snapshot.last.startsWith("UNSOLD:")) {
+            playUnsoldSound(soundRef.current);
+            setLiveAnnounce(snapshot.last);
+          }
         }
 
         if (snapshot.status !== "live" || snapshot.lot !== prevLotRef.current) {
           setConfirmEnd(false);
           setTimerExpired(false);
+          lastTickSecRef.current = null;
+          finalizeGuardRef.current = null;
           if (confirmTimerRef.current) {
             window.clearTimeout(confirmTimerRef.current);
             confirmTimerRef.current = null;
@@ -192,22 +336,43 @@ export default function AuctionArenaPage() {
         prevLastRef.current = snapshot.last;
         hasSnapshotRef.current = true;
         setState(snapshot);
+        setLoadingRoom(false);
       } catch (err) {
-        showError(err instanceof Error ? err.message : "Failed to sync room state");
+        setLoadingRoom(false);
+        const e = err as Error & { kicked?: boolean };
+        if (e?.kicked) {
+          setKickedMsg(e.message);
+          window.sessionStorage.removeItem("aa_room");
+          setActiveCode(null);
+          setState(null);
+          return;
+        }
+        showError(e?.message || "Failed to sync room state");
       }
     },
     [showError]
   );
 
+  // Debounced refresh so bursts of Realtime triggers coalesce into 1 fetch
+  const scheduleRefresh = useCallback(
+    (roomCode: string) => {
+      if (refreshDebounceRef.current) window.clearTimeout(refreshDebounceRef.current);
+      refreshDebounceRef.current = window.setTimeout(() => {
+        void refreshState(roomCode);
+      }, 90);
+    },
+    [refreshState]
+  );
+
   useEffect(() => {
-    const showDock = state?.status === "live" && !!state.mine;
+    const showDock = state?.status === "live" && !!state.mine && state.myRole !== "spectator";
     document.body.classList.toggle("has-dock", showDock);
     return () => {
       document.body.classList.remove("has-dock");
     };
-  }, [state?.status, state?.mine]);
+  }, [state?.status, state?.mine, state?.myRole]);
 
-  // Initial auth + auto-rejoin from URL or sessionStorage
+  // Initial auth + restore profile name + auto-rejoin room
   useEffect(() => {
     let mounted = true;
     (async () => {
@@ -215,7 +380,28 @@ export default function AuctionArenaPage() {
         const user = await ensureSignedIn();
         if (!mounted) return;
         setUserId(user.id);
-        setReady(true);
+
+        let restoredName: string | null = null;
+        try {
+          const prof = await getProfile();
+          restoredName = prof.displayName;
+        } catch {
+          // If migration 0004 not run yet, fall back to localStorage
+        }
+        if (!restoredName) {
+          const local = window.localStorage.getItem(NAME_STORAGE_KEY);
+          if (local && !validateDisplayName(local)) {
+            restoredName = local.trim();
+            void setProfileName(restoredName);
+          }
+        }
+        if (restoredName) {
+          setDisplayName(restoredName);
+          setNameDraft(restoredName);
+          window.localStorage.setItem(NAME_STORAGE_KEY, restoredName);
+        }
+
+        setAuthReady(true);
         setConnLabel("Ready");
 
         const params = new URLSearchParams(window.location.search);
@@ -223,6 +409,7 @@ export default function AuctionArenaPage() {
         if (savedCode && /^\d{6}$/.test(savedCode)) {
           setCodeInput(savedCode);
           setActiveCode(savedCode);
+          setLoadingRoom(true);
         }
       } catch (err) {
         if (!mounted) return;
@@ -239,29 +426,34 @@ export default function AuctionArenaPage() {
     };
   }, [showError]);
 
-  // Load public waiting rooms only while on Home (free-tier friendly)
+  // Load public waiting rooms on Home
   useEffect(() => {
-    if (!ready || activeCode) return;
+    if (!authReady || !displayName || activeCode) return;
     void refreshLobbies();
     const id = window.setInterval(() => void refreshLobbies(), 15000);
     return () => window.clearInterval(id);
-  }, [ready, activeCode, refreshLobbies]);
+  }, [authReady, displayName, activeCode, refreshLobbies]);
 
-  // Subscribe ONLY to the active room's private Realtime Broadcast + Presence channel
+  // Single private Realtime subscription per room (state patches + chat patches + reactions + Presence)
   useEffect(() => {
-    if (!activeCode || !userId || !ready) return;
+    if (!activeCode || !userId || !authReady) return;
 
     const supabase = getSupabaseBrowserClient();
     let cancelled = false;
     setConnLabel("Connecting");
 
     void refreshState(activeCode);
+    void getChatMessages(activeCode, 100)
+      .then((list) => {
+        if (!cancelled) setMessages(list);
+      })
+      .catch(() => {});
 
     void (async () => {
       try {
         await supabase.realtime.setAuth();
       } catch {
-        // Continue with current session token
+        // continue with session token
       }
       if (cancelled) return;
 
@@ -272,12 +464,40 @@ export default function AuctionArenaPage() {
           presence: { key: userId },
         },
       });
-
       channelRef.current = channel;
 
       channel
         .on("broadcast", { event: "state_changed" }, () => {
-          void refreshState(activeCode);
+          scheduleRefresh(activeCode);
+        })
+        .on("broadcast", { event: "chat_message" }, (evt) => {
+          const payload = evt.payload as { replaced?: boolean; message?: ChatMessage } | undefined;
+          const incoming = payload?.message;
+          if (!incoming) return;
+          setMessages((prev) => {
+            if (payload?.replaced) {
+              const idx = prev.findIndex((m) => m.id === incoming.id);
+              if (idx >= 0) {
+                const copy = [...prev];
+                copy[idx] = incoming;
+                return copy;
+              }
+            }
+            if (prev.some((m) => m.id === incoming.id)) return prev;
+            return [...prev.slice(-99), incoming];
+          });
+          if (mobileTabRef.current !== "chat" && rightTabRef.current !== "chat") {
+            setUnreadChat((c) => c + 1);
+          }
+        })
+        .on("broadcast", { event: "reaction" }, (evt) => {
+          const symbol = String((evt.payload as { symbol?: string } | undefined)?.symbol || "");
+          if (!symbol) return;
+          const id = ++reactionIdRef.current;
+          setFloatingReactions((prev) => [...prev.slice(-6), { id, symbol }]);
+          window.setTimeout(() => {
+            setFloatingReactions((prev) => prev.filter((r) => r.id !== id));
+          }, 1900);
         })
         .on("presence", { event: "sync" }, () => {
           const presences = channel.presenceState();
@@ -286,17 +506,17 @@ export default function AuctionArenaPage() {
         .subscribe(async (status, err) => {
           if (status === "SUBSCRIBED") {
             setConnected(true);
-            setConnLabel("Live");
+            setConnLabel("Connected");
             showInfo("");
             await channel.track({ userId, joinedAt: new Date().toISOString() });
-            await refreshState(activeCode);
+            scheduleRefresh(activeCode);
           } else if (status === "CHANNEL_ERROR" || status === "TIMED_OUT") {
             setConnected(false);
             setConnLabel("Reconnecting");
             showError(
               err?.message
                 ? `Realtime error: ${err.message}`
-                : "Realtime connection interrupted. Retrying..."
+                : "Realtime connection interrupted. Reconnecting..."
             );
           } else if (status === "CLOSED") {
             setConnected(false);
@@ -305,7 +525,12 @@ export default function AuctionArenaPage() {
         });
     })();
 
-    const handleOnline = () => void refreshState(activeCode);
+    const handleOnline = () => {
+      scheduleRefresh(activeCode);
+      void getChatMessages(activeCode, 100)
+        .then((list) => setMessages(list))
+        .catch(() => {});
+    };
     window.addEventListener("online", handleOnline);
 
     return () => {
@@ -314,31 +539,61 @@ export default function AuctionArenaPage() {
       setConnected(false);
       setOnlineCount(0);
       setConnLabel("Ready");
+      if (refreshDebounceRef.current) window.clearTimeout(refreshDebounceRef.current);
+      if (finalizeRetryTimerRef.current) window.clearTimeout(finalizeRetryTimerRef.current);
       if (channelRef.current) {
         void supabase.removeChannel(channelRef.current);
         channelRef.current = null;
       }
     };
-  }, [activeCode, userId, ready, refreshState, showError, showInfo]);
+  }, [activeCode, userId, authReady, refreshState, scheduleRefresh, showError, showInfo]);
 
-  // Smooth server-authoritative countdown ring
+  // Server-authoritative countdown ring + FIXED still_open retry (no more stuck at 0s!)
   useEffect(() => {
-    if (!state || state.status !== "live" || !state.lotEndsAt || !activeCode) {
+    if (!state || state.status !== "live" || !activeCode) return;
+
+    if (state.isPaused) {
+      const pausedSecs = Math.ceil((state.pausedRemainingMs ?? 0) / 1000);
+      if (clockNumRef.current) clockNumRef.current.textContent = String(pausedSecs);
+      if (clockWrapRef.current) clockWrapRef.current.classList.add("is-paused");
+      if (dockSubRef.current) dockSubRef.current.textContent = "PAUSED";
       return;
     }
 
+    if (!state.lotEndsAt) return;
+    if (clockWrapRef.current) clockWrapRef.current.classList.remove("is-paused");
+
     const endMs = new Date(state.lotEndsAt).getTime();
     const lotKey = `${activeCode}:${state.lot}:${state.lotEndsAt}`;
+    const timerMs = state.rules?.timer ?? 15000;
+    const extendMs = state.rules?.extend ?? 5000;
     const leaderName = state.leader;
-    const timerMs = state.rules?.timer ?? DEFAULT_RULES.timerMs;
-    const extendMs = state.rules?.extend ?? DEFAULT_RULES.extendMs;
+
+    const attemptFinalize = () => {
+      if (finalizeGuardRef.current === lotKey) return;
+      finalizeGuardRef.current = lotKey;
+      void finalizeLot(activeCode).then((res) => {
+        if (res.status === "still_open") {
+          // Client clock slightly ahead of server: reset guard and retry after 500ms!
+          finalizeGuardRef.current = null;
+          if (finalizeRetryTimerRef.current) window.clearTimeout(finalizeRetryTimerRef.current);
+          finalizeRetryTimerRef.current = window.setTimeout(attemptFinalize, 500);
+          return;
+        }
+        if (res.error) {
+          finalizeGuardRef.current = null;
+          return;
+        }
+        void refreshState(activeCode);
+      });
+    };
 
     const tick = () => {
       const serverNowApprox = Date.now() + clockOffsetRef.current;
       const remainingMs = Math.max(0, endMs - serverNowApprox);
       const secs = Math.ceil(remainingMs / 1000);
       const ratio = Math.max(0, Math.min(1, remainingMs / timerMs));
-      const urgent = remainingMs > 0 && remainingMs <= extendMs;
+      const urgent = remainingMs > 0 && remainingMs <= Math.max(3000, extendMs);
 
       if (clockNumRef.current) clockNumRef.current.textContent = String(secs);
       if (clockRingRef.current) {
@@ -349,15 +604,15 @@ export default function AuctionArenaPage() {
         dockSubRef.current.textContent = `${leaderName ? `${leaderName} · ` : ""}${secs}s left`;
       }
 
+      // Soft tick for final 3 seconds
+      if (secs > 0 && secs <= 3 && lastTickSecRef.current !== secs) {
+        lastTickSecRef.current = secs;
+        playTickSound(soundRef.current);
+      }
+
       if (remainingMs <= 0) {
         setTimerExpired(true);
-        if (finalizeGuardRef.current !== lotKey) {
-          finalizeGuardRef.current = lotKey;
-          void finalizeLot(activeCode).then((res) => {
-            if (res.error) finalizeGuardRef.current = null;
-            else void refreshState(activeCode);
-          });
-        }
+        attemptFinalize();
       } else {
         setTimerExpired(false);
       }
@@ -365,48 +620,116 @@ export default function AuctionArenaPage() {
 
     tick();
     const id = window.setInterval(tick, 100);
-    return () => window.clearInterval(id);
+    return () => {
+      window.clearInterval(id);
+      if (finalizeRetryTimerRef.current) {
+        window.clearTimeout(finalizeRetryTimerRef.current);
+        finalizeRetryTimerRef.current = null;
+      }
+    };
   }, [state, activeCode, refreshState]);
 
+  const handleSaveName = async (e: React.FormEvent) => {
+    e.preventDefault();
+    unlockAudio();
+    const err = validateDisplayName(nameDraft);
+    if (err) {
+      setNameErr(err);
+      return;
+    }
+    setBusy(true);
+    setNameErr("");
+    try {
+      const res = await setProfileName(nameDraft.trim());
+      if (res.error) {
+        setNameErr(res.error);
+        return;
+      }
+      const saved = res.displayName || nameDraft.trim();
+      setDisplayName(saved);
+      setEditingName(false);
+      window.localStorage.setItem(NAME_STORAGE_KEY, saved);
+      if (activeCode) scheduleRefresh(activeCode);
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const applyPreset = (key: RulePresetKey) => {
+    setPreset(key);
+    const p = RULE_PRESETS[key].rules;
+    setTimerSec(p.timerSec ?? 15);
+    setExtendSec(p.extendSec ?? 5);
+    setRuleInputs({
+      purse: p.purse ?? 12000,
+      minSquad: p.minSquad ?? 18,
+      maxSquad: p.maxSquad ?? 25,
+      maxOverseas: p.maxOverseas ?? 8,
+      retentions: p.retentions ?? 0,
+      minBase: p.minBase ?? 30,
+      under100: p.increments?.under100 ?? 5,
+      under200: p.increments?.under200 ?? 10,
+      under500: p.increments?.under500 ?? 20,
+      over500: p.increments?.over500 ?? 25,
+    });
+  };
+
+  const buildRulesPayload = (): MegaRulesInput =>
+    mode === "replay_2027"
+      ? { timerSec, extendSec }
+      : {
+          purse: Number(ruleInputs.purse),
+          minSquad: Number(ruleInputs.minSquad),
+          maxSquad: Number(ruleInputs.maxSquad),
+          maxOverseas: Number(ruleInputs.maxOverseas),
+          retentions: Number(ruleInputs.retentions),
+          minBase: Number(ruleInputs.minBase),
+          timerSec,
+          extendSec,
+          increments: {
+            under100: Number(ruleInputs.under100),
+            under200: Number(ruleInputs.under200),
+            under500: Number(ruleInputs.under500),
+            over500: Number(ruleInputs.over500),
+          },
+        };
+
   const enterRoomCode = (code: string) => {
+    setKickedMsg("");
     hasSnapshotRef.current = false;
     prevLotRef.current = null;
     prevBidRef.current = null;
     prevLastRef.current = null;
     finalizeGuardRef.current = null;
     setStampText("");
-    setActiveTab("auction");
+    setMessages([]);
+    setUnreadChat(0);
+    setMobileTab("auction");
+    setRightTab("squad");
+    setLoadingRoom(true);
     window.sessionStorage.setItem("aa_room", code);
     window.history.replaceState(null, "", `?room=${code}`);
     setActiveCode(code);
     setCodeInput(code);
   };
 
-  const buildMegaRules = (): MegaRulesInput => ({
-    purse: Number(ruleInputs.purse),
-    minSquad: Number(ruleInputs.minSquad),
-    maxSquad: Number(ruleInputs.maxSquad),
-    maxOverseas: Number(ruleInputs.maxOverseas),
-    retentions: Number(ruleInputs.retentions),
-    timerSec: Number(ruleInputs.timerSec),
-    extendSec: Number(ruleInputs.extendSec),
-    increments: {
-      under100: Number(ruleInputs.under100),
-      under200: Number(ruleInputs.under200),
-      under500: Number(ruleInputs.under500),
-      over500: Number(ruleInputs.over500),
-    },
-  });
-
   const handleCreate = async () => {
+    unlockAudio();
+    const roomErr = validateRoomName(roomNameInput);
+    if (roomErr) {
+      showError(roomErr);
+      return;
+    }
     setBusy(true);
     showInfo("");
     try {
       const res = await createRoom({
         mode,
         isPrivate,
-        hostName,
-        rules: mode === "mega" ? buildMegaRules() : null,
+        hostName: displayName || undefined,
+        roomName: roomNameInput.trim(),
+        preset: mode === "mega" ? preset : "custom",
+        rules: buildRulesPayload(),
       });
       if (res.error || !res.code) {
         showError(res.error || "Could not create room");
@@ -419,10 +742,11 @@ export default function AuctionArenaPage() {
   };
 
   const handleQuickPlay = async () => {
+    unlockAudio();
     setBusy(true);
     showInfo("");
     try {
-      const res = await quickPlay(mode, hostName);
+      const res = await quickPlay(mode, displayName || undefined);
       if (res.error || !res.code) {
         showError(res.error || "Could not find or create a public room");
         return;
@@ -433,7 +757,8 @@ export default function AuctionArenaPage() {
     }
   };
 
-  const handleJoinCode = async (targetCode: string) => {
+  const handleJoinCode = async (targetCode: string, asSpectator = false) => {
+    unlockAudio();
     const trimmed = targetCode.trim();
     if (!/^\d{6}$/.test(trimmed)) {
       showError("Enter a valid 6-digit room code.");
@@ -442,7 +767,7 @@ export default function AuctionArenaPage() {
     setBusy(true);
     showInfo("");
     try {
-      const res = await joinRoom(trimmed);
+      const res = await joinRoom(trimmed, asSpectator);
       if (res.error || !res.code) {
         showError(res.error || "Could not join room");
         return;
@@ -453,53 +778,35 @@ export default function AuctionArenaPage() {
     }
   };
 
-  const handleJoinSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    await handleJoinCode(codeInput);
-  };
-
-  const handleToggleVisibility = async () => {
-    if (!activeCode || !state) return;
-    setBusy(true);
-    try {
-      const nextPrivate = !(state.isPrivate ?? true);
-      const res = await setRoomVisibility(activeCode, nextPrivate);
-      if (res.error) showError(res.error);
-      else showInfo(nextPrivate ? "Room is now private" : "Room is now public");
-      await refreshState(activeCode);
-    } finally {
-      setBusy(false);
+  const handleLeave = async () => {
+    if (activeCode) {
+      try {
+        await leaveRoom(activeCode);
+      } catch {
+        // ignore network error on leave
+      }
     }
-  };
-
-  const handlePick = async (teamId: string) => {
-    if (!activeCode) return;
-    setBusy(true);
-    try {
-      const res = await pickTeam(activeCode, teamId);
-      if (res.error) showError(res.error);
-      else showInfo(`Picked ${teamId}`);
-      await refreshState(activeCode);
-    } finally {
-      setBusy(false);
-    }
-  };
-
-  const handleStart = async () => {
-    if (!activeCode) return;
-    setBusy(true);
-    try {
-      const res = await startAuction(activeCode);
-      if (res.error) showError(res.error);
-      else showInfo("Auction started");
-      await refreshState(activeCode);
-    } finally {
-      setBusy(false);
-    }
+    window.sessionStorage.removeItem("aa_room");
+    window.history.replaceState(null, "", "/");
+    hasSnapshotRef.current = false;
+    prevLotRef.current = null;
+    prevBidRef.current = null;
+    prevLastRef.current = null;
+    finalizeGuardRef.current = null;
+    setStampText("");
+    setConfirmEnd(false);
+    setMessages([]);
+    setUnreadChat(0);
+    setMobileTab("auction");
+    setActiveCode(null);
+    setState(null);
+    showInfo("");
   };
 
   const handleBid = async () => {
+    unlockAudio();
     if (!activeCode || !state) return;
+    vibrateLight(18);
     setBusy(true);
     try {
       const res = await placeBid(activeCode, state.next);
@@ -511,20 +818,72 @@ export default function AuctionArenaPage() {
     }
   };
 
-  const handleEndClick = async () => {
+  const handlePass = async () => {
     if (!activeCode) return;
-    if (!confirmEnd) {
-      setConfirmEnd(true);
-      if (confirmTimerRef.current) window.clearTimeout(confirmTimerRef.current);
-      confirmTimerRef.current = window.setTimeout(() => setConfirmEnd(false), 3500);
-      return;
-    }
-    setConfirmEnd(false);
     setBusy(true);
     try {
-      const res = await endAuction(activeCode);
+      const res = await markNotInterested(activeCode);
       if (res.error) showError(res.error);
+      else showInfo(res.closed ? res.message || "Lot closed" : "Marked Not interested for this lot");
       await refreshState(activeCode);
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const handleKick = async (targetUserId: string, name: string) => {
+    if (!activeCode) return;
+    setBusy(true);
+    try {
+      const res = await kickMember(activeCode, targetUserId, false);
+      if (res.requiresConfirm) {
+        const ok = window.confirm(res.error || `${name} is leading the bid. Kick anyway?`);
+        if (ok) {
+          const res2 = await kickMember(activeCode, targetUserId, true);
+          if (res2.error) showError(res2.error);
+          else showInfo(`Removed ${name}`);
+        }
+      } else if (res.error) {
+        showError(res.error);
+      } else {
+        showInfo(`Removed ${name}`);
+      }
+      await refreshState(activeCode);
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const handleSendChat = async (text: string): Promise<string | null> => {
+    if (!activeCode) return "Not in a room.";
+    const res = await sendChatMessage(activeCode, text);
+    if (res.error) return res.error;
+    // Sync latest messages quickly
+    const list = await getChatMessages(activeCode, 100);
+    setMessages(list);
+    return null;
+  };
+
+  const handleReact = (symbol: string) => {
+    unlockAudio();
+    const id = ++reactionIdRef.current;
+    setFloatingReactions((prev) => [...prev.slice(-6), { id, symbol }]);
+    window.setTimeout(() => {
+      setFloatingReactions((prev) => prev.filter((r) => r.id !== id));
+    }, 1900);
+    const ch = channelRef.current;
+    if (ch) {
+      void ch.send({ type: "broadcast", event: "reaction", payload: { symbol } });
+    }
+  };
+
+  const handleRematch = async () => {
+    if (!activeCode) return;
+    setBusy(true);
+    try {
+      const res = await rematchRoom(activeCode);
+      if (res.error || !res.code) showError(res.error || "Could not create rematch");
+      else enterRoomCode(res.code);
     } finally {
       setBusy(false);
     }
@@ -535,91 +894,155 @@ export default function AuctionArenaPage() {
       await navigator.clipboard.writeText(text);
       onDone();
     } catch {
-      try {
-        const ta = document.createElement("textarea");
-        ta.value = text;
-        ta.setAttribute("readonly", "");
-        ta.style.position = "fixed";
-        ta.style.opacity = "0";
-        document.body.appendChild(ta);
-        ta.select();
-        document.execCommand("copy");
-        document.body.removeChild(ta);
-        onDone();
-      } catch {
-        showError(`Copy failed: ${text}`);
-      }
+      window.prompt("Copy text:", text);
     }
-  };
-
-  const handleLeave = () => {
-    window.sessionStorage.removeItem("aa_room");
-    window.history.replaceState(null, "", "/");
-    hasSnapshotRef.current = false;
-    prevLotRef.current = null;
-    prevBidRef.current = null;
-    prevLastRef.current = null;
-    finalizeGuardRef.current = null;
-    setStampText("");
-    setConfirmEnd(false);
-    setActiveTab("auction");
-    setActiveCode(null);
-    setState(null);
-    showInfo("");
   };
 
   const activeRules = state?.rules ?? {
     purse: 12000,
-    minSquad: DEFAULT_RULES.minSquad,
-    maxSquad: DEFAULT_RULES.maxSquad,
-    maxOverseas: DEFAULT_RULES.maxOverseas,
+    minSquad: 18,
+    maxSquad: 25,
+    maxOverseas: 8,
     retentions: 0,
     minBase: 30,
-    timer: DEFAULT_RULES.timerMs,
-    extend: DEFAULT_RULES.extendMs,
+    timer: 15000,
+    extend: 5000,
     increments: { under100: 5, under200: 10, under500: 20, over500: 25 },
     isCustom: true,
     label: "Custom rules (not official IPL rules)",
   };
 
-  const mineTeam: TeamView | null = state?.teams.find((t) => t.id === state.mine) ?? null;
+  const mineTeam: TeamView | null = useMemo(
+    () => state?.teams.find((t) => t.id === state.mine) ?? null,
+    [state]
+  );
+
+  const squadNeeds = useMemo(
+    () => (mineTeam ? computeSquadNeeds(mineTeam, activeRules) : null),
+    [mineTeam, activeRules]
+  );
+
+  const optedOutSet = useMemo(
+    () => new Set(state?.optedOutTeams ?? []),
+    [state?.optedOutTeams]
+  );
+
+  const isMyTeamOptedOut = !!(mineTeam && optedOutSet.has(mineTeam.id));
+  const isLeaderMine = !!(state?.leader && state.mine && state.leader === state.mine);
+  const isSpectator = state?.myRole === "spectator";
   const takenCount = state?.teams.filter((t) => t.taken).length ?? 0;
-  const connState = activeCode
-    ? connected
-      ? "ok"
-      : connLabel === "Offline"
-        ? "err"
-        : "idle"
-    : connLabel === "Offline"
-      ? "err"
-      : ready
+  const allSeatedReady =
+    takenCount >= 2 && (state?.teams.filter((t) => t.taken).every((t) => t.isReady) ?? false);
+  const currentPrice = state ? state.bid || state.player?.base || 0 : 0;
+  const isPlayerStarred = !!(state?.player && shortlist.includes(state.player.id));
+
+  const filteredSales = useMemo(() => {
+    const list = state?.salesLog ?? [];
+    return salesFilter === "ALL" ? list : list.filter((s) => s.teamId === salesFilter);
+  }, [state?.salesLog, salesFilter]);
+
+  const upcomingSets = useMemo(() => {
+    const list = state?.playerSets ?? [];
+    if (!state) return list;
+    const after = list.filter((s) => s.startIndex + s.count > state.lot);
+    return setFilter === "ALL" ? after : after.filter((s) => s.role === setFilter);
+  }, [state, setFilter]);
+
+  const connState = isOffline
+    ? "err"
+    : activeCode
+      ? connected
+        ? "ok"
+        : connLabel === "Offline"
+          ? "err"
+          : "idle"
+      : authReady
         ? "ok"
         : "idle";
 
-  const statusText = activeCode
-    ? connected
-      ? `Live · ${onlineCount} online`
-      : connLabel
-    : connLabel;
+  const statusText = isOffline
+    ? "Offline"
+    : activeCode
+      ? connected
+        ? `Connected · ${onlineCount}`
+        : connLabel
+      : connLabel;
 
-  const isLeaderMine = !!(state?.leader && state.mine && state.leader === state.mine);
-  const currentPrice = state ? state.bid || state.player?.base || 0 : 0;
-  const resultsList = state?.results ?? [];
-  const awardsList = state?.awards ?? [];
-  const maxScore = Math.max(100, ...resultsList.map((row) => Number(row.score) || 0));
+  const canBid =
+    !busy &&
+    !isSpectator &&
+    !!mineTeam &&
+    !state?.isPaused &&
+    !isLeaderMine &&
+    !isMyTeamOptedOut &&
+    !timerExpired;
 
-  const updateRule = (key: keyof typeof ruleInputs, value: string) => {
-    setRuleInputs((prev) => ({ ...prev, [key]: Number(value) }));
-  };
+  // Name gate on first visit or edit
+  if (authReady && (!displayName || editingName)) {
+    return (
+      <>
+        <header className="topbar">
+          <div className="brand">
+            <span className="brand-bar" aria-hidden="true" />
+            <span className="brand-name">Auction Arena</span>
+          </div>
+          <span className="conn" data-state={connState}>
+            <span className="conn-dot" aria-hidden="true" />
+            <span>{statusText}</span>
+          </span>
+        </header>
+        <main className="gate-wrap">
+          <div className="gate-box">
+            <span className="kicker">Player identity</span>
+            <h1>{displayName ? "Change your name" : "Enter the auction"}</h1>
+            <p style={{ color: "var(--muted)", margin: 0, fontSize: 14 }}>
+              Pick a display name (2–20 characters) shown next to your franchise in lobbies, bids,
+              chat, and final rankings.
+            </p>
+            <form className="gate-form" onSubmit={(e) => void handleSaveName(e)}>
+              <input
+                type="text"
+                maxLength={20}
+                autoFocus
+                placeholder="e.g. Sriram"
+                aria-label="Display name"
+                value={nameDraft}
+                onChange={(e) => setNameDraft(e.target.value)}
+              />
+              {nameErr && (
+                <div className="chat-err" role="alert" style={{ padding: 0 }}>
+                  {nameErr}
+                </div>
+              )}
+              <div className="entry-cta-row">
+                <button type="submit" className="btn-primary" disabled={busy}>
+                  {displayName ? "Save name" : "Continue"}
+                </button>
+                {displayName && (
+                  <button type="button" className="btn-ghost" onClick={() => setEditingName(false)}>
+                    Cancel
+                  </button>
+                )}
+              </div>
+            </form>
+          </div>
+        </main>
+      </>
+    );
+  }
 
   return (
     <>
+      <div className="sr-only" aria-live="assertive" style={{ position: "absolute", width: 1, height: 1, overflow: "hidden" }}>
+        {liveAnnounce}
+      </div>
+
       <header className="topbar">
         <button
           type="button"
           className="brand"
           onClick={() => {
-            if (state) handleLeave();
+            if (state) void handleLeave();
           }}
           aria-label="Auction Arena Home"
         >
@@ -627,6 +1050,40 @@ export default function AuctionArenaPage() {
           <span className="brand-name">Auction Arena</span>
         </button>
         <div className="topbar-right">
+          <div className="sound-ctl">
+            <button
+              type="button"
+              className="btn-ghost btn-sm"
+              onClick={() => updateSound({ muted: !sound.muted })}
+              aria-label={sound.muted ? "Unmute sound" : "Mute sound"}
+            >
+              {sound.muted ? "Muted" : "Sound"}
+            </button>
+            <input
+              type="range"
+              min={0}
+              max={1}
+              step={0.05}
+              value={sound.volume}
+              onChange={(e) => updateSound({ volume: Number(e.target.value), muted: false })}
+              className="sound-slider"
+              aria-label="Volume"
+            />
+          </div>
+          {displayName && (
+            <button
+              type="button"
+              className="name-chip"
+              onClick={() => {
+                setNameDraft(displayName);
+                setNameErr("");
+                setEditingName(true);
+              }}
+              title="Change display name"
+            >
+              {displayName}
+            </button>
+          )}
           <span className="conn" data-state={connState}>
             <span className="conn-dot" aria-hidden="true" />
             <span>{statusText}</span>
@@ -635,14 +1092,33 @@ export default function AuctionArenaPage() {
         </div>
       </header>
 
-      {msg && (
-        <div className="feedback" data-kind={msgKind} role="status" aria-live="polite">
-          {msg}
+      {isOffline && (
+        <div className="banner-offline" role="alert">
+          You are offline — actions will resume and sync automatically when your connection returns.
+        </div>
+      )}
+
+      {(msg || kickedMsg) && (
+        <div
+          className="feedback"
+          data-kind={kickedMsg ? "error" : msgKind}
+          role="status"
+          aria-live="polite"
+        >
+          {kickedMsg || msg}
         </div>
       )}
 
       <main>
-        {!state && (
+        {loadingRoom && !state && (
+          <div className="lobby">
+            <div className="skeleton-line" />
+            <div className="skeleton-line short" />
+            <div className="skeleton-line" />
+          </div>
+        )}
+
+        {!state && !loadingRoom && (
           <section className="home">
             <div className="hero">
               <div className="hero-tag">Live Multiplayer Auction</div>
@@ -650,23 +1126,24 @@ export default function AuctionArenaPage() {
                 Build your squad. <span className="accent">Own the auction.</span>
               </h1>
               <p className="hero-sub">
-                Ten franchises compete lot by lot with transactional PostgreSQL bid validation,
-                private Realtime sync, and live clock extensions.
+                Compete with friends anywhere with server-authoritative PostgreSQL bidding, real IPL
+                2027 pre-auction squads, a 1,017-player real Mega pool, live chat, and instant sync.
               </p>
 
               <div className="entry-band">
                 <div className="entry-create">
                   <span className="kicker">Host or Quick Play</span>
                   <div className="entry-opts">
+                    <input
+                      type="text"
+                      className="entry-name-input"
+                      maxLength={30}
+                      placeholder="Lobby name (3-30 chars)"
+                      aria-label="Lobby name"
+                      value={roomNameInput}
+                      onChange={(e) => setRoomNameInput(e.target.value)}
+                    />
                     <div className="seg-group" role="group" aria-label="Auction mode">
-                      <button
-                        type="button"
-                        className="seg-btn"
-                        aria-pressed={mode === "mega"}
-                        onClick={() => setMode("mega")}
-                      >
-                        Mega (Demo)
-                      </button>
                       <button
                         type="button"
                         className="seg-btn"
@@ -674,6 +1151,14 @@ export default function AuctionArenaPage() {
                         onClick={() => setMode("replay_2027")}
                       >
                         IPL 2027 (Real)
+                      </button>
+                      <button
+                        type="button"
+                        className="seg-btn"
+                        aria-pressed={mode === "mega"}
+                        onClick={() => setMode("mega")}
+                      >
+                        Mega (Real 1,017)
                       </button>
                     </div>
                     <div className="seg-group" role="group" aria-label="Room visibility">
@@ -694,46 +1179,62 @@ export default function AuctionArenaPage() {
                         Public
                       </button>
                     </div>
-                    <input
-                      type="text"
-                      className="entry-name-input"
-                      maxLength={24}
-                      placeholder="Your label (optional)"
-                      aria-label="Your display label"
-                      value={hostName}
-                      onChange={(e) => setHostName(e.target.value)}
-                    />
                   </div>
-                  <div className="entry-cta-row">
-                    <button
-                      type="button"
-                      className="btn-primary"
-                      onClick={() => void handleCreate()}
-                      disabled={!ready || busy}
-                    >
-                      Create room
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => void handleQuickPlay()}
-                      disabled={!ready || busy}
-                    >
-                      Quick Play
-                    </button>
+
+                  <div className="entry-opts">
+                    <span className="kicker">Lot timer:</span>
+                    <div className="seg-group" role="group" aria-label="Lot timer seconds">
+                      {ALLOWED_TIMER_OPTIONS.map((sec) => (
+                        <button
+                          key={sec}
+                          type="button"
+                          className="seg-btn num"
+                          aria-pressed={timerSec === sec}
+                          onClick={() => setTimerSec(sec)}
+                        >
+                          {sec}s
+                        </button>
+                      ))}
+                    </div>
+                    <label className="kicker" htmlFor="ext-input">
+                      Extend:
+                    </label>
+                    <input
+                      id="ext-input"
+                      type="number"
+                      min={0}
+                      max={15}
+                      value={extendSec}
+                      onChange={(e) => setExtendSec(Number(e.target.value))}
+                      style={{ width: 68, minHeight: 44 }}
+                    />
                   </div>
 
                   {mode === "mega" ? (
                     <div className="rules-box">
                       <div className="rules-head">
                         <span className="kicker">Custom rules (not official IPL rules)</span>
-                        <button
-                          type="button"
-                          className="btn-ghost"
-                          style={{ minHeight: 36, padding: "0 10px", fontSize: 11 }}
-                          onClick={() => setShowRulesEditor((v) => !v)}
-                        >
-                          {showRulesEditor ? "Hide" : "Edit"}
-                        </button>
+                        <div className="entry-opts">
+                          {(Object.keys(RULE_PRESETS) as RulePresetKey[]).map((key) => (
+                            <button
+                              key={key}
+                              type="button"
+                              className={`seg-btn ${preset === key ? "" : "btn-ghost"}`}
+                              style={{ minHeight: 36, border: "1px solid var(--line-strong)" }}
+                              aria-pressed={preset === key}
+                              onClick={() => applyPreset(key)}
+                            >
+                              {RULE_PRESETS[key].label}
+                            </button>
+                          ))}
+                          <button
+                            type="button"
+                            className="btn-ghost btn-sm"
+                            onClick={() => setShowRulesEditor((v) => !v)}
+                          >
+                            {showRulesEditor ? "Hide" : "Edit"}
+                          </button>
+                        </div>
                       </div>
                       {showRulesEditor && (
                         <div className="rules-grid">
@@ -745,7 +1246,9 @@ export default function AuctionArenaPage() {
                               min={1000}
                               max={50000}
                               value={ruleInputs.purse}
-                              onChange={(e) => updateRule("purse", e.target.value)}
+                              onChange={(e) =>
+                                setRuleInputs((p) => ({ ...p, purse: Number(e.target.value) }))
+                              }
                             />
                           </div>
                           <div className="rule-field">
@@ -756,7 +1259,9 @@ export default function AuctionArenaPage() {
                               min={1}
                               max={30}
                               value={ruleInputs.minSquad}
-                              onChange={(e) => updateRule("minSquad", e.target.value)}
+                              onChange={(e) =>
+                                setRuleInputs((p) => ({ ...p, minSquad: Number(e.target.value) }))
+                              }
                             />
                           </div>
                           <div className="rule-field">
@@ -767,7 +1272,9 @@ export default function AuctionArenaPage() {
                               min={2}
                               max={35}
                               value={ruleInputs.maxSquad}
-                              onChange={(e) => updateRule("maxSquad", e.target.value)}
+                              onChange={(e) =>
+                                setRuleInputs((p) => ({ ...p, maxSquad: Number(e.target.value) }))
+                              }
                             />
                           </div>
                           <div className="rule-field">
@@ -778,84 +1285,64 @@ export default function AuctionArenaPage() {
                               min={0}
                               max={35}
                               value={ruleInputs.maxOverseas}
-                              onChange={(e) => updateRule("maxOverseas", e.target.value)}
+                              onChange={(e) =>
+                                setRuleInputs((p) => ({
+                                  ...p,
+                                  maxOverseas: Number(e.target.value),
+                                }))
+                              }
                             />
                           </div>
                           <div className="rule-field">
-                            <label htmlFor="r-ret">Retentions</label>
-                            <input
-                              id="r-ret"
-                              type="number"
-                              min={0}
-                              max={10}
-                              value={ruleInputs.retentions}
-                              onChange={(e) => updateRule("retentions", e.target.value)}
-                            />
-                          </div>
-                          <div className="rule-field">
-                            <label htmlFor="r-timer">Timer (s)</label>
-                            <input
-                              id="r-timer"
-                              type="number"
-                              min={5}
-                              max={60}
-                              value={ruleInputs.timerSec}
-                              onChange={(e) => updateRule("timerSec", e.target.value)}
-                            />
-                          </div>
-                          <div className="rule-field">
-                            <label htmlFor="r-ext">Extend (s)</label>
-                            <input
-                              id="r-ext"
-                              type="number"
-                              min={0}
-                              max={15}
-                              value={ruleInputs.extendSec}
-                              onChange={(e) => updateRule("extendSec", e.target.value)}
-                            />
-                          </div>
-                          <div className="rule-field">
-                            <label htmlFor="r-i100">Inc &lt;100L</label>
+                            <label htmlFor="r-i100">Inc &lt;1 Cr (L)</label>
                             <input
                               id="r-i100"
                               type="number"
                               min={1}
                               max={200}
                               value={ruleInputs.under100}
-                              onChange={(e) => updateRule("under100", e.target.value)}
+                              onChange={(e) =>
+                                setRuleInputs((p) => ({ ...p, under100: Number(e.target.value) }))
+                              }
                             />
                           </div>
                           <div className="rule-field">
-                            <label htmlFor="r-i200">Inc &lt;200L</label>
+                            <label htmlFor="r-i200">Inc &lt;2 Cr (L)</label>
                             <input
                               id="r-i200"
                               type="number"
                               min={1}
                               max={200}
                               value={ruleInputs.under200}
-                              onChange={(e) => updateRule("under200", e.target.value)}
+                              onChange={(e) =>
+                                setRuleInputs((p) => ({ ...p, under200: Number(e.target.value) }))
+                              }
                             />
                           </div>
                           <div className="rule-field">
-                            <label htmlFor="r-i500">Inc &lt;500L</label>
+                            <label htmlFor="r-i500">Inc &lt;5 Cr (L)</label>
                             <input
                               id="r-i500"
                               type="number"
                               min={1}
                               max={200}
                               value={ruleInputs.under500}
-                              onChange={(e) => updateRule("under500", e.target.value)}
+                              onChange={(e) =>
+                                setRuleInputs((p) => ({ ...p, under500: Number(e.target.value) }))
+                              }
                             />
                           </div>
                           <div className="rule-field">
-                            <label htmlFor="r-iover">Inc 500L+</label>
+                            <label htmlFor="r-iover">Inc 5 Cr+ (L)</label>
                             <input
                               id="r-iover"
                               type="number"
                               min={1}
                               max={200}
                               value={ruleInputs.over500}
-                              onChange={(e) => updateRule("over500", e.target.value)}
+                              onChange={(e) =>
+                                setRuleInputs((p) => ({ ...p, over500: Number(e.target.value) }))
+                              }
                             />
                           </div>
                         </div>
@@ -863,18 +1350,42 @@ export default function AuctionArenaPage() {
                     </div>
                   ) : (
                     <div className="data-note">
-                      <strong>Official IPL 2027 pre-auction state</strong> — all 10 retained/traded
-                      squads (181 players) &amp; all 295 eligible pool players from{" "}
-                      <code>iplt20.com/auction/2027</code>. Ratings &amp; recent form use open
-                      Cricsheet IPL data (ODC-By, 2025/2026 recent window). Zero auction sold prices
-                      are preloaded.
+                      <strong>Official IPL 2027 pre-auction state</strong> — 181 retained/traded
+                      players across all 10 teams &amp; 295 eligible pool players from{" "}
+                      <code>iplt20.com/auction/2027</code>. Stats &amp; 2025/2026 form from
+                      Cricsheet (ODC-By). Zero sold outcomes preloaded.
                     </div>
                   )}
+
+                  <div className="entry-cta-row">
+                    <button
+                      type="button"
+                      className="btn-primary"
+                      onClick={() => void handleCreate()}
+                      disabled={!authReady || busy}
+                    >
+                      Create room
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => void handleQuickPlay()}
+                      disabled={!authReady || busy}
+                    >
+                      Quick Play
+                    </button>
+                  </div>
                 </div>
 
-                <form className="entry-join" onSubmit={(e) => void handleJoinSubmit(e)} noValidate>
+                <form
+                  className="entry-join"
+                  onSubmit={(e) => {
+                    e.preventDefault();
+                    void handleJoinCode(codeInput, false);
+                  }}
+                  noValidate
+                >
                   <label className="kicker" htmlFor="code-input">
-                    Have a 6-digit code?
+                    Have a 6-digit invite code?
                   </label>
                   <div className="join-row">
                     <input
@@ -887,10 +1398,19 @@ export default function AuctionArenaPage() {
                       value={codeInput}
                       onChange={(e) => setCodeInput(e.target.value)}
                     />
-                    <button type="submit" disabled={!ready || busy}>
-                      Join with code
+                    <button type="submit" disabled={!authReady || busy}>
+                      Join
                     </button>
                   </div>
+                  <button
+                    type="button"
+                    className="btn-ghost btn-sm"
+                    style={{ alignSelf: "flex-start" }}
+                    disabled={!authReady || busy}
+                    onClick={() => void handleJoinCode(codeInput, true)}
+                  >
+                    Watch as spectator
+                  </button>
                 </form>
               </div>
             </div>
@@ -902,10 +1422,9 @@ export default function AuctionArenaPage() {
                   <span className="kicker num">{publicRooms.length} open</span>
                   <button
                     type="button"
-                    className="btn-ghost"
-                    style={{ minHeight: 36, padding: "0 10px", fontSize: 11 }}
+                    className="btn-ghost btn-sm"
                     onClick={() => void refreshLobbies()}
-                    disabled={!ready}
+                    disabled={!authReady}
                   >
                     Refresh
                   </button>
@@ -920,16 +1439,20 @@ export default function AuctionArenaPage() {
                   {publicRooms.map((rm) => (
                     <li key={rm.code} className="lobby-row">
                       <span className="lobby-row-code num">{rm.code}</span>
+                      <span className="lobby-row-name">{rm.roomName || `Room ${rm.code}`}</span>
                       <span className="lobby-row-mode">
                         {rm.mode === "replay_2027" ? "IPL 2027" : "Mega"}
                       </span>
-                      <span className="lobby-row-host">Host: {rm.hostName}</span>
+                      <span className="lobby-row-host">
+                        Host: {rm.hostName}
+                        {rm.timerSec ? ` · ${rm.timerSec}s` : ""}
+                      </span>
                       <span className="lobby-row-free num">
                         {rm.free} / {rm.total} free
                       </span>
                       <button
                         type="button"
-                        onClick={() => void handleJoinCode(rm.code)}
+                        onClick={() => void handleJoinCode(rm.code, false)}
                         disabled={busy}
                       >
                         Join
@@ -943,40 +1466,46 @@ export default function AuctionArenaPage() {
             <div className="spec-strip">
               <div className="spec-inner">
                 <div className="spec-cell">
-                  <div className="kicker">Mega default purse</div>
-                  <div className="spec-val is-price num">₹12,000L</div>
+                  <div className="kicker">IPL 2027 pool</div>
+                  <div className="spec-val num">295 + 181 ret.</div>
                 </div>
                 <div className="spec-cell">
-                  <div className="kicker">IPL 2027 total purse</div>
-                  <div className="spec-val is-price num">₹13,000L</div>
+                  <div className="kicker">Mega real pool</div>
+                  <div className="spec-val num">1,017 players</div>
                 </div>
                 <div className="spec-cell">
-                  <div className="kicker">Franchises</div>
-                  <div className="spec-val num">10</div>
+                  <div className="kicker">Money format</div>
+                  <div className="spec-val is-price num">₹85 L / ₹12 Cr</div>
                 </div>
                 <div className="spec-cell">
-                  <div className="kicker">Score weights</div>
+                  <div className="kicker">Ranking weights</div>
                   <div className="spec-val num">20/20/20/25/10/5</div>
                 </div>
               </div>
             </div>
+            <p className="disclaimer" style={{ padding: "12px 16px" }}>
+              Fan project — not affiliated with or endorsed by IPL/BCCI. Historical stats from
+              Cricsheet (ODC-By).
+            </p>
           </section>
         )}
 
         {state?.status === "waiting" && (
           <section className="lobby">
             <div className="lobby-head">
-              <div className="lobby-code-block">
+              <div>
                 <div className="entry-opts">
-                  <span className="kicker">Waiting room · {activeRules.label}</span>
+                  <span className="kicker">{activeRules.label}</span>
                   <span className={`vis-tag ${state.isPrivate === false ? "is-public" : ""}`}>
                     {state.isPrivate === false ? "Public" : "Private"}
                   </span>
                 </div>
+                <h1 className="lobby-title">{state.roomName || `Room ${state.code}`}</h1>
                 <div className="lobby-code-row">
-                  <h1 className="room-code num">{state.code}</h1>
+                  <span className="room-code num">{state.code}</span>
                   <button
                     type="button"
+                    className="btn-sm"
                     onClick={() =>
                       void copyText(state.code, () => {
                         setCopiedCode(true);
@@ -988,6 +1517,7 @@ export default function AuctionArenaPage() {
                   </button>
                   <button
                     type="button"
+                    className="btn-sm"
                     onClick={() =>
                       void copyText(
                         `${window.location.origin}${window.location.pathname}?room=${encodeURIComponent(state.code)}`,
@@ -1003,92 +1533,208 @@ export default function AuctionArenaPage() {
                   {state.isHost && (
                     <button
                       type="button"
-                      className="btn-ghost"
-                      onClick={() => void handleToggleVisibility()}
-                      disabled={busy}
+                      className="btn-ghost btn-sm"
+                      onClick={() =>
+                        void setRoomVisibility(state.code, !(state.isPrivate ?? true)).then((res) => {
+                          if (res.error) showError(res.error);
+                          return refreshState(state.code);
+                        })
+                      }
                     >
                       {state.isPrivate === false ? "Make private" : "Make public"}
                     </button>
                   )}
                 </div>
               </div>
-              <div className="lobby-meta">
-                <span className="kicker">
-                  {state.isHost ? "You are host" : `Host: ${state.hostName || "Host"}`}
-                </span>
-                <div className="lobby-count num">{takenCount} / 10 Franchises</div>
+              <div style={{ textAlign: "right" }}>
+                <div className="kicker">
+                  {Math.round(activeRules.timer / 1000)}s lot · +{Math.round(activeRules.extend / 1000)}s ext
+                </div>
+                <div style={{ fontFamily: "var(--display)", fontSize: 30, fontWeight: 800 }} className="num">
+                  {takenCount} / 10 Franchises
+                </div>
               </div>
             </div>
 
-            <div className="lobby-section-head">
-              <h2>Select your franchise</h2>
-              <span className="kicker">Click an open tile to claim or switch</span>
-            </div>
+            <div className="lobby-layout">
+              <div>
+                <div className="tile-grid">
+                  {state.teams.map((t) => {
+                    const c = teamColor(t.id);
+                    const isTakenOther = t.taken && !t.isMine;
+                    return (
+                      <button
+                        key={t.id}
+                        type="button"
+                        className={`tile ${t.isMine ? "is-mine" : isTakenOther ? "is-taken" : ""}`}
+                        style={{ borderTopColor: c.bg }}
+                        onClick={() =>
+                          void pickTeam(state.code, t.id).then((res) => {
+                            if (res.error) showError(res.error);
+                            return refreshState(state.code);
+                          })
+                        }
+                        disabled={busy || isSpectator || isTakenOther}
+                        aria-pressed={t.isMine}
+                      >
+                        <div className="tile-top">
+                          <TeamBadge id={t.id} size="lg" />
+                          {t.isReady ? (
+                            <span className="tag-ready">Ready</span>
+                          ) : t.isMine ? (
+                            <span className="tag-lead">You</span>
+                          ) : isTakenOther ? (
+                            <span className="kicker">Taken</span>
+                          ) : (
+                            <span className="kicker">Open</span>
+                          )}
+                        </div>
+                        <div style={{ width: "100%" }}>
+                          {t.ownerName && (
+                            <div className="tile-owner">
+                              {t.ownerName}
+                              {t.ownerId === state.hostId ? " (Host)" : ""}
+                            </div>
+                          )}
+                          <div className="tile-purse num">{formatMoney(t.purse)}</div>
+                          <div className="tile-sub num">
+                            {t.squad.length} / {activeRules.maxSquad} players
+                          </div>
+                        </div>
+                      </button>
+                    );
+                  })}
+                </div>
 
-            <div className="tile-grid">
-              {state.teams.map((t) => {
-                const c = teamColor(t.id);
-                const isTakenOther = t.taken && !t.isMine;
-                const statusLabel = t.isMine ? "Your pick" : isTakenOther ? "Taken" : "Open";
-                return (
-                  <button
-                    key={t.id}
-                    type="button"
-                    className={`tile ${t.isMine ? "is-mine" : isTakenOther ? "is-taken" : ""}`}
-                    style={{ borderTopColor: c.bg }}
-                    onClick={() => void handlePick(t.id)}
-                    disabled={busy || isTakenOther}
-                    aria-pressed={t.isMine}
-                  >
-                    <div className="tile-top">
-                      <TeamBadge id={t.id} size="lg" />
-                      <span className="tile-status">{statusLabel}</span>
-                    </div>
-                    <div className="tile-bottom">
-                      <div className="tile-purse num">{fmtL(t.purse)}</div>
-                      <div className="tile-sub num">
-                        {t.squad.length} / {activeRules.maxSquad} players
-                      </div>
-                    </div>
-                  </button>
-                );
-              })}
-            </div>
-
-            <div className="lobby-actions">
-              {state.isHost ? (
-                <>
-                  <span className="kicker">
-                    {takenCount < 2
-                      ? "Need at least 2 franchises to start"
-                      : "Ready to open Lot 1"}
-                  </span>
-                  <div className="entry-cta-row">
-                    <button type="button" className="btn-ghost" onClick={handleLeave} disabled={busy}>
+                <div className="lobby-actions">
+                  <div className="entry-opts">
+                    {!isSpectator && mineTeam && (
+                      <button
+                        type="button"
+                        className={state.myReady ? "btn-ghost" : "btn-primary"}
+                        onClick={() =>
+                          void setReady(state.code, !state.myReady).then((res) => {
+                            if (res.error) showError(res.error);
+                            return refreshState(state.code);
+                          })
+                        }
+                        disabled={busy}
+                      >
+                        {state.myReady ? "Cancel ready" : "Ready up"}
+                      </button>
+                    )}
+                    <button type="button" className="btn-ghost" onClick={() => void handleLeave()}>
                       Exit room
                     </button>
-                    <button
-                      type="button"
-                      className="btn-primary"
-                      onClick={() => void handleStart()}
-                      disabled={busy || takenCount < 2}
-                    >
-                      Start auction
-                    </button>
                   </div>
-                </>
-              ) : (
-                <>
-                  <span className="kicker">
-                    {mineTeam
-                      ? `Picked ${mineTeam.id} · Waiting for host to start`
-                      : "Pick a franchise to enter the auction"}
-                  </span>
-                  <button type="button" className="btn-ghost" onClick={handleLeave} disabled={busy}>
-                    Exit room
-                  </button>
-                </>
-              )}
+                  {state.isHost ? (
+                    <div className="entry-opts">
+                      <span className="kicker">
+                        {takenCount < 2
+                          ? "Need 2+ franchises"
+                          : !allSeatedReady
+                            ? "Waiting for all players ready"
+                            : "All ready!"}
+                      </span>
+                      <button
+                        type="button"
+                        className="btn-primary"
+                        onClick={() =>
+                          void startAuction(state.code).then((res) => {
+                            if (res.error) showError(res.error);
+                            return refreshState(state.code);
+                          })
+                        }
+                        disabled={busy || !allSeatedReady}
+                      >
+                        Start auction
+                      </button>
+                    </div>
+                  ) : (
+                    <span className="kicker">
+                      {isSpectator
+                        ? "Spectating (watch only)"
+                        : "Waiting for host to start once everyone is ready"}
+                    </span>
+                  )}
+                </div>
+
+                <div className="members-strip">
+                  <div className="kicker">Seated members ({state.members?.length ?? 0})</div>
+                  <ul className="member-list">
+                    {(state.members ?? []).map((m) => (
+                      <li key={m.userId} className="member-row">
+                        <div className="entry-opts">
+                          <strong>{m.displayName}</strong>
+                          {m.isHost && <span className="tag-host">Host</span>}
+                          {m.teamId && <TeamBadge id={m.teamId} size="sm" />}
+                          {m.isReady && <span className="tag-ready">Ready</span>}
+                        </div>
+                        {state.isHost && m.userId !== userId && (
+                          <div className="entry-opts">
+                            <button
+                              type="button"
+                              className="btn-ghost btn-sm"
+                              onClick={() =>
+                                void transferHost(state.code, m.userId).then((res) => {
+                                  if (res.error) showError(res.error);
+                                  return refreshState(state.code);
+                                })
+                              }
+                            >
+                              Make host
+                            </button>
+                            <button
+                              type="button"
+                              className="btn-danger btn-sm"
+                              onClick={() => void handleKick(m.userId, m.displayName)}
+                            >
+                              Kick
+                            </button>
+                          </div>
+                        )}
+                      </li>
+                    ))}
+                  </ul>
+                  {(state.spectators?.length ?? 0) > 0 && (
+                    <>
+                      <div className="kicker" style={{ marginTop: 12 }}>
+                        Spectators ({state.spectators?.length ?? 0})
+                      </div>
+                      <ul className="member-list">
+                        {(state.spectators ?? []).map((sp) => (
+                          <li key={sp.userId} className="member-row">
+                            <span>{sp.displayName}</span>
+                            {state.isHost && (
+                              <button
+                                type="button"
+                                className="btn-danger btn-sm"
+                                onClick={() => void handleKick(sp.userId, sp.displayName)}
+                              >
+                                Kick
+                              </button>
+                            )}
+                          </li>
+                        ))}
+                      </ul>
+                    </>
+                  )}
+                </div>
+              </div>
+
+              <div className="rules-box" style={{ padding: 0, marginTop: 0 }}>
+                <div className="col-head">
+                  <h2>Lobby Chat</h2>
+                  <span className="kicker">Last 100</span>
+                </div>
+                <ChatPanel
+                  messages={messages}
+                  onSend={handleSendChat}
+                  onReact={handleReact}
+                  myUserId={userId}
+                  showReactions={false}
+                />
+              </div>
             </div>
           </section>
         )}
@@ -1096,15 +1742,21 @@ export default function AuctionArenaPage() {
         {state?.status === "live" && (
           <section>
             <div className="ticker">
-              <span className="live-pill">Live</span>
+              <span className={`live-pill ${state.isPaused ? "is-paused" : ""}`}>
+                {state.isPaused ? "Paused" : "Live"}
+              </span>
               <span className="ticker-lot num">
                 Lot {state.lot + 1} / {state.total}
               </span>
+              {state.currentSet && (
+                <>
+                  <span className="ticker-sep" aria-hidden="true" />
+                  <span className="ticker-set">{state.currentSet.name}</span>
+                </>
+              )}
               <span className="ticker-sep" aria-hidden="true" />
-              <span
-                className={`ticker-last ${state.last?.startsWith("SOLD:") ? "is-sold" : ""}`}
-              >
-                {state.last || "Opening lot on the block"}
+              <span className={`ticker-last ${state.last?.startsWith("SOLD:") ? "is-sold" : ""}`}>
+                {state.last || state.roomName || "Opening lot"}
               </span>
             </div>
 
@@ -1113,8 +1765,8 @@ export default function AuctionArenaPage() {
                 type="button"
                 className="tab-btn"
                 role="tab"
-                aria-selected={activeTab === "auction"}
-                onClick={() => setActiveTab("auction")}
+                aria-selected={mobileTab === "auction"}
+                onClick={() => setMobileTab("auction")}
               >
                 Auction
               </button>
@@ -1122,8 +1774,8 @@ export default function AuctionArenaPage() {
                 type="button"
                 className="tab-btn"
                 role="tab"
-                aria-selected={activeTab === "teams"}
-                onClick={() => setActiveTab("teams")}
+                aria-selected={mobileTab === "teams"}
+                onClick={() => setMobileTab("teams")}
               >
                 Teams
               </button>
@@ -1131,28 +1783,41 @@ export default function AuctionArenaPage() {
                 type="button"
                 className="tab-btn"
                 role="tab"
-                aria-selected={activeTab === "squad"}
-                onClick={() => setActiveTab("squad")}
+                aria-selected={mobileTab === "squad"}
+                onClick={() => setMobileTab("squad")}
               >
-                My Squad{mineTeam ? ` (${mineTeam.squad.length})` : ""}
+                Squad{mineTeam ? ` (${mineTeam.squad.length})` : ""}
+              </button>
+              <button
+                type="button"
+                className="tab-btn"
+                role="tab"
+                aria-selected={mobileTab === "chat"}
+                onClick={() => {
+                  setMobileTab("chat");
+                  setUnreadChat(0);
+                }}
+              >
+                Chat{unreadChat > 0 && <span className="unread-dot">{unreadChat}</span>}
               </button>
             </div>
 
-            <div className="arena" data-tab={activeTab}>
+            <div className="arena" data-tab={mobileTab}>
               <aside className="col col-teams" aria-label="Franchise purses">
                 <div className="col-head">
                   <h2>Teams</h2>
-                  <span className="kicker">10 Franchises</span>
+                  <span className="kicker">{takenCount} active</span>
                 </div>
                 <ul className="team-list">
                   {state.teams.map((t) => {
                     const c = teamColor(t.id);
                     const isLead = t.id === state.leader;
+                    const isOut = optedOutSet.has(t.id);
                     const osCount = t.squad.filter((x) => x.overseas).length;
                     return (
                       <li
                         key={t.id}
-                        className={`team-row ${isLead ? "is-leader" : ""} ${t.isMine ? "is-mine" : ""}`}
+                        className={`team-row ${isLead ? "is-leader" : ""} ${t.isMine ? "is-mine" : ""} ${isOut ? "is-out" : ""}`}
                         style={{ borderLeftColor: c.bg }}
                       >
                         <div className="team-row-left">
@@ -1160,15 +1825,29 @@ export default function AuctionArenaPage() {
                           <div className="team-row-meta">
                             <div className="team-row-tags">
                               {isLead && <span className="tag-lead">Lead</span>}
-                              {t.isMine && <span className="tag-you">You</span>}
-                              {!isLead && !t.isMine && <span>{t.taken ? "Active" : "Open"}</span>}
+                              {isOut && <span className="tag-out">Out</span>}
+                              {t.ownerId === state.hostId && <span className="tag-host">Host</span>}
+                              {t.ownerName && <span>{t.ownerName}</span>}
+                              {!t.taken && <span>Unclaimed</span>}
                             </div>
                             <div className="team-row-counts num">
                               {t.squad.length}/{activeRules.maxSquad} · {osCount} OS
                             </div>
                           </div>
                         </div>
-                        <div className="team-row-purse num">{fmtL(t.purse)}</div>
+                        <div className="team-row-right">
+                          <div className="team-row-purse num">{formatMoney(t.purse)}</div>
+                          {state.isHost && t.taken && t.ownerId && t.ownerId !== userId && (
+                            <button
+                              type="button"
+                              className="btn-danger btn-sm team-kick-btn"
+                              onClick={() => void handleKick(t.ownerId!, t.ownerName || t.id)}
+                              aria-label={`Kick ${t.ownerName || t.id}`}
+                            >
+                              Kick
+                            </button>
+                          )}
+                        </div>
                       </li>
                     );
                   })}
@@ -1185,6 +1864,14 @@ export default function AuctionArenaPage() {
                   </div>
                 )}
 
+                <div className="float-reactions" aria-hidden="true">
+                  {floatingReactions.map((r) => (
+                    <span key={r.id} className="float-emoji">
+                      {r.symbol}
+                    </span>
+                  ))}
+                </div>
+
                 <div className="stage-player">
                   {state.player && (
                     <>
@@ -1193,28 +1880,37 @@ export default function AuctionArenaPage() {
                         <span className="player-flag">
                           {state.player.nationality || (state.player.overseas ? "Overseas" : "Indian")}
                         </span>
-                        <span className="player-flag num">Lot #{state.lot + 1}</span>
+                        {state.player.age && (
+                          <span className="player-flag num">Age {state.player.age}</span>
+                        )}
+                        {isPlayerStarred && <span className="tag-star">Shortlisted</span>}
                       </div>
-                      <h1 className="player-name">{state.player.name}</h1>
+                      <div className="player-name-row">
+                        <h1 className={`player-name ${isPlayerStarred ? "is-starred" : ""}`}>
+                          {state.player.name}
+                        </h1>
+                        <button
+                          type="button"
+                          className={`btn-sm ${isPlayerStarred ? "btn-primary" : "btn-ghost"}`}
+                          onClick={() => toggleShortlist(state.player!.id)}
+                          aria-pressed={isPlayerStarred}
+                        >
+                          {isPlayerStarred ? "Starred" : "Star"}
+                        </button>
+                      </div>
                       <div className="player-specs">
                         <div className="player-spec">
                           <span className="kicker">Base price</span>
                           <span className="player-spec-val is-price num">
-                            {fmtL(state.player.base)}
+                            {formatMoney(state.player.base)}
                           </span>
                         </div>
                         <div className="player-spec">
-                          <span className="kicker">
-                            {state.player.rating === null
-                              ? "Stats rating"
-                              : state.player.verified
-                                ? "Role rating"
-                                : "Demo rating"}
-                          </span>
+                          <span className="kicker">Role rating</span>
                           <span className="player-spec-val num">
                             {state.player.rating === null
                               ? "No stats"
-                              : `${state.player.rating}${typeof state.player.confidence === "number" && state.player.verified ? ` (${Math.round(state.player.confidence * 100)}%)` : ""}`}
+                              : `${state.player.rating}${typeof state.player.confidence === "number" ? ` (${Math.round(state.player.confidence * 100)}%)` : ""}`}
                           </span>
                         </div>
                         {typeof state.player.stats?.recentFormIndex === "number" && (
@@ -1226,6 +1922,18 @@ export default function AuctionArenaPage() {
                           </div>
                         )}
                       </div>
+                      {state.player.stats && (
+                        <div className="stats-line num">
+                          {state.player.stats.matches ?? 0} IPL matches
+                          {typeof state.player.stats.runs === "number"
+                            ? ` · ${state.player.stats.runs} runs (SR ${state.player.stats.strikeRate ?? "-"})`
+                            : ""}
+                          {typeof state.player.stats.wickets === "number" &&
+                          state.player.stats.wickets > 0
+                            ? ` · ${state.player.stats.wickets} wkts (Eco ${state.player.stats.economy ?? "-"})`
+                            : ""}
+                        </div>
+                      )}
                     </>
                   )}
                 </div>
@@ -1237,13 +1945,18 @@ export default function AuctionArenaPage() {
                       key={`bid-${state.lot}-${pulseKey}`}
                       className={`bid-price ${pulseKey > 0 ? "is-pulse" : ""}`}
                     >
-                      {fmtL(currentPrice)}
+                      {formatMoney(currentPrice)}
                     </div>
                     <div className="leader-strip">
                       {state.leader ? (
                         <>
                           <TeamBadge id={state.leader} />
-                          <span className="leader-value is-active">{state.leader} leads</span>
+                          <span className="leader-value is-active">
+                            {state.leader} leads
+                            {state.teams.find((t) => t.id === state.leader)?.ownerName
+                              ? ` · ${state.teams.find((t) => t.id === state.leader)?.ownerName}`
+                              : ""}
+                          </span>
                         </>
                       ) : (
                         <span className="leader-value">No bids yet</span>
@@ -1268,297 +1981,377 @@ export default function AuctionArenaPage() {
                       <div className="clock-num" ref={clockNumRef}>
                         {Math.ceil(activeRules.timer / 1000)}
                       </div>
-                      <div className="clock-unit">sec</div>
+                      <div className="clock-unit">{state.isPaused ? "paused" : "sec"}</div>
                     </div>
                   </div>
                 </div>
 
                 <div className="stage-actions">
-                  <button
-                    type="button"
-                    className="btn-primary bid-btn-desktop"
-                    onClick={() => void handleBid()}
-                    disabled={busy || !mineTeam || isLeaderMine || timerExpired}
-                  >
-                    {!mineTeam
-                      ? "No franchise selected"
-                      : isLeaderMine
-                        ? "You hold the highest bid"
-                        : timerExpired
-                          ? "Closing lot..."
-                          : `Bid ${fmtL(state.next)}`}
-                  </button>
+                  <div className="bid-btn-row">
+                    <button
+                      type="button"
+                      className="btn-primary bid-btn-desktop"
+                      onClick={() => void handleBid()}
+                      disabled={!canBid}
+                    >
+                      {isSpectator
+                        ? "Spectating (watch only)"
+                        : !mineTeam
+                          ? "No franchise selected"
+                          : state.isPaused
+                            ? "Auction paused"
+                            : isMyTeamOptedOut
+                              ? "Opted out for this lot"
+                              : isLeaderMine
+                                ? "You hold the highest bid"
+                                : timerExpired
+                                  ? "Closing lot..."
+                                  : `Bid ${formatMoney(state.next)}`}
+                    </button>
+                    <button
+                      type="button"
+                      className="pass-btn"
+                      onClick={() => void handlePass()}
+                      disabled={
+                        busy ||
+                        isSpectator ||
+                        !mineTeam ||
+                        state.isPaused ||
+                        isLeaderMine ||
+                        isMyTeamOptedOut
+                      }
+                    >
+                      {isMyTeamOptedOut ? "Opted out" : "Not interested"}
+                    </button>
+                  </div>
+
                   <div className="stage-action-meta">
                     <span className="num">
-                      {mineTeam ? `Your purse: ${fmtL(mineTeam.purse)}` : "Spectating"}
-                      {state.leader ? ` · Next increment ${fmtL(state.next - state.bid)}` : ""}
+                      {squadNeeds
+                        ? `Purse: ${formatMoney(mineTeam!.purse)} · Max safe bid: ${formatMoney(squadNeeds.maxAffordableBid)}`
+                        : "Spectating"}
                     </span>
                     {state.isHost && (
-                      <button
-                        type="button"
-                        className="btn-danger"
-                        onClick={() => void handleEndClick()}
-                        disabled={busy}
-                      >
-                        {confirmEnd ? "Confirm end auction" : "End auction"}
-                      </button>
+                      <div className="entry-opts">
+                        <button
+                          type="button"
+                          className="btn-ghost btn-sm"
+                          onClick={() =>
+                            void (state.isPaused
+                              ? resumeAuction(state.code)
+                              : pauseAuction(state.code)
+                            ).then((res) => {
+                              if (res.error) showError(res.error);
+                              return refreshState(state.code);
+                            })
+                          }
+                        >
+                          {state.isPaused ? "Resume" : "Pause"}
+                        </button>
+                        <button
+                          type="button"
+                          className="btn-ghost btn-sm"
+                          onClick={() =>
+                            void skipLot(state.code).then((res) => {
+                              if (res.error) showError(res.error);
+                              return refreshState(state.code);
+                            })
+                          }
+                        >
+                          Skip lot
+                        </button>
+                        <button
+                          type="button"
+                          className="btn-danger btn-sm"
+                          onClick={() => {
+                            if (!confirmEnd) {
+                              setConfirmEnd(true);
+                              if (confirmTimerRef.current)
+                                window.clearTimeout(confirmTimerRef.current);
+                              confirmTimerRef.current = window.setTimeout(
+                                () => setConfirmEnd(false),
+                                3500
+                              );
+                            } else {
+                              setConfirmEnd(false);
+                              void endAuction(state.code).then((res) => {
+                                if (res.error) showError(res.error);
+                                return refreshState(state.code);
+                              });
+                            }
+                          }}
+                        >
+                          {confirmEnd ? "Confirm end" : "End auction"}
+                        </button>
+                      </div>
                     )}
                   </div>
-                </div>
-              </div>
 
-              <aside className="col col-squad" aria-label="My squad">
-                <div className="col-head">
-                  <h2>My Squad</h2>
-                  {mineTeam && <TeamBadge id={mineTeam.id} size="sm" />}
-                </div>
-                {!mineTeam ? (
-                  <p className="empty-note">
-                    Pick a franchise in the lobby to track your purse and buys.
-                  </p>
-                ) : (
-                  <>
-                    <div className="squad-summary">
-                      <div className="squad-team-head">
-                        <span className="kicker">Remaining purse</span>
-                        <div className="squad-purse num">{fmtL(mineTeam.purse)}</div>
-                      </div>
-                      <div className="squad-stats-row">
-                        <div className="squad-stat">
-                          <div className="kicker">Squad</div>
-                          <div className="squad-stat-val num">
-                            {mineTeam.squad.length} / {activeRules.maxSquad}
-                          </div>
-                        </div>
-                        <div className="squad-stat">
-                          <div className="kicker">Overseas</div>
-                          <div className="squad-stat-val num">
-                            {mineTeam.squad.filter((x) => x.overseas).length} /{" "}
-                            {activeRules.maxOverseas}
-                          </div>
-                        </div>
-                      </div>
-                      <div className="role-counts">
-                        {(["BAT", "BOWL", "AR", "WK"] as const).map((role) => (
-                          <div key={role} className="role-count-cell">
-                            <strong className="num">
-                              {mineTeam.squad.filter((x) => x.role === role).length}
-                            </strong>
-                            {role}
-                          </div>
+                  {(state.lotBids?.length ?? 0) > 0 && (
+                    <div className="lot-bids">
+                      <span className="kicker">Current lot bid history</span>
+                      <div className="lot-bids-list">
+                        {(state.lotBids ?? []).slice(0, 6).map((b) => (
+                          <span key={b.id} className="lot-bid-chip num">
+                            {b.teamId}: {formatMoney(b.amount)}
+                          </span>
                         ))}
                       </div>
                     </div>
-                    {mineTeam.squad.length === 0 ? (
-                      <p className="empty-note">
-                        No players bought yet. Stay inside your ₹
-                        {activeRules.minSquad * activeRules.minBase}L minimum reserve rule.
-                      </p>
-                    ) : (
+                  )}
+                </div>
+              </div>
+
+              <aside className="col col-right" data-rtab={rightTab} aria-label="Squad, chat, and sets">
+                <div className="right-tabs" role="tablist" aria-label="Right panel tabs">
+                  <button
+                    type="button"
+                    className="tab-btn"
+                    role="tab"
+                    aria-selected={rightTab === "squad"}
+                    onClick={() => setRightTab("squad")}
+                  >
+                    Squad
+                  </button>
+                  <button
+                    type="button"
+                    className="tab-btn"
+                    role="tab"
+                    aria-selected={rightTab === "chat"}
+                    onClick={() => {
+                      setRightTab("chat");
+                      setUnreadChat(0);
+                    }}
+                  >
+                    Chat{unreadChat > 0 && <span className="unread-dot">{unreadChat}</span>}
+                  </button>
+                  <button
+                    type="button"
+                    className="tab-btn"
+                    role="tab"
+                    aria-selected={rightTab === "sets"}
+                    onClick={() => setRightTab("sets")}
+                  >
+                    Sets/Log
+                  </button>
+                </div>
+
+                <div className="rpanel rpanel-chat">
+                  <ChatPanel
+                    messages={messages}
+                    onSend={handleSendChat}
+                    onReact={handleReact}
+                    myUserId={userId}
+                  />
+                </div>
+
+                <div className="rpanel rpanel-sets">
+                  <div className="sets-panel">
+                    <div className="lobbies-head" style={{ paddingBottom: 6 }}>
+                      <span className="kicker">Upcoming sets</span>
+                      <select
+                        aria-label="Filter sets by role"
+                        value={setFilter}
+                        onChange={(e) => setSetFilter(e.target.value)}
+                        style={{ minHeight: 36, fontSize: 12 }}
+                      >
+                        <option value="ALL">All</option>
+                        <option value="BAT">BAT</option>
+                        <option value="WK">WK</option>
+                        <option value="AR">AR</option>
+                        <option value="BOWL">BOWL</option>
+                      </select>
+                    </div>
+                    <div style={{ maxHeight: 210, overflowY: "auto" }}>
+                      {upcomingSets.slice(0, 12).map((s) => (
+                        <div
+                          key={s.name}
+                          className={`set-chip ${state.currentSet?.name === s.name ? "is-current" : ""}`}
+                        >
+                          <span>{s.name}</span>
+                          <span className="num">{s.count} players</span>
+                        </div>
+                      ))}
+                    </div>
+
+                    <div className="lobbies-head" style={{ paddingTop: 10, paddingBottom: 6 }}>
+                      <span className="kicker">Sales log</span>
+                      <select
+                        aria-label="Filter sales log by team"
+                        value={salesFilter}
+                        onChange={(e) => setSalesFilter(e.target.value)}
+                        style={{ minHeight: 36, fontSize: 12 }}
+                      >
+                        <option value="ALL">All</option>
+                        {state.teams.map((t) => (
+                          <option key={t.id} value={t.id}>
+                            {t.id}
+                          </option>
+                        ))}
+                      </select>
+                    </div>
+                    <div style={{ maxHeight: 220, overflowY: "auto" }}>
+                      {filteredSales.length === 0 ? (
+                        <p className="empty-note" style={{ padding: "8px 0" }}>
+                          No sales recorded yet.
+                        </p>
+                      ) : (
+                        filteredSales.map((sl) => (
+                          <div key={sl.playerId} className="set-chip">
+                            <span>
+                              {sl.playerName} ({sl.teamId})
+                            </span>
+                            <span className="num" style={{ color: "var(--gold)", fontWeight: 800 }}>
+                              {formatMoney(sl.price)}
+                            </span>
+                          </div>
+                        ))
+                      )}
+                    </div>
+                  </div>
+                </div>
+
+                <div className="rpanel rpanel-squad">
+                  {!mineTeam || !squadNeeds ? (
+                    <p className="empty-note">Spectating or no franchise picked.</p>
+                  ) : (
+                    <>
+                      <div className="squad-summary">
+                        <div className="squad-team-head">
+                          <div>
+                            <div className="kicker">Remaining purse</div>
+                            <div className="squad-purse num">{formatMoney(mineTeam.purse)}</div>
+                          </div>
+                          <TeamBadge id={mineTeam.id} size="sm" />
+                        </div>
+                        <div>
+                          <div className="kicker num">
+                            Max safe bid: {formatMoney(squadNeeds.maxAffordableBid)}
+                          </div>
+                          <div className="safety-meter" aria-hidden="true">
+                            <div
+                              className="safety-fill"
+                              style={{ width: `${squadNeeds.safetyPct.toFixed(1)}%` }}
+                            />
+                          </div>
+                        </div>
+                        <div className="squad-stats-row">
+                          <div className="squad-stat">
+                            <div className="kicker">Squad</div>
+                            <div className="squad-stat-val num">
+                              {squadNeeds.total} / {squadNeeds.maxSquad}
+                            </div>
+                          </div>
+                          <div className="squad-stat">
+                            <div className="kicker">OS left</div>
+                            <div className="squad-stat-val num">{squadNeeds.overseasLeft}</div>
+                          </div>
+                        </div>
+                        <div className="role-counts">
+                          {(["BAT", "BOWL", "AR", "WK"] as const).map((r) => (
+                            <div key={r} className="role-count-cell">
+                              <strong className="num">{squadNeeds.roleCounts[r]}</strong>
+                              {r}
+                            </div>
+                          ))}
+                        </div>
+                        {squadNeeds.warnings.length > 0 && (
+                          <ul className="needs-list">
+                            {squadNeeds.warnings.slice(0, 3).map((w) => (
+                              <li key={w} className="needs-item">
+                                {w}
+                              </li>
+                            ))}
+                          </ul>
+                        )}
+                      </div>
                       <ul className="squad-list">
                         {mineTeam.squad.map((x) => (
                           <li key={x.id} className="squad-item">
                             <div>
                               <div className="squad-item-name">{x.name}</div>
                               <div className="squad-item-meta">
-                                {x.role} · {x.overseas ? "Overseas" : "Indian"}
+                                {x.role} · {x.overseas ? "OS" : "IND"}
                                 {x.isRetained ? " · Retained" : ""}
                               </div>
                             </div>
-                            <div className="squad-item-price num">{fmtL(x.price)}</div>
+                            <div className="squad-item-price num">{formatMoney(x.price)}</div>
                           </li>
                         ))}
                       </ul>
-                    )}
-                  </>
-                )}
+                    </>
+                  )}
+                </div>
               </aside>
             </div>
           </section>
         )}
 
-        {state?.status === "done" && state.results && (
-          <section className="results">
-            <div className="results-head">
-              <div>
-                <span className="kicker">Room {state.code} · Auction complete</span>
-                <h1>Final standings</h1>
-              </div>
-              <div className="results-actions">
-                <button
-                  type="button"
-                  className="btn-primary"
-                  onClick={() => void handleCreate()}
-                  disabled={busy}
-                >
-                  New room
-                </button>
-                <button type="button" className="btn-ghost" onClick={handleLeave}>
-                  Home
-                </button>
-              </div>
-            </div>
-
-            <div className="podium">
-              {resultsList.slice(0, 3).map((r, i) => {
-                const podClass = i === 0 ? "is-first" : i === 1 ? "is-second" : "is-third";
-                const c = teamColor(r.id);
-                return (
-                  <article
-                    key={r.id}
-                    className={`pod-step ${podClass}`}
-                    style={i === 0 ? undefined : { borderTopColor: c.bg }}
-                  >
-                    <div className="pod-rank-row">
-                      <span className="pod-rank num">#{i + 1}</span>
-                      {i === 0 && <span className="pod-winner-tag">Winner</span>}
-                    </div>
-                    <div>
-                      <TeamBadge id={r.id} size="lg" />
-                    </div>
-                    <div>
-                      <div className="kicker">Total score</div>
-                      <div className="pod-score num">{r.score}</div>
-                    </div>
-                    <div className="pod-metrics num">
-                      <span>
-                        BAT <strong>{r.batting}</strong>
-                      </span>
-                      <span>
-                        BOWL <strong>{r.bowling}</strong>
-                      </span>
-                      <span>
-                        FORM <strong>{r.recentForm ?? "-"}</strong>
-                      </span>
-                      <span>
-                        BAL <strong>{r.balance}</strong>
-                      </span>
-                      <span>
-                        DEP <strong>{r.depth}</strong>
-                      </span>
-                      <span>
-                        VAL <strong>{r.value ?? "-"}</strong>
-                      </span>
-                    </div>
-                    <div className="kicker num">
-                      Conf: {r.confidence ?? 100}% · Purse left: {fmtL(r.purse)}
-                    </div>
-                  </article>
-                );
-              })}
-            </div>
-
-            {awardsList.length > 0 && (
-              <>
-                <h2 className="ranking-title">Awards</h2>
-                <div className="awards-grid">
-                  {awardsList.map((a) => (
-                    <article key={a.key} className="award-cell">
-                      <div className="award-head">
-                        <span className="kicker">{a.title}</span>
-                        {a.teamId ? <TeamBadge id={a.teamId} size="sm" /> : <span className="kicker">N/A</span>}
-                      </div>
-                      <div className="award-detail">{a.detail}</div>
-                    </article>
-                  ))}
-                </div>
-              </>
-            )}
-
-            <h2 className="ranking-title">Full ranking</h2>
-            <div className="rank-list" role="table" aria-label="Full franchise ranking">
-              <div className="rank-row is-head" role="row">
-                <div>Rk</div>
-                <div>Team</div>
-                <div>Score</div>
-                <div className="col-hide-sm" style={{ textAlign: "right" }}>Bat</div>
-                <div className="col-hide-sm" style={{ textAlign: "right" }}>Bowl</div>
-                <div className="col-hide-sm" style={{ textAlign: "right" }}>Form</div>
-                <div className="col-hide-sm" style={{ textAlign: "right" }}>Bal</div>
-                <div className="col-hide-sm" style={{ textAlign: "right" }}>Dep</div>
-                <div className="col-hide-sm" style={{ textAlign: "right" }}>Val</div>
-                <div className="col-hide-sm" style={{ textAlign: "right" }}>Conf</div>
-                <div style={{ textAlign: "right" }}>Purse</div>
-              </div>
-              {resultsList.map((r, i) => {
-                const pct = Math.max(0, Math.min(100, (Number(r.score) / maxScore) * 100));
-                return (
-                  <div key={r.id} className={`rank-row ${i === 0 ? "is-winner" : ""}`}>
-                    <div className="rank-pos num">{i + 1}</div>
-                    <div>
-                      <TeamBadge id={r.id} size="sm" />
-                    </div>
-                    <div className="rank-score-cell">
-                      <div className="rank-score-top">
-                        <span className="rank-score-num num">{r.score}</span>
-                        <span className="kicker">pts</span>
-                      </div>
-                      <div className="bar-track" aria-hidden="true">
-                        <div className="bar-fill" style={{ width: `${pct.toFixed(1)}%` }} />
-                      </div>
-                    </div>
-                    <div className="rank-sub num col-hide-sm">{r.batting}</div>
-                    <div className="rank-sub num col-hide-sm">{r.bowling}</div>
-                    <div className="rank-sub num col-hide-sm">{r.recentForm ?? "-"}</div>
-                    <div className="rank-sub num col-hide-sm">{r.balance}</div>
-                    <div className="rank-sub num col-hide-sm">{r.depth}</div>
-                    <div className="rank-sub num col-hide-sm">{r.value ?? "-"}</div>
-                    <div className="rank-sub num col-hide-sm">{r.confidence ?? 100}%</div>
-                    <div className="rank-purse num">{fmtL(r.purse)}</div>
-                    {r.explanation && r.explanation.length > 0 && (
-                      <div className="rank-explain">{r.explanation.join(" · ")}</div>
-                    )}
-                  </div>
-                );
-              })}
-            </div>
-
-            {mineTeam && mineTeam.squad.length > 0 && (
-              <div className="results-squad">
-                <h2>
-                  Your squad ({mineTeam.id} · {mineTeam.squad.length} players)
-                </h2>
-                <ul className="results-squad-grid">
-                  {mineTeam.squad.map((x) => (
-                    <li key={x.id}>
-                      <div>
-                        <div className="squad-item-name">{x.name}</div>
-                        <div className="squad-item-meta">
-                          {x.role} · {x.overseas ? "OS" : "IND"}
-                        </div>
-                      </div>
-                      <span className="squad-item-price num">{fmtL(x.price)}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            )}
-          </section>
+        {state?.status === "done" && (
+          <ResultsView
+            code={state.code}
+            roomName={state.roomName || `Room ${state.code}`}
+            modeLabel={activeRules.label}
+            rules={activeRules}
+            results={state.results || []}
+            unclaimedResults={state.unclaimedResults || []}
+            awards={state.awards || []}
+            teams={state.teams}
+            salesLog={state.salesLog || []}
+            mineTeamId={state.mine}
+            isHost={state.isHost}
+            rematchCode={state.rematchCode}
+            onRematch={() => void handleRematch()}
+            onJoinRematch={(c) => void handleJoinCode(c, false)}
+            onNewRoom={() => void handleLeave()}
+            onHome={() => void handleLeave()}
+            busy={busy}
+          />
         )}
       </main>
 
-      {state?.status === "live" && mineTeam && (
+      {state?.status === "live" && mineTeam && !isSpectator && (
         <div className="dock">
           <div className="dock-info">
-            <div className="dock-price num">{fmtL(currentPrice)}</div>
+            <div className="dock-price num">{formatMoney(currentPrice)}</div>
             <div className="dock-sub num" ref={dockSubRef}>
               --
             </div>
           </div>
           <button
             type="button"
+            className="dock-pass"
+            onClick={() => void handlePass()}
+            disabled={busy || state.isPaused || isLeaderMine || isMyTeamOptedOut}
+          >
+            {isMyTeamOptedOut ? "Out" : "Pass"}
+          </button>
+          <button
+            type="button"
             className="btn-primary dock-btn"
             onClick={() => void handleBid()}
-            disabled={busy || isLeaderMine || timerExpired}
+            disabled={!canBid}
           >
-            {isLeaderMine
-              ? "Highest bid"
-              : timerExpired
-                ? "Closing..."
-                : `Bid ${fmtL(state.next)}`}
+            {state.isPaused
+              ? "Paused"
+              : isMyTeamOptedOut
+                ? "Opted out"
+                : isLeaderMine
+                  ? "Leading"
+                  : timerExpired
+                    ? "Closing..."
+                    : `Bid ${formatMoney(state.next)}`}
           </button>
         </div>
       )}
     </>
+  );
+}
+
+export default function AuctionArenaPage() {
+  return (
+    <ErrorBoundary>
+      <AuctionArenaInner />
+    </ErrorBoundary>
   );
 }

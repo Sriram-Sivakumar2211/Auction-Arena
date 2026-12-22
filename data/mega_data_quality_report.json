@@ -1,0 +1,59 @@
+{
+  "generatedAt": "2026-12-22",
+  "totalPlayers": 1017,
+  "sufficientFor10TeamsMin25": true,
+  "roleCounts": {
+    "BAT": 338,
+    "BOWL": 416,
+    "AR": 196,
+    "WK": 67
+  },
+  "originCounts": {
+    "auction_pool_2027_unsold": 227,
+    "cricsheet_ipl_history": 541,
+    "retained_2027": 181,
+    "auction_pool_2027_sold": 68
+  },
+  "missingCounts": {
+    "nationality": 541,
+    "capped": 541,
+    "age": 541,
+    "battingStyle": 1017,
+    "bowlingStyle": 1017,
+    "stats": 228,
+    "rating": 262,
+    "recentFormIndex": 775
+  },
+  "cricsheetSource": {
+    "url": "https://cricsheet.org/downloads/",
+    "license": "Open Data Commons Attribution License (ODC-By)",
+    "matchesProcessed": 1243,
+    "seasons": "2007/08..2026",
+    "latestMatchDate": "2026-05-31",
+    "recentWindowSeasons": [
+      "2025",
+      "2026"
+    ]
+  },
+  "officialSources": [
+    "https://www.iplt20.com/api/bff/auction/2027/squad",
+    "https://www.iplt20.com/api/bff/auction/2027/sold",
+    "https://www.iplt20.com/api/bff/auction/2027/unsold"
+  ],
+  "basePriceRule": {
+    "label": "Game rule (NOT official IPL values)",
+    "tiers": [
+      "rating >= 70 && matches >= 25 -> ₹2 Cr (200 L)",
+      "rating >= 60 && matches >= 15 -> ₹1.5 Cr (150 L)",
+      "rating >= 52 && matches >= 10 -> ₹1 Cr (100 L)",
+      "matches >= 20 || capped === true -> ₹75 L",
+      "matches >= 5 -> ₹50 L",
+      "otherwise -> ₹30 L"
+    ]
+  },
+  "notes": [
+    "battingStyle and bowlingStyle are left null for all players because neither official IPL 2027 BFF nor Cricsheet IPL JSON exposes them — never guessed.",
+    "Recently released players who appeared in Cricsheet IPL history (up to 2026-05-31) are included via Cricsheet derivation; there is no separate official 'released players' endpoint on iplt20.com/auction/2027.",
+    "Historical Cricsheet-only players have role inferred from IPL match usage (stumpings/balls/wickets) and are flagged in unverifiedFields."
+  ]
+}

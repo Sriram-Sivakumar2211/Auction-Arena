@@ -1,38 +1,63 @@
 # Auction Arena
 
-Multiplayer cricket auction app on a **$0/month cloud architecture**:
-- **Frontend**: Next.js (App Router) on Vercel Hobby
-- **Database**: Supabase Free PostgreSQL
-- **Auth**: Supabase Auth (Anonymous sign-in)
-- **Multiplayer**: Supabase Realtime private Broadcast + Presence (`room:<code>`)
-- **Bid validation**: Transactional PostgreSQL RPCs with `FOR UPDATE` row-level locking
+Multiplayer IPL-style player auction game built with **Next.js (App Router)** and **Supabase** (Anonymous Auth, PostgreSQL RPCs, Row-Level Security, Realtime private Broadcast & Presence).
+
+> Fan project — not affiliated with, endorsed by, or connected to the IPL or BCCI. Historical match statistics are derived from [Cricsheet](https://cricsheet.org/downloads/) under the Open Data Commons Attribution License (ODC-By).
 
 ## Game Modes
 
-- **IPL 2027 (Real pre-auction state)**: All 10 official franchises with **181 retained/traded players** (e.g. CSK: 18, GT: 22, RCB: 20), exact pre-auction starting purses, and **all 295 eligible auction pool players** (68 + 227) sourced from official `iplt20.com/auction/2027` endpoints. Zero auction sold outcomes are preloaded. Player ratings and recent form (`2025/2026` window) come from open **Cricsheet IPL JSON** data under the Open Data Commons Attribution License (ODC-By); players with no IPL matches remain unrated (`null`, neutral prior `50`, `confidence = 0`).
-- **Mega (Demo pool)**: Separate mode with **60 fictional demo players** and host-configurable custom rules (`purse`, `min/max squad`, `overseas limit`, `retentions`, `timer`, `extension`, and `bid increments`), clearly labeled **Custom rules (not official IPL rules)**.
+- **IPL 2027 (Pre-auction state)**: All 10 franchises with **181 retained/traded players**, exact pre-auction starting purses, and **295 eligible auction pool players** (68 + 227) sourced from official `iplt20.com/auction/2027` endpoints. Zero sold outcomes are preloaded. Stats and `2025/2026` form come from Cricsheet IPL JSON; players with no IPL matches remain unrated (`null`, neutral prior `50`, `confidence = 0`).
+- **Mega Auction (Real 1,017-player pool)**: Separate `mega_real` pool containing **1,017 real players** derived from official IPL 2027 squads/pool plus Cricsheet IPL history (up to `2026-05-31`), grouped into role-based sets of ~6–10 players with per-room seeded randomization. Supports host presets (**Classic**, **Fast**, **Big purse**) and custom rules labeled **Custom rules (not official IPL rules)**. See [data/mega_data_quality_report.json](./data/mega_data_quality_report.json) for missing fields and source notes. Legacy 60 demo rows (`pool_type = 'mega'`) remain untouched so existing older rooms keep working.
 
-## Required Database Migrations (run in exact order)
+## Environment Variables
 
-In Supabase Dashboard → **SQL Editor**, run each file in order:
-1. [supabase/migrations/0001_auction_arena.sql](./supabase/migrations/0001_auction_arena.sql) — core schema, RLS, private Realtime policies, RPCs, and 60 demo `mega` players
+Set these in `.env.local` for local runs (and in your runtime environment):
+
+| Variable | Scope | Required | Description |
+| --- | --- | --- | --- |
+| `NEXT_PUBLIC_SUPABASE_URL` | Browser + Server | Yes | Supabase project URL |
+| `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Browser + Server | Yes | Supabase Publishable (`anon`) key |
+| `SUPABASE_SERVICE_ROLE_KEY` | Server only (never expose to client) | Optional | Privileged admin/maintenance key if running server-side tasks |
+
+## Database Migrations (Run in Exact Order)
+
+In Supabase Dashboard → **SQL Editor**, run each migration file in exact numeric order:
+
+1. [supabase/migrations/0001_auction_arena.sql](./supabase/migrations/0001_auction_arena.sql) — core schema, RLS, private Realtime policies, initial RPCs, and 60 legacy demo `mega` players
 2. [supabase/migrations/0002_phases_1_to_4.sql](./supabase/migrations/0002_phases_1_to_4.sql) — public/private lobbies, Quick Play, custom rules, ranking (`20/20/20/25/10/5`), confidence, explanations, and 6 awards
-3. [supabase/migrations/0003_complete_ipl2027_and_form.sql](./supabase/migrations/0003_complete_ipl2027_and_form.sql) — all 181 retained/traded squads (`is_retained = true`), all 295 eligible pool players, real Cricsheet `2025/2026` recent form stats, and `recentFormIndex`-based ranking
+3. [supabase/migrations/0003_complete_ipl2027_and_form.sql](./supabase/migrations/0003_complete_ipl2027_and_form.sql) — 181 retained/traded squads (`is_retained = true`), 295 eligible IPL 2027 pool players, Cricsheet `2025/2026` form stats, and `recentFormIndex`-based ranking
+4. [supabase/migrations/0004_core_fixes_identity_money.sql](./supabase/migrations/0004_core_fixes_identity_money.sql) — `format_money()`, profanity/impersonation validation, `profiles`, `rate_limits`, `room_members`, `room_messages`, kick/spectator RLS helpers, collapsed bid chat trigger helper, and additive columns on existing tables
+5. [supabase/migrations/0005_mega_real_players.sql](./supabase/migrations/0005_mega_real_players.sql) — upserts all 1,017 real Mega pool players (`pool_type = 'mega_real'`, IDs `500001+`) without modifying legacy `mega` rows
+6. [supabase/migrations/0006_rpcs_sets_optout_controls.sql](./supabase/migrations/0006_rpcs_sets_optout_controls.sql) — identity RPCs, role-based seeded player sets, Not interested opt-out & auto-close, pause/resume/skip/kick/ready/host transfer/rematch, live chat + rate limits, claimed-only Mega rankings & unclaimed separation in IPL 2027, min-squad warnings, `auto_close_expired_lots()`, and shareable `get_public_results()`
 
-## Quick Start (Local)
+All migrations `0004`–`0006` are idempotent (`if not exists`, `create or replace`, `add column if not exists`) and preserve existing rooms and data.
 
-1. Copy `.env.example` to `.env.local` and add your Supabase URL & Publishable key.
-2. Run migrations `0001`, `0002`, and `0003` in Supabase SQL Editor.
-3. Run:
-   ```bash
-   npm install
-   npm test
-   npm run dev
-   ```
-4. Open `http://localhost:3000`.
+## Optional Supabase Scheduled Fallback
 
-See [DEPLOYMENT.md](./DEPLOYMENT.md) for full Supabase + Vercel deployment instructions, RLS setup, and free-tier notes.
+To ensure expired lots close automatically even if every player closes their browser, schedule `auto_close_expired_lots()` via `pg_cron` (minimum cadence 1 minute; live clients handle second-level closing with 500ms `still_open` retries):
 
-## Node / Socket.IO Reference Build
+```sql
+select cron.schedule(
+  'close-expired-lots',
+  '* * * * *',
+  $$select public.auto_close_expired_lots();$$
+);
+```
 
-`engine.ts`, `server.ts`, and `public/index.html` hold the standalone Node + Socket.IO build (uses `data/ipl2027.json` directly) and `engine.test.ts` runs unit tests against the pure auction engine.
+## Scripts & Verification
+
+```bash
+npm install
+npm test
+npm run dev
+```
+
+To run the full PostgreSQL migration & multiplayer simulation harness (applies `0001`–`0006`, re-applies `0004`–`0006` idempotently, verifies pools, formatting, profiles, shuffled room orders, kicks, opt-outs, chat rate limits, simultaneous/stale bids, pause/resume, expiry auto-close, rankings, awards, public results, and rematch):
+
+```bash
+PGLITE_PATH=/path/to/node_modules/@electric-sql/pglite node scripts/simulate_postgres.mjs
+```
+
+## Legacy Node / Socket.IO Files
+
+`engine.ts`, `server.ts`, and `public/index.html` hold the standalone Node + Socket.IO reference build (`data/ipl2027.json`). `engine.test.ts` tests the pure engine alongside `src/lib/format.test.ts` (money boundaries, validators, squad needs, and CSV export).
